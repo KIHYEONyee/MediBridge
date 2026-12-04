@@ -1,0 +1,93 @@
+import { useState } from 'react'
+import { ChevronLeft } from 'lucide-react'
+import data from './questions.json'
+import './PharmacistView.css'
+
+// ④ 약사용 화면: 약사에게 그대로 보여 주는 큰 글씨 한국어 화면 + 약사 질문 카드
+function PharmacistView({ reading, ingredients, allergies, drugs, onBack }) {
+  // 질문마다 고른 답. 예: { since: 1, medicine: 0 }
+  const [answers, setAnswers] = useState({})
+
+  // 한국어 성분 이름이 없으면 (사용자가 고친 성분) 영어 이름을 그대로 씀
+  const ingredientText = ingredients
+    .map((item) => `${item.ko ?? item.en} ${item.mg}mg`)
+    .join(', ')
+
+  function choose(questionId, index) {
+    // 같은 답을 다시 누르면 선택 취소
+    setAnswers({ ...answers, [questionId]: answers[questionId] === index ? undefined : index })
+  }
+
+  return (
+    <div className="pharmacist">
+      <header className="sub-top">
+        <button className="back-button" onClick={onBack} aria-label="뒤로">
+          <ChevronLeft size={24} />
+        </button>
+      </header>
+
+      {/* 사용자에게: 이 화면을 보여 주라는 안내 */}
+      <p className="show-hint">Show this screen to the pharmacist</p>
+
+      {/* 약사에게: 가장 중요한 한 문장 */}
+      <p className="to-pharmacist">약사님, 안녕하세요.</p>
+      <h1 className="main-sentence">
+        <em>{ingredientText}</em>이 들어 있는 약을 찾고 있어요.
+      </h1>
+
+      <dl className="facts">
+        <div>
+          <dt>고향에서 먹던 약</dt>
+          <dd>
+            {reading.product}
+            {reading.country && ` (${reading.country})`}
+          </dd>
+        </div>
+        <div>
+          <dt>알레르기</dt>
+          <dd className={allergies.length > 0 ? 'allergy' : ''}>
+            {allergies.length > 0 ? `${allergies.join(', ')} 알레르기가 있어요` : '없어요'}
+          </dd>
+        </div>
+        {drugs.length > 0 && (
+          <div>
+            <dt>찾아본 한국 약</dt>
+            <dd>{drugs.slice(0, 3).map((drug) => drug.name).join(', ')}</dd>
+          </div>
+        )}
+      </dl>
+
+      {/* 약사 질문 카드: 한국어 질문 + 번역, 답은 버튼으로 */}
+      <section className="questions">
+        <h2>약사님이 물어보시면</h2>
+        <p className="questions-hint">If the pharmacist asks, tap your answer.</p>
+
+        {data.questions.map((question) => (
+          <div key={question.id} className="question">
+            <p className="question-ko">{question.ko}</p>
+            <p className="question-en">{question.en}</p>
+            <div className="answer-list">
+              {question.answers.map((answer, index) => (
+                <button
+                  key={answer.ko}
+                  className={answers[question.id] === index ? 'answer chosen' : 'answer'}
+                  onClick={() => choose(question.id, index)}
+                  aria-pressed={answers[question.id] === index}
+                >
+                  <span className="answer-ko">{answer.ko}</span>
+                  <span className="answer-en">{answer.en}</span>
+                </button>
+              ))}
+            </div>
+          </div>
+        ))}
+      </section>
+
+      <p className="disclaimer">
+        이 화면은 외국인 환자가 MediBridge로 준비한 내용이에요. 약 선택은 약사님의 판단을 따릅니다.
+      </p>
+    </div>
+  )
+}
+
+export default PharmacistView

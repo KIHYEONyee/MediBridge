@@ -109,7 +109,7 @@ function DrugResult({ ingredients, allergies, onBack, onNext }) {
             MediBridge는 약사 상담을 대신하지 않아요. 어떤 약을 살지는 약사와 함께 정해 주세요.
           </p>
 
-          <button className="primary-button" onClick={onNext}>
+          <button className="primary-button" onClick={() => onNext(result.drugs)}>
             약사에게 보여 주기
           </button>
         </>

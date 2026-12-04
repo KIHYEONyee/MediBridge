@@ -4,14 +4,16 @@ import { readDrug } from './findApi.js'
 import './IngredientConfirm.css'
 
 // ② 성분 확인: AI가 읽은 성분이 맞는지 사용자가 확인하고, 틀리면 고침
-function IngredientConfirm({ form, onBack, onNext }) {
+// saved: ③에서 뒤로 왔을 때 전에 확인한 내용 ({ reading, ingredients }). 처음이면 null
+function IngredientConfirm({ form, saved, onBack, onNext }) {
   // reading: 읽은 결과. null이면 아직 읽는 중
-  const [reading, setReading] = useState(null)
-  const [ingredients, setIngredients] = useState([])
+  const [reading, setReading] = useState(saved ? saved.reading : null)
+  const [ingredients, setIngredients] = useState(saved ? saved.ingredients : [])
   const [editing, setEditing] = useState(false)
 
-  // 화면이 처음 열릴 때 한 번 성분을 읽어 옴
+  // 화면이 처음 열릴 때 한 번 성분을 읽어 옴 (전에 확인한 내용이 있으면 다시 읽지 않음)
   useEffect(() => {
+    if (saved) return
     let cancelled = false
     readDrug(form).then((result) => {
       // 읽는 도중에 뒤로 가 버렸으면 결과를 버림
@@ -23,7 +25,7 @@ function IngredientConfirm({ form, onBack, onNext }) {
     return () => {
       cancelled = true
     }
-  }, [form])
+  }, [form, saved])
 
   // 성분 하나의 값 바꾸기. 예: changeIngredient(0, 'mg', 500)
   function changeIngredient(index, key, value) {
@@ -149,7 +151,7 @@ function IngredientConfirm({ form, onBack, onNext }) {
             </button>
           )}
 
-          <button className="primary-button" onClick={() => onNext(filled)} disabled={!canNext}>
+          <button className="primary-button" onClick={() => onNext({ reading, ingredients: filled })} disabled={!canNext}>
             맞아요, 한국 약 찾기
           </button>
         </>

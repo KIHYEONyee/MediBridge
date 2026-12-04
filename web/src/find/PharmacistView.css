@@ -1,0 +1,142 @@
+/* 사용자에게 하는 안내: 작게, 약사 문장과 구분되게 */
+.show-hint {
+  margin: 16px 0 0;
+  color: var(--ink-2);
+  font-size: 13px;
+}
+
+/* 약사에게 하는 말: 멀리서도 읽히게 크게 */
+.to-pharmacist {
+  margin: 40px 0 8px;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.main-sentence {
+  margin: 0;
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: -0.02em;
+  word-break: keep-all;
+}
+
+/* 성분은 기울이지 않고 밑줄로만 강조 */
+.main-sentence em {
+  font-style: normal;
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 6px;
+}
+
+/* 고향 약, 알레르기, 찾아본 약: 표처럼 왼쪽에 이름, 오른쪽에 내용 */
+.facts {
+  margin: 40px 0 0;
+  border-top: 1.5px solid var(--ink);
+}
+
+.facts div {
+  display: grid;
+  grid-template-columns: 112px 1fr;
+  gap: 12px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.facts dt {
+  color: var(--ink-2);
+  font-size: 15px;
+}
+
+.facts dd {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  word-break: keep-all;
+}
+
+.facts dd.allergy {
+  color: var(--danger);
+}
+
+/* 약사 질문 카드 */
+.questions {
+  margin-top: 48px;
+}
+
+.questions h2 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.questions-hint {
+  margin: 4px 0 0;
+  color: var(--ink-2);
+  font-size: 13px;
+}
+
+.question {
+  margin-top: 28px;
+}
+
+.question p {
+  margin: 0;
+}
+
+.question-ko {
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.question-en {
+  color: var(--ink-2);
+  font-size: 13px;
+}
+
+.answer-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+/* 답 버튼: 한국어(약사용)를 크게, 번역(사용자용)을 작게 */
+.answer {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-height: 56px;
+  padding: 8px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
+  background: var(--bg);
+  text-align: left;
+}
+
+.answer-ko {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.answer-en {
+  color: var(--ink-2);
+  font-size: 12px;
+}
+
+/* 고른 답: 강조색 대신 검정으로 (이 화면엔 주요 버튼이 없음) */
+.answer.chosen {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: #ffffff;
+}
+
+.answer.chosen .answer-en {
+  color: #c9ccd1;
+}
+
+.pharmacist .disclaimer {
+  margin: 48px 0 0;
+  color: var(--ink-2);
+  font-size: 13px;
+}

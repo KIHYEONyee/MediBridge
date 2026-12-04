@@ -2,9 +2,10 @@ import { useState } from 'react'
 import DrugInput from './DrugInput.jsx'
 import IngredientConfirm from './IngredientConfirm.jsx'
 import DrugResult from './DrugResult.jsx'
+import PharmacistView from './PharmacistView.jsx'
 
 // '약 찾기' 메뉴 안의 단계들을 관리함
-// input(① 첫 화면) → confirm(② 성분 확인) → result(③ 결과) → 다음에 ④ 약사용 화면 추가 예정
+// input(① 첫 화면) → confirm(② 성분 확인) → result(③ 결과) → pharmacist(④ 약사용 화면)
 function FindDrug() {
   const [step, setStep] = useState('input')
   // 첫 화면에서 입력한 내용. 뒤로 돌아와도 남아 있게 여기서 기억함
@@ -14,16 +15,33 @@ function FindDrug() {
     drugName: '',
     allergies: [],
   })
-  // ② 에서 사용자가 맞다고 확인한 성분
-  const [ingredients, setIngredients] = useState([])
+  // ② 에서 확인한 내용 ({ reading, ingredients }). 아직 확인 전이면 null
+  const [confirmed, setConfirmed] = useState(null)
+  // ③ 에서 찾은 한국 약 후보
+  const [drugs, setDrugs] = useState([])
+
+  if (step === 'pharmacist') {
+    return (
+      <PharmacistView
+        reading={confirmed.reading}
+        ingredients={confirmed.ingredients}
+        allergies={form.allergies}
+        drugs={drugs}
+        onBack={() => setStep('result')}
+      />
+    )
+  }
 
   if (step === 'result') {
     return (
       <DrugResult
-        ingredients={ingredients}
+        ingredients={confirmed.ingredients}
         allergies={form.allergies}
         onBack={() => setStep('confirm')}
-        onNext={() => alert('다음 단계에서 ④ 약사용 화면을 만들어요.')}
+        onNext={(found) => {
+          setDrugs(found)
+          setStep('pharmacist')
+        }}
       />
     )
   }
@@ -32,16 +50,27 @@ function FindDrug() {
     return (
       <IngredientConfirm
         form={form}
+        saved={confirmed}
         onBack={() => setStep('input')}
-        onNext={(confirmed) => {
-          setIngredients(confirmed)
+        onNext={(result) => {
+          setConfirmed(result)
           setStep('result')
         }}
       />
     )
   }
 
-  return <DrugInput form={form} setForm={setForm} onSearch={() => setStep('confirm')} />
+  // 첫 화면에서 새로 찾으면 전에 확인한 내용은 지움
+  return (
+    <DrugInput
+      form={form}
+      setForm={setForm}
+      onSearch={() => {
+        setConfirmed(null)
+        setStep('confirm')
+      }}
+    />
+  )
 }
 
 export default FindDrug
