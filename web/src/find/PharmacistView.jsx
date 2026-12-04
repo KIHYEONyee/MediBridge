@@ -1,12 +1,19 @@
 import { useState } from 'react'
 import { ChevronLeft } from 'lucide-react'
 import data from './questions.json'
+import { loadHealth } from '../health/healthStore.js'
 import './PharmacistView.css'
 
 // ④ 약사용 화면: 약사에게 그대로 보여 주는 큰 글씨 한국어 화면 + 약사 질문 카드
 function PharmacistView({ reading, ingredients, allergies, drugs, onBack }) {
+  // 내 정보에 저장해 둔 지병, 먹는 약, 임신·수유
+  const [health] = useState(loadHealth)
   // 질문마다 고른 답. 예: { since: 1, medicine: 0 }
-  const [answers, setAnswers] = useState({})
+  // 내 정보로 알 수 있는 답은 미리 골라 둠 (숫자는 questions.json의 답 순서)
+  const [answers, setAnswers] = useState(() => ({
+    medicine: health.medicines.length > 0 ? 1 : undefined,
+    pregnant: { pregnant: 1, breastfeeding: 2 }[health.pregnancy],
+  }))
 
   // 한국어 성분 이름이 없으면 (사용자가 고친 성분) 영어 이름을 그대로 씀
   const ingredientText = ingredients
@@ -49,6 +56,24 @@ function PharmacistView({ reading, ingredients, allergies, drugs, onBack }) {
             {allergies.length > 0 ? `${allergies.join(', ')} 알레르기가 있어요` : '없어요'}
           </dd>
         </div>
+        {health.conditions.length > 0 && (
+          <div>
+            <dt>지병</dt>
+            <dd>{health.conditions.join(', ')}</dd>
+          </div>
+        )}
+        {health.medicines.length > 0 && (
+          <div>
+            <dt>지금 먹는 약</dt>
+            <dd>{health.medicines.join(', ')}</dd>
+          </div>
+        )}
+        {health.pregnancy && (
+          <div>
+            <dt>임신·수유</dt>
+            <dd className="allergy">{health.pregnancy === 'pregnant' ? '임신 중이에요' : '수유 중이에요'}</dd>
+          </div>
+        )}
         {drugs.length > 0 && (
           <div>
             <dt>찾아본 한국 약</dt>

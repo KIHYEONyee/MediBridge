@@ -1,0 +1,126 @@
+/* 아래 메뉴 화면이라 뒤로 버튼 대신 위쪽 여백 */
+.health {
+  padding-top: 60px;
+}
+
+.privacy {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 16px 0 0;
+  color: var(--ink-2);
+  font-size: 13px;
+}
+
+/* 묶음마다 위에 굵은 선 하나로 구분 (카드 없음) */
+.tag-field {
+  margin-top: 32px;
+  padding-top: 16px;
+  border-top: 1.5px solid var(--ink);
+}
+
+.tag-field h2 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.tag-hint {
+  margin: 2px 0 0;
+  color: var(--ink-2);
+  font-size: 13px;
+}
+
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  height: 36px;
+  padding: 0 6px 0 12px;
+  border-radius: var(--radius-tag);
+  background: var(--tint);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.tag.danger {
+  background: #fbeceb;
+  color: var(--danger);
+}
+
+.tag button {
+  display: flex;
+  padding: 4px;
+  border: none;
+  background: none;
+  color: inherit;
+}
+
+.tag-add {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  height: 36px;
+  padding: 0 4px;
+  border: none;
+  background: none;
+  color: var(--ink-2);
+  font-size: 15px;
+}
+
+.tag-input {
+  width: 160px;
+  height: 36px;
+  padding: 0 10px;
+  border: 1px solid var(--ink);
+  border-radius: var(--radius-tag);
+  font-size: 15px;
+}
+
+/* 임신·수유: 세 칸 중 하나 고르기 */
+.segment {
+  display: flex;
+  margin-top: 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
+  overflow: hidden;
+}
+
+.segment button {
+  flex: 1;
+  height: 48px;
+  border: none;
+  border-right: 1px solid var(--line);
+  background: var(--bg);
+  font-size: 15px;
+}
+
+.segment button:last-child {
+  border-right: none;
+}
+
+.segment button.chosen {
+  background: var(--ink);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+/* 지우기는 눈에 덜 띄게 맨 아래 */
+.clear-all {
+  margin-top: 56px;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--ink-2);
+  font-size: 13px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
