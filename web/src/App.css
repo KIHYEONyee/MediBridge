@@ -3,12 +3,11 @@
   max-width: 480px;
   min-height: 100vh;
   margin: 0 auto;
-  background: var(--bg);
 }
 
 /* 화면 내용: 아래 메뉴에 가려지지 않게 아래쪽 여백을 둠 */
 .content {
-  padding: 24px 16px 96px;
+  padding: 16px 20px 112px;
 }
 
 /* 아래 메뉴: 화면 맨 아래에 고정 */
@@ -20,22 +19,26 @@
   width: 100%;
   max-width: 480px;
   display: flex;
-  border-top: 1px solid var(--border);
+  padding-bottom: env(safe-area-inset-bottom);
+  border-top: 1px solid var(--line);
   background: var(--bg);
 }
 
 .bottom-menu button {
   flex: 1;
-  padding: 16px 4px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 10px 0 12px;
   border: none;
   background: none;
-  color: var(--text-sub);
-  font-size: 14px;
-  cursor: pointer;
+  color: var(--ink-2);
+  font-size: 12px;
 }
 
 /* 지금 보고 있는 메뉴 */
 .bottom-menu button.active {
-  color: var(--primary);
-  font-weight: 700;
+  color: var(--accent);
+  font-weight: 600;
 }

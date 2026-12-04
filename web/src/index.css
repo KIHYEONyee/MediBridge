@@ -1,16 +1,22 @@
-/* 색과 글꼴은 여기서만 정함. 디자인을 바꿀 때는 이 값만 고치면 됨 */
+/* 색, 글자, 간격은 여기서만 정함. 규칙은 MediBridge/DESIGN.md */
 :root {
-  --primary: #2563eb;
-  --text: #111827;
-  --text-sub: #6b7280;
+  --ink: #15171a;
+  --ink-2: #5b616b;
+  --line: #e4e6e9;
+  --tint: #f2f4f3;
+  --accent: #11795a;
+  --danger: #c0362c;
   --bg: #ffffff;
-  --bg-page: #f3f4f6;
-  --border: #e5e7eb;
 
-  font-family: system-ui, -apple-system, 'Apple SD Gothic Neo', sans-serif;
+  --radius-tag: 6px;
+  --radius-control: 12px;
+  --radius-area: 20px;
+
+  font-family: 'Pretendard Variable', Pretendard, -apple-system, 'Apple SD Gothic Neo', sans-serif;
   font-size: 16px;
   line-height: 1.5;
-  color: var(--text);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
 }
 
 * {
@@ -19,10 +25,35 @@
 
 body {
   margin: 0;
-  background: var(--bg-page);
+  background: var(--bg);
 }
 
-h1 {
-  margin: 0 0 8px;
-  font-size: 24px;
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+/* 키보드로 이동할 때 어디에 있는지 보이게 */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* 화면 제목 */
+.page-title {
+  margin: 0;
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+
+.page-desc {
+  margin: 12px 0 0;
+  color: var(--ink-2);
 }

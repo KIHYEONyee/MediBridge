@@ -1,85 +1,219 @@
-.home-intro {
-  margin: 0 0 24px;
-  color: var(--text-sub);
+/* 맨 위: 작은 로고 글자와 언어 버튼 */
+.home-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 44px;
 }
 
-.home-section {
-  margin-bottom: 20px;
-}
-
-.home-section h2 {
-  margin: 0 0 8px;
-  font-size: 16px;
-}
-
-.optional {
-  color: var(--text-sub);
-  font-weight: 400;
-}
-
-/* 사진 찍기 버튼: 크게 만들어서 누르기 쉽게 */
-.photo-button {
-  display: block;
-  padding: 40px 16px;
-  border: 2px dashed var(--primary);
-  border-radius: 12px;
-  background: var(--bg);
-  color: var(--primary);
-  font-size: 18px;
+.wordmark {
+  font-size: 15px;
   font-weight: 700;
-  text-align: center;
+  letter-spacing: -0.01em;
+}
+
+.lang-button {
+  min-width: 44px;
+  height: 32px;
+  padding: 0 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-tag);
+  background: none;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* 큰 제목은 위쪽을 넉넉히 띄워서 화면의 시작점으로 */
+.home-title {
+  margin-top: 40px;
+}
+
+/* 사진 영역 */
+.viewfinder {
+  position: relative;
+  display: block;
+  margin: 32px 0 0;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius-area);
+  background: var(--tint);
   cursor: pointer;
 }
 
-.photo-preview img {
-  display: block;
-  width: 100%;
-  max-height: 280px;
-  object-fit: contain;
-  border-radius: 12px;
-  background: var(--bg);
+/* 네 모서리 표시 */
+.corner {
+  position: absolute;
+  width: 28px;
+  height: 28px;
+  border: 3px solid var(--ink);
 }
 
-.text-button {
+.corner.tl { top: 20px; left: 20px; border-right: none; border-bottom: none; border-top-left-radius: 8px; }
+.corner.tr { top: 20px; right: 20px; border-left: none; border-bottom: none; border-top-right-radius: 8px; }
+.corner.bl { bottom: 20px; left: 20px; border-right: none; border-top: none; border-bottom-left-radius: 8px; }
+.corner.br { bottom: 20px; right: 20px; border-left: none; border-top: none; border-bottom-right-radius: 8px; }
+
+/* 안내 글자는 가운데가 아니라 왼쪽 아래에 둠 */
+.viewfinder-text {
+  position: absolute;
+  left: 32px;
+  bottom: 56px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.viewfinder-text strong {
   margin-top: 8px;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.viewfinder-text small {
+  color: var(--ink-2);
+  font-size: 13px;
+}
+
+.viewfinder.has-photo {
+  overflow: hidden;
+  cursor: default;
+}
+
+.viewfinder.has-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.retake {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  height: 36px;
+  padding: 0 14px;
+  border: none;
+  border-radius: var(--radius-tag);
+  background: rgba(21, 23, 26, 0.75);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* 이름 입력: 상자 대신 밑줄 */
+.name-field {
+  margin-top: 32px;
+}
+
+.name-field label {
+  display: block;
+  color: var(--ink-2);
+  font-size: 13px;
+}
+
+.name-field input {
+  width: 100%;
+  height: 48px;
   padding: 0;
   border: none;
+  border-bottom: 1.5px solid var(--line);
+  border-radius: 0;
   background: none;
-  color: var(--primary);
+  font-size: 18px;
+  outline: none;
+}
+
+.name-field input:focus {
+  border-bottom-color: var(--ink);
+}
+
+.name-field input::placeholder {
+  color: #a3a8af;
+}
+
+/* 알레르기 한 줄 */
+.allergy-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.allergy-label {
+  flex-shrink: 0;
+  padding-top: 6px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.allergy-list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.allergy-none {
+  padding-top: 4px;
+  color: var(--ink-2);
   font-size: 14px;
-  cursor: pointer;
 }
 
-.divider {
-  margin: 0 0 20px;
-  color: var(--text-sub);
-  text-align: center;
+.allergy-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  height: 32px;
+  padding: 0 6px 0 10px;
+  border-radius: var(--radius-tag);
+  background: #fbeceb;
+  color: var(--danger);
+  font-size: 14px;
+  font-weight: 600;
 }
 
-.text-input {
-  width: 100%;
-  padding: 12px;
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  background: var(--bg);
-  font-size: 16px;
+.allergy-tag button {
+  display: flex;
+  padding: 4px;
+  border: none;
+  background: none;
+  color: inherit;
 }
 
+.allergy-add {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  height: 32px;
+  padding: 0 8px;
+  border: none;
+  background: none;
+  color: var(--ink-2);
+  font-size: 14px;
+}
+
+.allergy-input {
+  width: 120px;
+  height: 32px;
+  padding: 0 8px;
+  border: 1px solid var(--ink);
+  border-radius: var(--radius-tag);
+  font-size: 14px;
+}
+
+/* 이 화면의 주요 버튼: 강조색은 여기에만 */
 .search-button {
   width: 100%;
-  padding: 16px;
+  height: 56px;
+  margin-top: 40px;
   border: none;
-  border-radius: 12px;
-  background: var(--primary);
+  border-radius: var(--radius-control);
+  background: var(--accent);
   color: #ffffff;
-  font-size: 18px;
-  font-weight: 700;
-  cursor: pointer;
+  font-size: 17px;
+  font-weight: 600;
 }
 
-/* 사진도 약 이름도 없을 때 */
 .search-button:disabled {
-  background: var(--border);
-  color: var(--text-sub);
-  cursor: not-allowed;
+  background: var(--tint);
+  color: var(--ink-2);
+  cursor: default;
 }

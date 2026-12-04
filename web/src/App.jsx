@@ -1,16 +1,15 @@
 import { useState } from 'react'
-import Home from './pages/Home.jsx'
+import { Pill, MapPin, UserRound } from 'lucide-react'
+import FindDrug from './pages/FindDrug.jsx'
 import Pharmacy from './pages/Pharmacy.jsx'
-import Questions from './pages/Questions.jsx'
 import HealthCard from './pages/HealthCard.jsx'
 import './App.css'
 
-// 아래 메뉴에 나오는 버튼 목록
+// 아래 메뉴. 약사 질문 카드는 약사에게 보여 주는 화면 안에 넣을 예정
 const MENUS = [
-  { id: 'home', label: '약 찾기' },
-  { id: 'pharmacy', label: '약국 찾기' },
-  { id: 'questions', label: '질문 카드' },
-  { id: 'health', label: '내 건강 카드' },
+  { id: 'home', label: '약 찾기', Icon: Pill },
+  { id: 'pharmacy', label: '약국', Icon: MapPin },
+  { id: 'health', label: '내 정보', Icon: UserRound },
 ]
 
 function App() {
@@ -20,20 +19,20 @@ function App() {
   return (
     <div className="app">
       <main className="content">
-        {page === 'home' && <Home />}
+        {page === 'home' && <FindDrug />}
         {page === 'pharmacy' && <Pharmacy />}
-        {page === 'questions' && <Questions />}
         {page === 'health' && <HealthCard />}
       </main>
 
       <nav className="bottom-menu">
-        {MENUS.map((menu) => (
+        {MENUS.map(({ id, label, Icon }) => (
           <button
-            key={menu.id}
-            className={page === menu.id ? 'active' : ''}
-            onClick={() => setPage(menu.id)}
+            key={id}
+            className={page === id ? 'active' : ''}
+            onClick={() => setPage(id)}
           >
-            {menu.label}
+            <Icon size={22} strokeWidth={page === id ? 2.2 : 1.8} />
+            <span>{label}</span>
           </button>
         ))}
       </nav>
