@@ -1,0 +1,84 @@
+/* 무엇으로 찾았는지: 제목 위에 작게 */
+.searched {
+  margin: 24px 0 8px;
+  color: var(--ink-2);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 약 목록: 카드 대신 번호와 선으로 */
+.drug-list {
+  margin: 32px 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: drug;
+  border-top: 1.5px solid var(--ink);
+}
+
+.drug {
+  position: relative;
+  padding: 16px 0 16px 32px;
+  border-bottom: 1px solid var(--line);
+  counter-increment: drug;
+}
+
+/* 왼쪽 번호: 위에 있을수록 원래 약과 가까움 */
+.drug::before {
+  content: counter(drug);
+  position: absolute;
+  top: 17px;
+  left: 0;
+  color: var(--ink-2);
+  font-size: 15px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.drug p {
+  margin: 0;
+}
+
+.drug-name {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.drug-meta {
+  color: var(--ink-2);
+  font-size: 13px;
+}
+
+.drug-ingredients {
+  margin-top: 8px !important;
+  font-size: 15px;
+}
+
+.drug-diff {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px !important;
+  color: var(--danger);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* 뺀 약 알림 */
+.removed {
+  margin: 20px 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--ink-2);
+  font-size: 13px;
+}
+
+.disclaimer {
+  margin: 32px 0 0;
+  color: var(--ink-2);
+  font-size: 13px;
+}
+
+/* 버튼과 안내문 사이를 좁게 */
+.result .primary-button {
+  margin-top: 16px;
+}

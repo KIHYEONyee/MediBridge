@@ -1,5 +1,67 @@
 {
-  "_설명": "서버를 만들기 전까지 쓰는 가짜 데이터. AI가 약 상자에서 읽었다고 가정한 결과",
+  "_설명": "서버를 만들기 전까지 쓰는 가짜 데이터. readings는 AI가 읽었다고 가정한 결과, koreanDrugs는 식약처 허가정보에서 찾았다고 가정한 한국 약 (화면 시험용 예시라 실제 허가정보와 다를 수 있음)",
+  "koreanDrugs": [
+    {
+      "name": "타이레놀정500밀리그람",
+      "company": "켄뷰",
+      "type": "일반",
+      "form": "정제",
+      "ingredients": [{ "en": "Paracetamol", "ko": "아세트아미노펜", "mg": 500 }]
+    },
+    {
+      "name": "타세놀정500밀리그램",
+      "company": "부광약품",
+      "type": "일반",
+      "form": "정제",
+      "ingredients": [{ "en": "Paracetamol", "ko": "아세트아미노펜", "mg": 500 }]
+    },
+    {
+      "name": "타이레놀8시간이알서방정",
+      "company": "켄뷰",
+      "type": "일반",
+      "form": "서방정",
+      "ingredients": [{ "en": "Paracetamol", "ko": "아세트아미노펜", "mg": 650 }]
+    },
+    {
+      "name": "어린이타이레놀현탁액",
+      "company": "켄뷰",
+      "type": "일반",
+      "form": "시럽",
+      "ingredients": [{ "en": "Paracetamol", "ko": "아세트아미노펜", "mg": 32 }]
+    },
+    {
+      "name": "(예시) 진통감기정",
+      "company": "예시제약",
+      "type": "일반",
+      "form": "정제",
+      "ingredients": [
+        { "en": "Paracetamol", "ko": "아세트아미노펜", "mg": 300 },
+        { "en": "Caffeine", "ko": "카페인", "mg": 50 },
+        { "en": "Ethenzamide", "ko": "에텐자미드", "mg": 100 }
+      ]
+    },
+    {
+      "name": "애드빌정",
+      "company": "한국화이자",
+      "type": "일반",
+      "form": "정제",
+      "ingredients": [{ "en": "Ibuprofen", "ko": "이부프로펜", "mg": 200 }]
+    },
+    {
+      "name": "부루펜정200밀리그램",
+      "company": "삼일제약",
+      "type": "일반",
+      "form": "정제",
+      "ingredients": [{ "en": "Ibuprofen", "ko": "이부프로펜", "mg": 200 }]
+    },
+    {
+      "name": "(예시) 이부프로펜정600밀리그램",
+      "company": "예시제약",
+      "type": "전문",
+      "form": "정제",
+      "ingredients": [{ "en": "Ibuprofen", "ko": "이부프로펜", "mg": 600 }]
+    }
+  ],
   "readings": {
     "panadol": {
       "product": "Panadol",

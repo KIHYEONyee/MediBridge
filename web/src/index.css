@@ -76,3 +76,37 @@ button {
   color: var(--ink-2);
   cursor: default;
 }
+
+/* 안쪽 화면의 위쪽: 뒤로 가기 버튼 (여러 화면에서 같이 씀) */
+.sub-top {
+  height: 44px;
+  margin-left: -10px;
+}
+
+.back-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: none;
+  background: none;
+}
+
+/* 불러오는 중에 보여 주는 회색 줄 (여러 화면에서 같이 씀) */
+.skeleton {
+  height: 56px;
+  margin-top: 32px;
+  border-radius: var(--radius-control);
+  background: var(--tint);
+  animation: pulse 1.2s ease-in-out infinite;
+}
+
+.skeleton.short {
+  width: 60%;
+  margin-top: 12px;
+}
+
+@keyframes pulse {
+  50% { opacity: 0.5; }
+}
