@@ -1,0 +1,85 @@
+.home-intro {
+  margin: 0 0 24px;
+  color: var(--text-sub);
+}
+
+.home-section {
+  margin-bottom: 20px;
+}
+
+.home-section h2 {
+  margin: 0 0 8px;
+  font-size: 16px;
+}
+
+.optional {
+  color: var(--text-sub);
+  font-weight: 400;
+}
+
+/* 사진 찍기 버튼: 크게 만들어서 누르기 쉽게 */
+.photo-button {
+  display: block;
+  padding: 40px 16px;
+  border: 2px dashed var(--primary);
+  border-radius: 12px;
+  background: var(--bg);
+  color: var(--primary);
+  font-size: 18px;
+  font-weight: 700;
+  text-align: center;
+  cursor: pointer;
+}
+
+.photo-preview img {
+  display: block;
+  width: 100%;
+  max-height: 280px;
+  object-fit: contain;
+  border-radius: 12px;
+  background: var(--bg);
+}
+
+.text-button {
+  margin-top: 8px;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--primary);
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.divider {
+  margin: 0 0 20px;
+  color: var(--text-sub);
+  text-align: center;
+}
+
+.text-input {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+  font-size: 16px;
+}
+
+.search-button {
+  width: 100%;
+  padding: 16px;
+  border: none;
+  border-radius: 12px;
+  background: var(--primary);
+  color: #ffffff;
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* 사진도 약 이름도 없을 때 */
+.search-button:disabled {
+  background: var(--border);
+  color: var(--text-sub);
+  cursor: not-allowed;
+}
