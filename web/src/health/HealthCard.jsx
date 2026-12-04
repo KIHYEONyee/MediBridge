@@ -54,6 +54,12 @@ function TagField({ title, hint, items, placeholder, danger, onChange }) {
   )
 }
 
+const BODY_FIELDS = [
+  { key: 'age', label: '나이', unit: '세' },
+  { key: 'height', label: '키', unit: 'cm' },
+  { key: 'weight', label: '몸무게', unit: 'kg' },
+]
+
 const PREGNANCY_OPTIONS = [
   { value: '', label: '해당 없음' },
   { value: 'pregnant', label: '임신 중' },
@@ -85,6 +91,30 @@ function HealthCard() {
       <p className="privacy">
         <Lock size={14} />이 휴대폰에만 저장되고, 서버로 보내지 않아요.
       </p>
+
+      {/* 나이·키·몸무게: 어린이나 몸무게에 따라 약 양이 달라질 수 있어서 */}
+      <section className="tag-field">
+        <h2>나이·키·몸무게</h2>
+        <p className="tag-hint">약사가 먹을 양을 정할 때 참고해요</p>
+        <div className="body-fields">
+          {BODY_FIELDS.map((field) => (
+            <label key={field.key} className="body-field">
+              <span>{field.label}</span>
+              <span className="body-input">
+                <input
+                  type="number"
+                  inputMode="numeric"
+                  min="0"
+                  placeholder="-"
+                  value={health[field.key]}
+                  onChange={(event) => update(field.key, event.target.value)}
+                />
+                {field.unit}
+              </span>
+            </label>
+          ))}
+        </div>
+      </section>
 
       <TagField
         title="알레르기"

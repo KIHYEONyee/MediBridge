@@ -3,10 +3,12 @@ import DrugInput from './DrugInput.jsx'
 import IngredientConfirm from './IngredientConfirm.jsx'
 import DrugResult from './DrugResult.jsx'
 import PharmacistView from './PharmacistView.jsx'
+import SymptomSearch from './SymptomSearch.jsx'
 import { loadHealth } from '../health/healthStore.js'
 
 // '약 찾기' 메뉴 안의 단계들을 관리함
 // input(① 첫 화면) → confirm(② 성분 확인) → result(③ 결과) → pharmacist(④ 약사용 화면)
+// ③ 에서 반입 불가이거나 같은 약이 없으면 → symptom(증상으로 후보 찾기) → pharmacist
 function FindDrug() {
   const [step, setStep] = useState('input')
   // 첫 화면에서 입력한 내용. 뒤로 돌아와도 남아 있게 여기서 기억함
@@ -21,6 +23,8 @@ function FindDrug() {
   const [confirmed, setConfirmed] = useState(null)
   // ③ 에서 찾은 한국 약 후보
   const [drugs, setDrugs] = useState([])
+  // 증상으로 찾았을 때 ({ symptoms, candidates }). 성분으로 찾았으면 null
+  const [symptomResult, setSymptomResult] = useState(null)
 
   if (step === 'pharmacist') {
     return (
@@ -29,7 +33,21 @@ function FindDrug() {
         ingredients={confirmed.ingredients}
         allergies={form.allergies}
         drugs={drugs}
+        symptomResult={symptomResult}
+        onBack={() => setStep(symptomResult ? 'symptom' : 'result')}
+      />
+    )
+  }
+
+  if (step === 'symptom') {
+    return (
+      <SymptomSearch
+        allergies={form.allergies}
         onBack={() => setStep('result')}
+        onNext={(found) => {
+          setSymptomResult(found)
+          setStep('pharmacist')
+        }}
       />
     )
   }
@@ -42,8 +60,10 @@ function FindDrug() {
         onBack={() => setStep('confirm')}
         onNext={(found) => {
           setDrugs(found)
+          setSymptomResult(null)
           setStep('pharmacist')
         }}
+        onSymptom={() => setStep('symptom')}
       />
     )
   }

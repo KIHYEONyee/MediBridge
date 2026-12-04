@@ -124,3 +124,46 @@
   text-decoration: underline;
   text-underline-offset: 3px;
 }
+
+/* 나이·키·몸무게: 세 칸을 한 줄에 */
+.body-fields {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.body-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  color: var(--ink-2);
+  font-size: 13px;
+}
+
+.body-input {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  border-bottom: 1.5px solid var(--line);
+  color: var(--ink-2);
+  font-size: 14px;
+}
+
+.body-input:focus-within {
+  border-bottom-color: var(--ink);
+}
+
+.body-input input {
+  width: 100%;
+  min-width: 0;
+  height: 40px;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--ink);
+  font-size: 20px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  outline: none;
+}

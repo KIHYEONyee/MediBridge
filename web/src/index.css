@@ -110,3 +110,19 @@ button {
 @keyframes pulse {
   50% { opacity: 0.5; }
 }
+
+/* 약 정보의 출처와 기준일 (여러 화면에서 같이 씀) */
+.source-note {
+  margin: 24px 0 0;
+  color: var(--ink-2);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 무엇으로 찾았는지: 제목 위에 작게 (여러 화면에서 같이 씀) */
+.searched {
+  margin: 24px 0 8px;
+  color: var(--ink-2);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}

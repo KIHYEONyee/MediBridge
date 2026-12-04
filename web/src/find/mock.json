@@ -1,33 +1,70 @@
 {
   "_설명": "서버를 만들기 전까지 쓰는 가짜 데이터. readings는 AI가 읽었다고 가정한 결과, koreanDrugs는 식약처 허가정보에서 찾았다고 가정한 한국 약 (화면 시험용 예시라 실제 허가정보와 다를 수 있음)",
+  "source": {
+    "name": "식품의약품안전처 의약품 제품 허가정보",
+    "date": "2026-12-05",
+    "sample": true
+  },
+  "restricted": [
+    {
+      "en": "Codeine",
+      "ko": "코데인",
+      "reason": "마약류 성분이라 개인이 해외에서 들여오거나 우편으로 받을 수 없어요."
+    }
+  ],
+  "_restricted_설명": "반입이 안 되는 성분 (예시). 실제 목록은 식약처·관세청 자료로 바꿀 것",
   "koreanDrugs": [
     {
       "name": "타이레놀정500밀리그람",
       "company": "켄뷰",
       "type": "일반",
       "form": "정제",
-      "ingredients": [{ "en": "Paracetamol", "ko": "아세트아미노펜", "mg": 500 }]
+      "ingredients": [
+        {
+          "en": "Paracetamol",
+          "ko": "아세트아미노펜",
+          "mg": 500
+        }
+      ]
     },
     {
       "name": "타세놀정500밀리그램",
       "company": "부광약품",
       "type": "일반",
       "form": "정제",
-      "ingredients": [{ "en": "Paracetamol", "ko": "아세트아미노펜", "mg": 500 }]
+      "ingredients": [
+        {
+          "en": "Paracetamol",
+          "ko": "아세트아미노펜",
+          "mg": 500
+        }
+      ]
     },
     {
       "name": "타이레놀8시간이알서방정",
       "company": "켄뷰",
       "type": "일반",
       "form": "서방정",
-      "ingredients": [{ "en": "Paracetamol", "ko": "아세트아미노펜", "mg": 650 }]
+      "ingredients": [
+        {
+          "en": "Paracetamol",
+          "ko": "아세트아미노펜",
+          "mg": 650
+        }
+      ]
     },
     {
       "name": "어린이타이레놀현탁액",
       "company": "켄뷰",
       "type": "일반",
       "form": "시럽",
-      "ingredients": [{ "en": "Paracetamol", "ko": "아세트아미노펜", "mg": 32 }]
+      "ingredients": [
+        {
+          "en": "Paracetamol",
+          "ko": "아세트아미노펜",
+          "mg": 32
+        }
+      ]
     },
     {
       "name": "(예시) 진통감기정",
@@ -35,9 +72,21 @@
       "type": "일반",
       "form": "정제",
       "ingredients": [
-        { "en": "Paracetamol", "ko": "아세트아미노펜", "mg": 300 },
-        { "en": "Caffeine", "ko": "카페인", "mg": 50 },
-        { "en": "Ethenzamide", "ko": "에텐자미드", "mg": 100 }
+        {
+          "en": "Paracetamol",
+          "ko": "아세트아미노펜",
+          "mg": 300
+        },
+        {
+          "en": "Caffeine",
+          "ko": "카페인",
+          "mg": 50
+        },
+        {
+          "en": "Ethenzamide",
+          "ko": "에텐자미드",
+          "mg": 100
+        }
       ]
     },
     {
@@ -45,21 +94,78 @@
       "company": "한국화이자",
       "type": "일반",
       "form": "정제",
-      "ingredients": [{ "en": "Ibuprofen", "ko": "이부프로펜", "mg": 200 }]
+      "ingredients": [
+        {
+          "en": "Ibuprofen",
+          "ko": "이부프로펜",
+          "mg": 200
+        }
+      ]
     },
     {
       "name": "부루펜정200밀리그램",
       "company": "삼일제약",
       "type": "일반",
       "form": "정제",
-      "ingredients": [{ "en": "Ibuprofen", "ko": "이부프로펜", "mg": 200 }]
+      "ingredients": [
+        {
+          "en": "Ibuprofen",
+          "ko": "이부프로펜",
+          "mg": 200
+        }
+      ]
     },
     {
       "name": "(예시) 이부프로펜정600밀리그램",
       "company": "예시제약",
       "type": "전문",
       "form": "정제",
-      "ingredients": [{ "en": "Ibuprofen", "ko": "이부프로펜", "mg": 600 }]
+      "ingredients": [
+        {
+          "en": "Ibuprofen",
+          "ko": "이부프로펜",
+          "mg": 600
+        }
+      ]
+    },
+    {
+      "name": "(예시) 기침시럽",
+      "company": "예시제약",
+      "type": "일반",
+      "form": "시럽",
+      "ingredients": [
+        {
+          "en": "Dextromethorphan",
+          "ko": "덱스트로메토르판",
+          "mg": 15
+        }
+      ]
+    },
+    {
+      "name": "(예시) 콧물정",
+      "company": "예시제약",
+      "type": "일반",
+      "form": "정제",
+      "ingredients": [
+        {
+          "en": "Chlorpheniramine",
+          "ko": "클로르페니라민",
+          "mg": 2
+        }
+      ]
+    },
+    {
+      "name": "(예시) 지사정",
+      "company": "예시제약",
+      "type": "일반",
+      "form": "캡슐",
+      "ingredients": [
+        {
+          "en": "Loperamide",
+          "ko": "로페라미드",
+          "mg": 2
+        }
+      ]
     }
   ],
   "readings": {
@@ -67,36 +173,87 @@
       "product": "Panadol",
       "country": "영국",
       "confidence": "high",
-      "ingredients": [{ "en": "Paracetamol", "ko": "아세트아미노펜", "mg": 500 }]
+      "ingredients": [
+        {
+          "en": "Paracetamol",
+          "ko": "아세트아미노펜",
+          "mg": 500
+        }
+      ]
     },
     "advil": {
       "product": "Advil",
       "country": "미국",
       "confidence": "high",
-      "ingredients": [{ "en": "Ibuprofen", "ko": "이부프로펜", "mg": 200 }]
+      "ingredients": [
+        {
+          "en": "Ibuprofen",
+          "ko": "이부프로펜",
+          "mg": 200
+        }
+      ]
     },
     "panadol cold & flu": {
       "product": "Panadol Cold & Flu",
       "country": "호주",
       "confidence": "high",
       "ingredients": [
-        { "en": "Paracetamol", "ko": "아세트아미노펜", "mg": 500 },
-        { "en": "Phenylephrine", "ko": "페닐레프린", "mg": 5 }
+        {
+          "en": "Paracetamol",
+          "ko": "아세트아미노펜",
+          "mg": 500
+        },
+        {
+          "en": "Phenylephrine",
+          "ko": "페닐레프린",
+          "mg": 5
+        }
       ]
     },
     "布洛芬": {
       "product": "布洛芬缓释胶囊",
       "country": "중국",
       "confidence": "high",
-      "ingredients": [{ "en": "Ibuprofen", "ko": "이부프로펜", "mg": 300 }]
+      "ingredients": [
+        {
+          "en": "Ibuprofen",
+          "ko": "이부프로펜",
+          "mg": 300
+        }
+      ]
     },
     "photo": {
       "product": "Panadol Extra",
       "country": "말레이시아",
       "confidence": "low",
       "ingredients": [
-        { "en": "Paracetamol", "ko": "아세트아미노펜", "mg": 500 },
-        { "en": "Caffeine", "ko": "카페인", "mg": 65 }
+        {
+          "en": "Paracetamol",
+          "ko": "아세트아미노펜",
+          "mg": 500
+        },
+        {
+          "en": "Caffeine",
+          "ko": "카페인",
+          "mg": 65
+        }
+      ]
+    },
+    "cough syrup x": {
+      "product": "(예시) Cough Syrup X",
+      "country": "인도",
+      "confidence": "high",
+      "ingredients": [
+        {
+          "en": "Codeine",
+          "ko": "코데인",
+          "mg": 10
+        },
+        {
+          "en": "Chlorpheniramine",
+          "ko": "클로르페니라민",
+          "mg": 2
+        }
       ]
     }
   }

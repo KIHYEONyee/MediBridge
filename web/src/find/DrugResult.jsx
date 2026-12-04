@@ -1,10 +1,12 @@
 import { useEffect, useState } from 'react'
-import { ChevronLeft, TriangleAlert } from 'lucide-react'
+import { ChevronLeft, TriangleAlert, Ban } from 'lucide-react'
 import { searchDrugs } from './findApi.js'
+import SourceNote from './SourceNote.jsx'
 import './DrugResult.css'
 
 // ③ 결과: 같은 성분의 한국 약 후보 목록
-function DrugResult({ ingredients, allergies, onBack, onNext }) {
+// onSymptom: 증상으로 대체약 후보 찾기 화면으로
+function DrugResult({ ingredients, allergies, onBack, onNext, onSymptom }) {
   // result: 검색 결과. null이면 아직 찾는 중
   const [result, setResult] = useState(null)
 
@@ -44,6 +46,32 @@ function DrugResult({ ingredients, allergies, onBack, onNext }) {
           <div className="skeleton" />
           <div className="skeleton" />
         </div>
+      ) : result.restricted.length > 0 ? (
+        // 한국에 들여올 수 없는 성분: 약을 찾지 않고 이유를 알려 준 뒤 증상으로 안내
+        <>
+          <p className="restricted-label">
+            <Ban size={16} />
+            반입 불가 성분
+          </p>
+          <h1 className="page-title">이 약은 한국에 들여올 수 없어요</h1>
+          <ul className="restricted-list">
+            {result.restricted.map((item) => (
+              <li key={item.en}>
+                <strong>
+                  {item.ko} ({item.en})
+                </strong>
+                <span>{item.reason}</span>
+              </li>
+            ))}
+          </ul>
+          <p className="page-desc">
+            가지고 있다면 먹기 전에 약사에게 먼저 물어봐 주세요. 지금 어디가 불편한지 알려 주시면, 약사에게 물어볼 한국 약 후보를 찾아 드릴게요.
+          </p>
+          <SourceNote source={result.source} />
+          <button className="primary-button" onClick={onSymptom}>
+            증상으로 대신 먹을 약 찾기
+          </button>
+        </>
       ) : (
         <>
           <h1 className="page-title">{title}</h1>
@@ -105,9 +133,17 @@ function DrugResult({ ingredients, allergies, onBack, onNext }) {
             </ul>
           )}
 
+          <SourceNote source={result.source} />
           <p className="disclaimer">
             MediBridge는 약사 상담을 대신하지 않아요. 어떤 약을 살지는 약사와 함께 정해 주세요.
           </p>
+
+          {/* 같은 약을 못 찾았으면 증상으로 찾는 길도 열어 둠 */}
+          {result.drugs.length === 0 && !result.prescriptionOnly && (
+            <button className="text-link" onClick={onSymptom}>
+              증상으로 대신 먹을 약 찾기
+            </button>
+          )}
 
           <button className="primary-button" onClick={() => onNext(result.drugs)}>
             약사에게 보여 주기

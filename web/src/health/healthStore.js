@@ -5,6 +5,10 @@ const STORAGE_KEY = 'medibridge.health'
 
 // 아무것도 저장하지 않았을 때의 모양
 export const EMPTY_HEALTH = {
+  // 숫자지만 입력창 값 그대로 글자로 저장. 비어 있으면 ''
+  age: '',
+  height: '',
+  weight: '',
   allergies: [],
   conditions: [],
   medicines: [],

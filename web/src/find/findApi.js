@@ -1,5 +1,6 @@
 // 서버와 이야기하는 곳. 지금은 서버가 없어서 mock.json의 가짜 데이터를 돌려줌
 import mock from './mock.json'
+import symptomData from './symptoms.json'
 
 // 서버가 답하는 데 걸리는 시간을 흉내 냄 (밀리초)
 function wait(ms) {
@@ -33,6 +34,12 @@ export async function searchDrugs({ ingredients, allergies }) {
 
   const wanted = ingredients.map((item) => key(item.en))
   const allergyKeys = allergies.map(key)
+
+  // 한국에 들여올 수 없는 성분이 들어 있으면 약을 찾지 않고 알려 줌
+  const restricted = mock.restricted.filter((item) => wanted.includes(key(item.en)))
+  if (restricted.length > 0) {
+    return { restricted, drugs: [], exact: false, source: mock.source }
+  }
 
   // 약마다 찾는 성분과 얼마나 같은지 계산
   const compared = mock.koreanDrugs.map((drug) => {
@@ -80,5 +87,56 @@ export async function searchDrugs({ ingredients, allergies }) {
       a.ingredients.length - b.ingredients.length,
   )
 
-  return { exact, drugs, prescriptionOnly, removedPrescription, removedAllergy }
+  return {
+    restricted: [],
+    exact,
+    drugs,
+    prescriptionOnly,
+    removedPrescription,
+    removedAllergy,
+    source: mock.source,
+  }
+}
+
+// 증상 → 약사에게 물어볼 후보 성분과 한국 약 예시 (추천이 아님)
+// 나중에 서버로 옮기고, 후보 목록은 약사 검토를 받을 것
+export async function searchBySymptoms({ symptomIds, allergies }) {
+  await wait(500)
+
+  const chosen = symptomData.symptoms.filter((s) => symptomIds.includes(s.id))
+  // 숨쉬기 힘듦처럼 위급한 증상이 하나라도 있으면 약 대신 119 안내
+  if (chosen.some((s) => s.emergency)) {
+    return { emergency: true, candidates: [], source: symptomData.source }
+  }
+
+  const allergyKeys = allergies.map(key)
+  const restrictedKeys = mock.restricted.map((item) => key(item.en))
+
+  // 증상별 후보 성분을 겹치지 않게 모음
+  const names = [...new Set(chosen.flatMap((s) => s.ingredients))]
+  const candidates = names
+    .filter((name) => !restrictedKeys.includes(key(name)))
+    .map((name) => {
+      // 이 성분 하나만 든 한국 일반의약품
+      const drugs = mock.koreanDrugs.filter(
+        (d) => d.type === '일반' && d.ingredients.length === 1 && key(d.ingredients[0].en) === key(name),
+      )
+      const ko = drugs[0]?.ingredients[0].ko ?? null
+      return {
+        en: name,
+        ko,
+        // 어떤 증상 때문에 후보가 됐는지
+        forSymptoms: chosen.filter((s) => s.ingredients?.includes(name)).map((s) => s.ko),
+        allergy: allergyKeys.includes(key(name)) || (ko !== null && allergyKeys.includes(key(ko))),
+        examples: drugs.slice(0, 2).map((d) => d.name),
+      }
+    })
+
+  return {
+    emergency: false,
+    // 알레르기 성분은 후보에서 빼고 몇 개 뺐는지 알려 줌
+    candidates: candidates.filter((c) => !c.allergy),
+    removedAllergy: candidates.filter((c) => c.allergy).length,
+    source: symptomData.source,
+  }
 }

@@ -1,0 +1,111 @@
+.symptom-title {
+  margin-top: 24px;
+}
+
+/* 증상 고르기: 두 줄로 놓되 글자 길이에 맞춰 폭이 달라지게 */
+.symptom-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 28px;
+}
+
+.symptom-chip {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-height: 60px;
+  padding: 10px 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
+  background: var(--bg);
+  text-align: left;
+}
+
+.symptom-chip span {
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.symptom-chip small {
+  color: var(--ink-2);
+  font-size: 12px;
+}
+
+.symptom-chip.chosen {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: #ffffff;
+}
+
+.symptom-chip.chosen small {
+  color: #c9ccd1;
+}
+
+/* 119 안내 */
+.emergency-title {
+  color: var(--danger);
+}
+
+.call-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 56px;
+  margin-top: 40px;
+  border-radius: var(--radius-control);
+  background: var(--danger);
+  color: #ffffff;
+  font-size: 17px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+/* 후보 성분 목록 */
+.candidate-list {
+  margin: 32px 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1.5px solid var(--ink);
+}
+
+.candidate-list li {
+  padding: 16px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.candidate-list p {
+  margin: 0;
+}
+
+.candidate-name {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.candidate-name span {
+  color: var(--ink-2);
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.candidate-for {
+  font-size: 15px;
+}
+
+.candidate-examples {
+  margin-top: 4px !important;
+  color: var(--ink-2);
+  font-size: 13px;
+}
+
+.removed-note {
+  margin: 16px 0 0;
+  color: var(--ink-2);
+  font-size: 13px;
+}
+
+.symptom .primary-button {
+  margin-top: 24px;
+}

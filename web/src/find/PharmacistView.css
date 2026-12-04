@@ -55,6 +55,14 @@
   word-break: keep-all;
 }
 
+.fact-note {
+  display: block;
+  margin-top: 4px;
+  color: var(--ink-2);
+  font-size: 13px;
+  font-weight: 400;
+}
+
 .facts dd.allergy {
   color: var(--danger);
 }
