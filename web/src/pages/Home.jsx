@@ -1,101 +1,145 @@
 import { useState } from 'react'
+import { Camera, Plus, X } from 'lucide-react'
 import './Home.css'
 
-function Home() {
-  // 찍은 사진 (파일)과 화면에 보여 줄 미리 보기 주소
-  const [photo, setPhoto] = useState(null)
-  const [photoUrl, setPhotoUrl] = useState('')
-  // 직접 입력한 약 이름과 알레르기
-  const [drugName, setDrugName] = useState('')
-  const [allergy, setAllergy] = useState('')
+// form: 입력한 내용 (사진, 약 이름, 알레르기). FindDrug가 기억하고 있음
+function Home({ form, setForm, onSearch }) {
+  const { photo, photoUrl, drugName, allergies } = form
+  // 지금 입력 중인 알레르기 (이 화면에서만 씀)
+  const [allergyInput, setAllergyInput] = useState('')
+  const [addingAllergy, setAddingAllergy] = useState(false)
+
+  // form 안의 값 하나만 바꿈. 예: update('drugName', 'Panadol')
+  function update(key, value) {
+    setForm({ ...form, [key]: value })
+  }
 
   // 사진을 찍거나 고르면 실행됨
   function handlePhoto(event) {
     const file = event.target.files[0]
     if (!file) return
-    setPhoto(file)
-    setPhotoUrl(URL.createObjectURL(file))
+    setForm({ ...form, photo: file, photoUrl: URL.createObjectURL(file) })
   }
 
   function removePhoto() {
-    setPhoto(null)
-    setPhotoUrl('')
+    setForm({ ...form, photo: null, photoUrl: '' })
   }
 
-  // 사진이나 약 이름 중 하나는 있어야 다음으로 갈 수 있음
+  function addAllergy(event) {
+    event.preventDefault()
+    const name = allergyInput.trim()
+    if (name && !allergies.includes(name)) {
+      update('allergies', [...allergies, name])
+    }
+    setAllergyInput('')
+    setAddingAllergy(false)
+  }
+
+  function removeAllergy(name) {
+    update(
+      'allergies',
+      allergies.filter((item) => item !== name),
+    )
+  }
+
+  // 버튼 문구: 무엇으로 찾는지 알려 줌
+  let searchLabel = '사진을 찍거나 이름을 적어 주세요'
+  if (photo) searchLabel = '이 사진으로 찾기'
+  else if (drugName.trim()) searchLabel = `'${drugName.trim()}' 찾기`
   const canSearch = photo !== null || drugName.trim() !== ''
-
-  function handleSearch() {
-    // 다음 단계에서 ② 성분 확인 화면으로 연결할 예정
-    alert('다음 단계에서 ② 성분 확인 화면을 만들어요.')
-  }
 
   return (
     <div className="home">
-      <h1>MediBridge</h1>
-      <p className="home-intro">
-        고향에서 먹던 약을 찍으면, 같은 성분의 한국 약을 찾아 드려요.
-      </p>
+      <header className="home-top">
+        <span className="wordmark">MediBridge</span>
+        <button className="lang-button">EN</button>
+      </header>
 
-      {/* 1. 사진 찍기 */}
-      <section className="home-section">
-        <h2>약 상자 사진</h2>
-        {photoUrl ? (
-          <div className="photo-preview">
-            <img src={photoUrl} alt="찍은 약 상자" />
-            <button className="text-button" onClick={removePhoto}>
-              다시 찍기
-            </button>
-          </div>
-        ) : (
-          // label을 누르면 안에 숨겨 둔 input이 눌려서 카메라가 열림
-          <label className="photo-button">
-            사진 찍기
-            <input
-              type="file"
-              accept="image/*"
-              capture="environment"
-              onChange={handlePhoto}
-              hidden
-            />
-          </label>
-        )}
-      </section>
+      <h1 className="page-title home-title">
+        고향에서 먹던 약,
+        <br />
+        한국에선 뭘까요?
+      </h1>
+      <p className="page-desc">약 상자를 찍으면 성분으로 같은 한국 약을 찾아 드려요.</p>
 
-      <p className="divider">또는</p>
+      {/* 사진 영역: 네 모서리 표시가 약 상자를 맞추는 틀 */}
+      {photoUrl ? (
+        <div className="viewfinder has-photo">
+          <img src={photoUrl} alt="찍은 약 상자" />
+          <button className="retake" onClick={removePhoto}>
+            다시 찍기
+          </button>
+        </div>
+      ) : (
+        <label className="viewfinder">
+          <span className="corner tl" />
+          <span className="corner tr" />
+          <span className="corner bl" />
+          <span className="corner br" />
+          <span className="viewfinder-text">
+            <Camera size={28} strokeWidth={1.8} />
+            <strong>약 상자 찍기</strong>
+            <small>성분이 적힌 면이 보이게 찍어 주세요</small>
+          </span>
+          <input
+            type="file"
+            accept="image/*"
+            capture="environment"
+            onChange={handlePhoto}
+            hidden
+          />
+        </label>
+      )}
 
-      {/* 2. 약 이름 입력 */}
-      <section className="home-section">
-        <h2>약 이름</h2>
+      {/* 이름으로 찾기: 밑줄만 있는 입력창 */}
+      <div className="name-field">
+        <label htmlFor="drug-name">사진이 없다면, 약 이름으로</label>
         <input
-          className="text-input"
+          id="drug-name"
           type="text"
-          placeholder="예: Panadol, Tylenol"
+          placeholder="Panadol, Tylenol, 布洛芬 …"
           value={drugName}
-          onChange={(event) => setDrugName(event.target.value)}
+          onChange={(event) => update('drugName', event.target.value)}
         />
-      </section>
+      </div>
 
-      {/* 3. 알레르기 (선택) */}
-      <section className="home-section">
-        <h2>
-          알레르기 <span className="optional">(선택)</span>
-        </h2>
-        <input
-          className="text-input"
-          type="text"
-          placeholder="예: Ibuprofen, Aspirin"
-          value={allergy}
-          onChange={(event) => setAllergy(event.target.value)}
-        />
-      </section>
+      {/* 알레르기: 카드 없이 한 줄 */}
+      <div className="allergy-row">
+        <span className="allergy-label">알레르기</span>
+        <div className="allergy-list">
+          {allergies.length === 0 && !addingAllergy && (
+            <span className="allergy-none">없음</span>
+          )}
+          {allergies.map((name) => (
+            <span key={name} className="allergy-tag">
+              {name}
+              <button aria-label={`${name} 지우기`} onClick={() => removeAllergy(name)}>
+                <X size={14} />
+              </button>
+            </span>
+          ))}
+          {addingAllergy ? (
+            <form onSubmit={addAllergy}>
+              <input
+                className="allergy-input"
+                autoFocus
+                placeholder="예: Aspirin"
+                value={allergyInput}
+                onChange={(event) => setAllergyInput(event.target.value)}
+                onBlur={addAllergy}
+              />
+            </form>
+          ) : (
+            <button className="allergy-add" onClick={() => setAddingAllergy(true)}>
+              <Plus size={16} />
+              추가
+            </button>
+          )}
+        </div>
+      </div>
 
-      <button
-        className="search-button"
-        onClick={handleSearch}
-        disabled={!canSearch}
-      >
-        한국 약 찾기
+      <button className="search-button" onClick={onSearch} disabled={!canSearch}>
+        {searchLabel}
       </button>
     </div>
   )

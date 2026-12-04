@@ -1,0 +1,210 @@
+/* 위쪽: 뒤로 가기 버튼만 */
+.sub-top {
+  height: 44px;
+  margin-left: -10px;
+}
+
+.back-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: none;
+  background: none;
+}
+
+/* 어떤 약을 읽었는지: 작은 사진 + 이름 */
+.source {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 24px 0 20px;
+}
+
+.source-thumb {
+  width: 56px;
+  height: 56px;
+  border-radius: var(--radius-control);
+  object-fit: cover;
+  background: var(--tint);
+}
+
+.source-name {
+  margin: 0;
+  font-weight: 600;
+}
+
+.source-country {
+  margin: 0;
+  color: var(--ink-2);
+  font-size: 13px;
+}
+
+/* 읽는 중 */
+.reading {
+  margin-top: 24px;
+}
+
+.reading .source-thumb {
+  display: block;
+  margin-bottom: 20px;
+}
+
+.skeleton {
+  height: 56px;
+  margin-top: 32px;
+  border-radius: var(--radius-control);
+  background: var(--tint);
+  animation: pulse 1.2s ease-in-out infinite;
+}
+
+.skeleton.short {
+  width: 60%;
+  margin-top: 12px;
+}
+
+@keyframes pulse {
+  50% { opacity: 0.5; }
+}
+
+/* 확실하지 않을 때 안내 */
+.notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 20px 0 0;
+  color: var(--danger);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.notice svg {
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+/* 성분 목록: 카드 대신 선으로 나눔 */
+.ingredient-list {
+  margin: 32px 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1.5px solid var(--ink);
+}
+
+.ingredient {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.ingredient p {
+  margin: 0;
+}
+
+.ingredient-en {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.ingredient-ko {
+  color: var(--ink-2);
+  font-size: 13px;
+}
+
+/* 함량은 숫자가 눈에 띄게 크게 */
+.ingredient-mg {
+  flex-shrink: 0;
+  font-size: 22px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.ingredient-mg span {
+  color: var(--ink-2);
+  font-size: 14px;
+  font-weight: 400;
+}
+
+/* 고치는 중 */
+.ingredient.editing {
+  align-items: center;
+  gap: 8px;
+}
+
+.ingredient.editing input {
+  height: 44px;
+  padding: 0 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
+  font-size: 16px;
+}
+
+.edit-name {
+  flex: 1;
+  min-width: 0;
+}
+
+.edit-mg {
+  width: 76px;
+  text-align: right;
+}
+
+.unit {
+  color: var(--ink-2);
+  font-size: 14px;
+}
+
+.remove {
+  display: flex;
+  padding: 8px;
+  border: none;
+  background: none;
+  color: var(--ink-2);
+}
+
+.edit-actions {
+  display: flex;
+  justify-content: space-between;
+}
+
+.text-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 44px;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--ink-2);
+  font-size: 14px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.text-button.strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* 화면의 주요 버튼 (다른 화면에서도 씀) */
+.primary-button {
+  width: 100%;
+  height: 56px;
+  margin-top: 40px;
+  border: none;
+  border-radius: var(--radius-control);
+  background: var(--accent);
+  color: #ffffff;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.primary-button:disabled {
+  background: var(--tint);
+  color: var(--ink-2);
+  cursor: default;
+}

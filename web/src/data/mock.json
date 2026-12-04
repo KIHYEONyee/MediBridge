@@ -1,0 +1,41 @@
+{
+  "_설명": "서버를 만들기 전까지 쓰는 가짜 데이터. AI가 약 상자에서 읽었다고 가정한 결과",
+  "readings": {
+    "panadol": {
+      "product": "Panadol",
+      "country": "영국",
+      "confidence": "high",
+      "ingredients": [{ "en": "Paracetamol", "ko": "아세트아미노펜", "mg": 500 }]
+    },
+    "advil": {
+      "product": "Advil",
+      "country": "미국",
+      "confidence": "high",
+      "ingredients": [{ "en": "Ibuprofen", "ko": "이부프로펜", "mg": 200 }]
+    },
+    "panadol cold & flu": {
+      "product": "Panadol Cold & Flu",
+      "country": "호주",
+      "confidence": "high",
+      "ingredients": [
+        { "en": "Paracetamol", "ko": "아세트아미노펜", "mg": 500 },
+        { "en": "Phenylephrine", "ko": "페닐레프린", "mg": 5 }
+      ]
+    },
+    "布洛芬": {
+      "product": "布洛芬缓释胶囊",
+      "country": "중국",
+      "confidence": "high",
+      "ingredients": [{ "en": "Ibuprofen", "ko": "이부프로펜", "mg": 300 }]
+    },
+    "photo": {
+      "product": "Panadol Extra",
+      "country": "말레이시아",
+      "confidence": "low",
+      "ingredients": [
+        { "en": "Paracetamol", "ko": "아세트아미노펜", "mg": 500 },
+        { "en": "Caffeine", "ko": "카페인", "mg": 65 }
+      ]
+    }
+  }
+}
