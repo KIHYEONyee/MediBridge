@@ -1,6 +1,6 @@
 import { useState } from 'react'
-import Home from './Home.jsx'
-import Confirm from './Confirm.jsx'
+import DrugInput from './DrugInput.jsx'
+import IngredientConfirm from './IngredientConfirm.jsx'
 
 // '약 찾기' 메뉴 안의 단계들을 관리함
 // input(① 첫 화면) → confirm(② 성분 확인) → 다음에 result(③ 결과) 추가 예정
@@ -16,7 +16,7 @@ function FindDrug() {
 
   if (step === 'confirm') {
     return (
-      <Confirm
+      <IngredientConfirm
         form={form}
         onBack={() => setStep('input')}
         onNext={() => alert('다음 단계에서 ③ 결과 화면을 만들어요.')}
@@ -24,7 +24,7 @@ function FindDrug() {
     )
   }
 
-  return <Home form={form} setForm={setForm} onSearch={() => setStep('confirm')} />
+  return <DrugInput form={form} setForm={setForm} onSearch={() => setStep('confirm')} />
 }
 
 export default FindDrug

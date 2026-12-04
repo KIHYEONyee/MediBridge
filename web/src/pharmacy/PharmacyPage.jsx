@@ -1,4 +1,4 @@
-function Pharmacy() {
+function PharmacyPage() {
   return (
     <div style={{ paddingTop: 84 }}>
       <h1 className="page-title">약국 찾기</h1>
@@ -7,4 +7,4 @@ function Pharmacy() {
   )
 }
 
-export default Pharmacy
+export default PharmacyPage

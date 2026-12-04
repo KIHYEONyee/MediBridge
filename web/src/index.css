@@ -57,3 +57,22 @@ button {
   margin: 12px 0 0;
   color: var(--ink-2);
 }
+
+/* 화면의 주요 버튼. 강조색은 한 화면에 이 버튼 하나만 (여러 화면에서 같이 씀) */
+.primary-button {
+  width: 100%;
+  height: 56px;
+  margin-top: 40px;
+  border: none;
+  border-radius: var(--radius-control);
+  background: var(--accent);
+  color: #ffffff;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.primary-button:disabled {
+  background: var(--tint);
+  color: var(--ink-2);
+  cursor: default;
+}

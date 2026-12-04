@@ -1,10 +1,10 @@
 import { useEffect, useState } from 'react'
 import { ChevronLeft, TriangleAlert, Plus, X } from 'lucide-react'
-import { readDrug } from '../api.js'
-import './Confirm.css'
+import { readDrug } from './findApi.js'
+import './IngredientConfirm.css'
 
 // ② 성분 확인: AI가 읽은 성분이 맞는지 사용자가 확인하고, 틀리면 고침
-function Confirm({ form, onBack, onNext }) {
+function IngredientConfirm({ form, onBack, onNext }) {
   // reading: 읽은 결과. null이면 아직 읽는 중
   const [reading, setReading] = useState(null)
   const [ingredients, setIngredients] = useState([])
@@ -158,4 +158,4 @@ function Confirm({ form, onBack, onNext }) {
   )
 }
 
-export default Confirm
+export default IngredientConfirm

@@ -1,9 +1,9 @@
 import { useState } from 'react'
 import { Camera, Plus, X } from 'lucide-react'
-import './Home.css'
+import './DrugInput.css'
 
 // form: 입력한 내용 (사진, 약 이름, 알레르기). FindDrug가 기억하고 있음
-function Home({ form, setForm, onSearch }) {
+function DrugInput({ form, setForm, onSearch }) {
   const { photo, photoUrl, drugName, allergies } = form
   // 지금 입력 중인 알레르기 (이 화면에서만 씀)
   const [allergyInput, setAllergyInput] = useState('')
@@ -138,11 +138,11 @@ function Home({ form, setForm, onSearch }) {
         </div>
       </div>
 
-      <button className="search-button" onClick={onSearch} disabled={!canSearch}>
+      <button className="primary-button" onClick={onSearch} disabled={!canSearch}>
         {searchLabel}
       </button>
     </div>
   )
 }
 
-export default Home
+export default DrugInput

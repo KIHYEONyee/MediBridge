@@ -1,8 +1,8 @@
 import { useState } from 'react'
 import { Pill, MapPin, UserRound } from 'lucide-react'
-import FindDrug from './pages/FindDrug.jsx'
-import Pharmacy from './pages/Pharmacy.jsx'
-import HealthCard from './pages/HealthCard.jsx'
+import FindDrug from './find/FindDrug.jsx'
+import PharmacyPage from './pharmacy/PharmacyPage.jsx'
+import HealthCard from './health/HealthCard.jsx'
 import './App.css'
 
 // 아래 메뉴. 약사 질문 카드는 약사에게 보여 주는 화면 안에 넣을 예정
@@ -20,7 +20,7 @@ function App() {
     <div className="app">
       <main className="content">
         {page === 'home' && <FindDrug />}
-        {page === 'pharmacy' && <Pharmacy />}
+        {page === 'pharmacy' && <PharmacyPage />}
         {page === 'health' && <HealthCard />}
       </main>
 

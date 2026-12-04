@@ -1,5 +1,5 @@
 // 서버와 이야기하는 곳. 지금은 서버가 없어서 mock.json의 가짜 데이터를 돌려줌
-import mock from './data/mock.json'
+import mock from './mock.json'
 
 // 서버가 답하는 데 걸리는 시간을 흉내 냄 (밀리초)
 function wait(ms) {
