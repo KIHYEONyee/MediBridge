@@ -1,24 +1,56 @@
-// 서버와 이야기하는 곳. 지금은 서버가 없어서 mock.json의 가짜 데이터를 돌려줌
+// 서버와 이야기하는 곳. 서버가 꺼져 있으면 mock.json의 가짜 데이터로 대신함
 import mock from './mock.json'
 import symptomData from './symptoms.json'
+import { readText } from './ocr.js'
+
+// 우리 서버 주소. 배포하면 web/.env 의 VITE_API_URL 로 바꿈
+const API_URL = import.meta.env.VITE_API_URL ?? 'http://localhost:8000'
 
 // 서버가 답하는 데 걸리는 시간을 흉내 냄 (밀리초)
 function wait(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms))
 }
 
+// 서버에 POST 로 물어봄. 서버가 꺼져 있거나 오류면 null
+async function post(path, body) {
+  try {
+    const response = await fetch(`${API_URL}${path}`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body),
+    })
+    if (response.ok) return await response.json()
+  } catch {
+    // 서버가 꺼져 있음
+  }
+  return null
+}
+
 // 약 사진이나 이름 → 성분과 함량
-// 나중에 서버의 POST /read 로 바꿀 곳
 export async function readDrug({ photo, drugName }) {
-  await wait(900)
+  if (photo) {
+    // 1. 브라우저 안에서 사진의 글자를 읽고 2. 서버가 성분 대조표로 성분을 찾음
+    let text = ''
+    try {
+      text = await readText(photo)
+    } catch {
+      // 글자 인식 도구를 못 불러옴 (인터넷 끊김 등) → 직접 입력하게 함
+    }
+    const reading = text ? await post('/read', { text }) : null
+    // text: ② 화면에서 "읽은 글자 보기"로 보여 줌
+    if (reading) return { ...reading, text }
+    return { product: '찍은 약 상자', country: null, confidence: 'none', ingredients: [], text }
+  }
 
-  if (photo) return mock.readings.photo
-
-  const key = drugName.trim().toLowerCase()
-  const found = mock.readings[key]
+  // 외국 상품 이름(Panadol 등)은 아직 예시 목록으로만 앎
+  await wait(300)
+  const found = mock.readings[drugName.trim().toLowerCase()]
   if (found) return found
 
-  // 가짜 데이터에 없는 이름: 성분을 못 찾은 경우
+  // 성분 이름을 직접 적었으면 서버가 찾음 (예: Ibuprofen 200mg)
+  const reading = await post('/read', { text: drugName })
+  if (reading && reading.ingredients.length > 0) return { ...reading, product: drugName.trim() }
+
   return { product: drugName.trim(), country: null, confidence: 'none', ingredients: [] }
 }
 
@@ -26,9 +58,6 @@ export async function readDrug({ photo, drugName }) {
 function key(name) {
   return name.trim().toLowerCase()
 }
-
-// 우리 서버 주소. 배포하면 web/.env 의 VITE_API_URL 로 바꿈
-const API_URL = import.meta.env.VITE_API_URL ?? 'http://localhost:8000'
 
 // 성분 목록 → 같은 성분의 한국 약 후보
 // 서버(server/drug_search.py)가 식약처 데이터로 찾음. 서버가 꺼져 있으면 가짜 데이터로
@@ -41,17 +70,9 @@ export async function searchDrugs({ ingredients, allergies, taking = [] }) {
     return { restricted, drugs: [], exact: false, source: mock.source }
   }
 
-  try {
-    const response = await fetch(`${API_URL}/search`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ ingredients, allergies, taking }),
-    })
-    if (response.ok) return await response.json()
-  } catch {
-    // 서버가 꺼져 있으면 아래 가짜 데이터로
-  }
-  return searchMock({ ingredients, allergies })
+  const found = await post('/search', { ingredients, allergies, taking })
+  // 서버가 꺼져 있으면 가짜 데이터로
+  return found ?? searchMock({ ingredients, allergies })
 }
 
 // 서버 없이 화면을 시험할 때 쓰는 가짜 검색 (서버와 같은 규칙)

@@ -222,23 +222,6 @@
         }
       ]
     },
-    "photo": {
-      "product": "Panadol Extra",
-      "country": "말레이시아",
-      "confidence": "low",
-      "ingredients": [
-        {
-          "en": "Paracetamol",
-          "ko": "아세트아미노펜",
-          "mg": 500
-        },
-        {
-          "en": "Caffeine",
-          "ko": "카페인",
-          "mg": 65
-        }
-      ]
-    },
     "cough syrup x": {
       "product": "(예시) Cough Syrup X",
       "country": "인도",

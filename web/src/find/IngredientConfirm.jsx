@@ -58,7 +58,10 @@ function IngredientConfirm({ form, saved, onBack, onNext }) {
         <div className="reading" aria-live="polite">
           {form.photoUrl && <img className="source-thumb" src={form.photoUrl} alt="" />}
           <h1 className="page-title">성분을 읽고 있어요</h1>
-          <p className="page-desc">약 상자에 적힌 글자를 확인하는 중이에요.</p>
+          <p className="page-desc">
+            약 상자에 적힌 글자를 확인하는 중이에요.
+            {form.photo && ' 처음 한 번은 글자 인식 도구를 내려받느라 조금 더 걸려요.'}
+          </p>
           <div className="skeleton" />
           <div className="skeleton short" />
         </div>
@@ -86,8 +89,16 @@ function IngredientConfirm({ form, saved, onBack, onNext }) {
           {reading.confidence === 'low' && (
             <p className="notice">
               <TriangleAlert size={18} />
-              글자가 흐려서 확실하지 않아요. 다르면 고쳐 주세요.
+              함량을 읽지 못한 성분이 있어요. 상자를 보고 확인해 주세요.
             </p>
+          )}
+
+          {/* 사진에서 읽은 글자: 성분을 고칠 때 참고 */}
+          {reading.text !== undefined && (
+            <details className="ocr-text">
+              <summary>사진에서 읽은 글자 보기</summary>
+              <pre>{reading.text.trim() || '읽은 글자가 없어요. 밝은 곳에서 성분표가 잘 보이게 다시 찍어 보세요.'}</pre>
+            </details>
           )}
 
           {/* 성분 목록 */}

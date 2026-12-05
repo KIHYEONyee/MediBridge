@@ -156,3 +156,27 @@
   color: var(--ink);
   font-weight: 600;
 }
+
+/* 사진에서 읽은 글자 (접었다 펼 수 있음) */
+.ocr-text {
+  margin-top: 20px;
+  color: var(--ink-2);
+  font-size: 13px;
+}
+
+.ocr-text summary {
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.ocr-text pre {
+  max-height: 160px;
+  margin: 8px 0 0;
+  padding: 12px;
+  overflow: auto;
+  border-radius: var(--radius-control);
+  background: var(--tint);
+  font-family: inherit;
+  white-space: pre-wrap;
+}

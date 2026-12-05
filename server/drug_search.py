@@ -87,6 +87,46 @@ async def fetch_by_ingredient(client, mfds_name: str, otc: str, max_pages: int =
     return [i for i in items if i.get("CANCEL_NAME") == "정상" and "수출" not in i["ITEM_NAME"]]
 
 
+# 함량 표기: 500mg, 500 mg, 0.5 g, 250mcg, 2,5 mg
+DOSE = r"(\d+(?:[.,]\d+)?)\s*(mg|g|mcg|µg|μg)\b"
+
+
+def read_ingredients(text: str) -> dict:
+    """약 상자에서 읽은 글자(또는 약 이름) → 성분과 함량 (성분 대조표에 있는 성분만)"""
+    lower = text.lower()
+    found = []
+    for row in TABLE:
+        for name in row["names"]:
+            match = re.search(r"\b" + re.escape(name.lower()) + r"\b", lower)
+            if not match:
+                continue
+            # 성분 이름 바로 뒤 (없으면 바로 앞) 의 함량을 그 성분의 함량으로 봄
+            after = re.search(DOSE, lower[match.end() : match.end() + 40])
+            before = list(re.finditer(DOSE, lower[max(0, match.start() - 25) : match.start()]))
+            dose = after or (before[-1] if before else None)
+            mg = None
+            if dose:
+                amount = float(dose.group(1).replace(",", "."))
+                mg = {"mg": amount, "g": amount * 1000}.get(dose.group(2), amount / 1000)
+            found.append({"en": name, "ko": row["ko"], "mg": mg, "at": match.start()})
+            break  # 같은 성분을 다른 이름으로 또 세지 않음
+
+    # 상자에 적힌 순서대로
+    found.sort(key=lambda f: f["at"])
+    ingredients = [{"en": f["en"], "ko": f["ko"], "mg": f["mg"]} for f in found]
+
+    if not ingredients:
+        confidence = "none"
+    elif all(i["mg"] is not None for i in ingredients):
+        confidence = "high"
+    else:
+        confidence = "low"
+
+    # 약 이름은 첫 줄로 대강 짐작 (사용자가 ② 화면에서 확인)
+    first_line = next((line.strip() for line in text.splitlines() if len(line.strip()) >= 3), "")
+    return {"product": first_line[:40] or "찍은 약 상자", "country": None, "confidence": confidence, "ingredients": ingredients}
+
+
 def compare(item: dict, wanted: List[str]):
     """허가 목록의 성분(영어)과 찾는 성분 비교 → (빠진 성분 번호들, 더 들어 있는 성분 이름들)"""
     parts = [p.strip().lower() for p in (item.get("ITEM_INGR_NAME") or "").split("/") if p.strip()]

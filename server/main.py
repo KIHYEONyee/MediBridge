@@ -42,6 +42,17 @@ class SearchRequest(BaseModel):
     taking: List[str] = []
 
 
+class ReadRequest(BaseModel):
+    # 약 상자 사진에서 읽은 글자, 또는 사용자가 적은 약 이름
+    text: str
+
+
+@app.post("/read")
+def read(request: ReadRequest):
+    """글자 → 성분과 함량 (성분 대조표 기준)"""
+    return drug_search.read_ingredients(request.text)
+
+
 @app.post("/search")
 async def search(request: SearchRequest):
     """성분 → 같은 성분의 한국 약 후보"""
