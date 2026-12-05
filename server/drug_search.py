@@ -216,9 +216,18 @@ def read_ingredients(text: str) -> dict:
     else:
         confidence = "low"
 
-    # 약 이름은 첫 줄로 대강 짐작 (사용자가 ② 화면에서 확인)
-    first_line = next((line.strip() for line in text.splitlines() if len(line.strip()) >= 3), "")
-    return {"product": first_line[:40] or "찍은 약 상자", "country": None, "confidence": confidence, "ingredients": ingredients}
+    return {"product": guess_product(text), "country": None, "confidence": confidence, "ingredients": ingredients}
+
+
+def guess_product(text: str) -> str:
+    """사진에서 읽은 글자로 약 이름 짐작: 글자가 4개 이상이고 기호보다 글자가 많은 첫 줄
+    ('| g' 처럼 상자 무늬를 잘못 읽은 줄은 건너뜀). 없으면 지어내지 않음"""
+    for line in text.splitlines():
+        line = line.strip()
+        letters = sum(ch.isalpha() for ch in line)
+        if letters >= 4 and letters / len(line) >= 0.6:
+            return line[:40]
+    return "사진 속 약"
 
 
 def compare(item: dict, wanted: List[str]):
