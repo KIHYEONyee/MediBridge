@@ -2,13 +2,16 @@ import { useEffect, useState } from 'react'
 import { ChevronLeft, TriangleAlert, Ban } from 'lucide-react'
 import { searchDrugs } from './findApi.js'
 import SourceNote from './SourceNote.jsx'
+import { useLang } from '../i18n.jsx'
 import './DrugResult.css'
 
 // ③ 결과: 같은 성분의 한국 약 후보 목록
 // onSymptom: 증상으로 대체약 후보 찾기 화면으로
-function DrugResult({ ingredients, allergies, taking, onBack, onNext, onSymptom }) {
+// onGuide: 약 하나의 복용법 설명(⑦)으로
+function DrugResult({ ingredients, allergies, taking, onBack, onNext, onSymptom, onGuide }) {
   // result: 검색 결과. null이면 아직 찾는 중
   const [result, setResult] = useState(null)
+  const { t } = useLang()
 
   useEffect(() => {
     let cancelled = false
@@ -23,17 +26,26 @@ function DrugResult({ ingredients, allergies, taking, onBack, onNext, onSymptom 
   // 찾는 성분을 한 줄로. 예: "Paracetamol 500 mg · Caffeine 65 mg"
   const searchedText = ingredients.map((item) => `${item.en} ${item.mg} mg`).join(' · ')
 
-  let title = '같은 성분의 한국 약'
-  if (result && result.prescriptionOnly) title = '처방이 필요한 약이에요'
-  else if (result && result.drugs.length === 0 && result.removedAllergy > 0)
-    title = '알레르기 성분이 들어 있는 약뿐이에요'
-  else if (result && result.drugs.length === 0) title = '한국에서 같은 약을 찾지 못했어요'
-  else if (result && !result.exact) title = '똑같은 약은 없지만, 비슷한 약이 있어요'
+  let title = t('result.titleSame')
+  if (result && result.prescriptionOnly) title = t('result.titleRx')
+  else if (result && result.drugs.length === 0 && result.removedAllergy > 0) title = t('result.titleAllergy')
+  else if (result && result.drugs.length === 0) title = t('result.titleNone')
+  else if (result && !result.exact) title = t('result.titleSimilar')
+
+  // 먹는 약과의 경고 한 줄 (서버는 종류와 이름만 주고, 문장은 고른 언어로 만듦)
+  function warningText(warning) {
+    const list = (warning.items ?? []).join(', ')
+    if (warning.kind === 'taboo') {
+      return t('warn.taboo', { name: warning.name }) + (warning.detail ? ` (${warning.detail})` : '')
+    }
+    if (warning.kind === 'same') return t('warn.same', { name: warning.name, list })
+    return t('warn.effect', { name: warning.name, list })
+  }
 
   return (
     <div className="result">
       <header className="sub-top">
-        <button className="back-button" onClick={onBack} aria-label="뒤로">
+        <button className="back-button" onClick={onBack} aria-label={t('common.back')}>
           <ChevronLeft size={24} />
         </button>
       </header>
@@ -42,7 +54,7 @@ function DrugResult({ ingredients, allergies, taking, onBack, onNext, onSymptom 
 
       {result === null ? (
         <div aria-live="polite">
-          <h1 className="page-title">한국 약을 찾고 있어요</h1>
+          <h1 className="page-title">{t('result.loading')}</h1>
           <div className="skeleton" />
           <div className="skeleton" />
         </div>
@@ -51,38 +63,38 @@ function DrugResult({ ingredients, allergies, taking, onBack, onNext, onSymptom 
         <>
           <p className="restricted-label">
             <Ban size={16} />
-            반입 불가 성분
+            {t('result.restrictedLabel')}
           </p>
-          <h1 className="page-title">이 약은 한국에 들여올 수 없어요</h1>
+          <h1 className="page-title">{t('result.restrictedTitle')}</h1>
           <ul className="restricted-list">
             {result.restricted.map((item) => (
               <li key={item.en}>
                 <strong>
                   {item.ko} ({item.en})
                 </strong>
-                <span>{item.reason}</span>
+                <span>{item.reasonKey ? t(`restricted.${item.reasonKey}`) : item.reason}</span>
               </li>
             ))}
           </ul>
           <p className="page-desc">
-            가지고 있다면 먹기 전에 약사에게 먼저 물어봐 주세요. 지금 어디가 불편한지 알려 주시면, 약사에게 물어볼 한국 약 후보를 찾아 드릴게요.
+            {t('result.restrictedDesc')}
           </p>
           <SourceNote source={result.source} />
           <button className="primary-button" onClick={onSymptom}>
-            증상으로 대신 먹을 약 찾기
+            {t('common.symptomSearch')}
           </button>
         </>
       ) : (
         <>
           <h1 className="page-title">{title}</h1>
           {result.prescriptionOnly && (
-            <p className="page-desc">한국에서는 병원 처방을 받아야 살 수 있어요. 가까운 병원에 가 주세요.</p>
+            <p className="page-desc">{t('result.rxDesc')}</p>
           )}
           {!result.prescriptionOnly && result.drugs.length === 0 && (
-            <p className="page-desc">약사에게 성분을 보여 주면 비슷한 약을 골라 줄 거예요.</p>
+            <p className="page-desc">{t('result.noneDesc')}</p>
           )}
           {!result.exact && result.drugs.length > 0 && (
-            <p className="page-desc">다른 성분이 들어 있으니 약사에게 꼭 확인해 주세요.</p>
+            <p className="page-desc">{t('result.similarDesc')}</p>
           )}
 
           {/* 찾는 성분이 이미 먹고 있는 약에 들어 있으면 목록보다 먼저 알려 줌 */}
@@ -90,11 +102,12 @@ function DrugResult({ ingredients, allergies, taking, onBack, onNext, onSymptom 
             <div className="taking-alert" role="alert">
               <p className="taking-alert-title">
                 <TriangleAlert size={18} />
-                지금 먹는 약에 같은 성분이 있어요
+                {t('result.takingTitle')}
               </p>
               <p>
-                {result.takingOverlap.map((o) => `${o.name} (${o.ingredient})`).join(', ')}. 더 먹으면 하루
-                최대량을 넘을 수 있으니 약사에게 꼭 먼저 물어보세요.
+                {t('result.takingDesc', {
+                  list: result.takingOverlap.map((o) => `${o.name} (${o.ingredient})`).join(', '),
+                })}
               </p>
             </div>
           )}
@@ -116,31 +129,34 @@ function DrugResult({ ingredients, allergies, taking, onBack, onNext, onSymptom 
                   {drug.sameDose === false && (
                     <p className="drug-diff">
                       <TriangleAlert size={15} />
-                      함량이 달라요. 약사에게 확인해 주세요.
+                      {t('result.doseDiff')}
                     </p>
                   )}
                   {drug.extra.length > 0 && (
                     <p className="drug-diff">
                       <TriangleAlert size={15} />
-                      {drug.extra.map((item) => item.ko).join(', ')}이(가) 더 들어 있어요.
+                      {t('result.extra', { list: drug.extra.map((item) => item.ko).join(', ') })}
                     </p>
                   )}
                   {/* 지금 먹는 약과의 관계 (DUR): 같이 먹으면 안 됨, 같은 성분, 같은 효과 */}
                   {drug.warnings?.map((warning) => (
                     <p
-                      key={warning.text}
+                      key={warningText(warning)}
                       className={warning.level === 'danger' ? 'drug-warning danger' : 'drug-warning'}
                     >
                       <TriangleAlert size={15} />
-                      {warning.text}
+                      {warningText(warning)}
                     </p>
                   ))}
                   {drug.missing.length > 0 && (
                     <p className="drug-diff">
                       <TriangleAlert size={15} />
-                      {drug.missing.map((item) => item.en).join(', ')}은(는) 들어 있지 않아요.
+                      {t('result.missing', { list: drug.missing.map((item) => item.en).join(', ') })}
                     </p>
                   )}
+                  <button className="text-link drug-guide-link" onClick={() => onGuide(drug)}>
+                    {t('result.guide')}
+                  </button>
                 </li>
               ))}
             </ol>
@@ -150,34 +166,34 @@ function DrugResult({ ingredients, allergies, taking, onBack, onNext, onSymptom 
           {(result.removedPrescription > 0 || result.removedAllergy > 0) && (
             <ul className="removed">
               {result.removedAllergy > 0 && (
-                <li>알레르기 성분이 든 약 {result.removedAllergy}개를 뺐어요.</li>
+                <li>{t('result.removedAllergy', { n: result.removedAllergy })}</li>
               )}
               {!result.prescriptionOnly && result.removedPrescription > 0 && (
-                <li>처방이 필요한 약 {result.removedPrescription}개를 뺐어요.</li>
+                <li>{t('result.removedRx', { n: result.removedPrescription })}</li>
               )}
             </ul>
           )}
 
           {result.takingUnknown?.length > 0 && (
             <p className="removed">
-              {result.takingUnknown.join(', ')}은(는) 성분을 몰라서 같이 먹어도 되는지 확인하지 못했어요.
+              {t('result.takingUnknown', { list: result.takingUnknown.join(', ') })}
             </p>
           )}
 
           <SourceNote source={result.source} />
           <p className="disclaimer">
-            MediBridge는 약사 상담을 대신하지 않아요. 어떤 약을 살지는 약사와 함께 정해 주세요.
+            {t('common.disclaimer')}
           </p>
 
           {/* 같은 약을 못 찾았으면 증상으로 찾는 길도 열어 둠 */}
           {result.drugs.length === 0 && !result.prescriptionOnly && (
             <button className="text-link" onClick={onSymptom}>
-              증상으로 대신 먹을 약 찾기
+              {t('common.symptomSearch')}
             </button>
           )}
 
           <button className="primary-button" onClick={() => onNext(result.drugs)}>
-            약사에게 보여 주기
+            {t('common.toPharmacist')}
           </button>
         </>
       )}

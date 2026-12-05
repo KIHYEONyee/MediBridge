@@ -4,3 +4,6 @@
 # Python
 .venv/
 __pycache__/
+
+# 서버가 저장하는 번역 결과
+server/cache/

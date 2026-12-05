@@ -4,11 +4,13 @@ import IngredientConfirm from './IngredientConfirm.jsx'
 import DrugResult from './DrugResult.jsx'
 import PharmacistView from './PharmacistView.jsx'
 import SymptomSearch from './SymptomSearch.jsx'
+import DrugGuide from './DrugGuide.jsx'
 import { loadHealth } from '../health/healthStore.js'
 
 // '약 찾기' 메뉴 안의 단계들을 관리함
 // input(① 첫 화면) → confirm(② 성분 확인) → result(③ 결과) → pharmacist(④ 약사용 화면)
 // ③ 에서 반입 불가이거나 같은 약이 없으면 → symptom(증상으로 후보 찾기) → pharmacist
+// guide(⑦ 산 한국 약 설명): ③ 의 '복용법 보기' 또는 ① 의 '이미 산 한국 약' 에서
 function FindDrug() {
   const [step, setStep] = useState('input')
   // 첫 화면에서 입력한 내용. 뒤로 돌아와도 남아 있게 여기서 기억함
@@ -27,6 +29,19 @@ function FindDrug() {
   const [drugs, setDrugs] = useState([])
   // 증상으로 찾았을 때 ({ symptoms, candidates }). 성분으로 찾았으면 null
   const [symptomResult, setSymptomResult] = useState(null)
+  // ⑦ 설명을 볼 약 ({ itemSeq, name }), 첫 화면에서 들어왔으면 null. guideFrom: 뒤로 갈 단계
+  const [guideTarget, setGuideTarget] = useState(null)
+  const [guideFrom, setGuideFrom] = useState('input')
+
+  function openGuide(target, from) {
+    setGuideTarget(target)
+    setGuideFrom(from)
+    setStep('guide')
+  }
+
+  if (step === 'guide') {
+    return <DrugGuide target={guideTarget} onBack={() => setStep(guideFrom)} />
+  }
 
   if (step === 'pharmacist') {
     return (
@@ -68,6 +83,7 @@ function FindDrug() {
           setStep('pharmacist')
         }}
         onSymptom={() => setStep('symptom')}
+        onGuide={(drug) => openGuide({ itemSeq: drug.itemSeq, name: drug.name }, 'result')}
       />
     )
   }
@@ -95,6 +111,7 @@ function FindDrug() {
         setConfirmed(null)
         setStep('confirm')
       }}
+      onGuide={() => openGuide(null, 'input')}
     />
   )
 }

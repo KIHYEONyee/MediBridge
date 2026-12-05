@@ -1,34 +1,85 @@
 {
-  "_설명": "약사가 자주 묻는 질문과 답 (F7 약사 질문 카드). ko는 약사가 읽는 한국어, en은 사용자가 읽는 번역. 다른 언어는 나중에 추가",
+  "_설명": "약사가 자주 묻는 질문과 답 (F7 약사 질문 카드). ko는 약사가 읽는 한국어, en·zh·vi는 사용자가 읽는 번역",
   "questions": [
     {
       "id": "since",
       "ko": "언제부터 아프셨어요?",
       "en": "Since when have you been sick?",
+      "zh": "从什么时候开始不舒服？",
+      "vi": "Bạn bị bệnh từ khi nào?",
       "answers": [
-        { "ko": "오늘부터", "en": "Today" },
-        { "ko": "어제부터", "en": "Since yesterday" },
-        { "ko": "2~3일 전부터", "en": "2–3 days" },
-        { "ko": "일주일 넘었어요", "en": "Over a week" }
+        {
+          "ko": "오늘부터",
+          "en": "Today",
+          "zh": "今天开始",
+          "vi": "Từ hôm nay"
+        },
+        {
+          "ko": "어제부터",
+          "en": "Since yesterday",
+          "zh": "昨天开始",
+          "vi": "Từ hôm qua"
+        },
+        {
+          "ko": "2~3일 전부터",
+          "en": "2–3 days",
+          "zh": "2～3天前开始",
+          "vi": "2–3 ngày trước"
+        },
+        {
+          "ko": "일주일 넘었어요",
+          "en": "Over a week",
+          "zh": "超过一周",
+          "vi": "Hơn một tuần"
+        }
       ]
     },
     {
       "id": "medicine",
       "ko": "지금 드시는 약이 있어요?",
       "en": "Are you taking any medicine now?",
+      "zh": "现在有在吃药吗？",
+      "vi": "Bạn có đang dùng thuốc nào không?",
       "answers": [
-        { "ko": "없어요", "en": "No" },
-        { "ko": "있어요", "en": "Yes" }
+        {
+          "ko": "없어요",
+          "en": "No",
+          "zh": "没有",
+          "vi": "Không"
+        },
+        {
+          "ko": "있어요",
+          "en": "Yes",
+          "zh": "有",
+          "vi": "Có"
+        }
       ]
     },
     {
       "id": "pregnant",
       "ko": "임신 중이거나 모유 수유 중이세요?",
       "en": "Are you pregnant or breastfeeding?",
+      "zh": "是否怀孕或在哺乳？",
+      "vi": "Bạn có đang mang thai hoặc cho con bú không?",
       "answers": [
-        { "ko": "아니요", "en": "No" },
-        { "ko": "임신 중이에요", "en": "Pregnant" },
-        { "ko": "수유 중이에요", "en": "Breastfeeding" }
+        {
+          "ko": "아니요",
+          "en": "No",
+          "zh": "不是",
+          "vi": "Không"
+        },
+        {
+          "ko": "임신 중이에요",
+          "en": "Pregnant",
+          "zh": "怀孕中",
+          "vi": "Đang mang thai"
+        },
+        {
+          "ko": "수유 중이에요",
+          "en": "Breastfeeding",
+          "zh": "哺乳中",
+          "vi": "Đang cho con bú"
+        }
       ]
     }
   ]

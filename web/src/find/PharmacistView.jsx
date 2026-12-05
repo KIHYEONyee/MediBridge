@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { ChevronLeft, X } from 'lucide-react'
 import data from './questions.json'
 import { loadHealth } from '../health/healthStore.js'
+import { useLang } from '../i18n.jsx'
 import './PharmacistView.css'
 
 // ④ 약사용 화면: 약사에게 그대로 보여 주는 큰 글씨 한국어 화면 + 약사 질문 카드
@@ -12,6 +13,8 @@ function PharmacistView({ photoUrl, reading, ingredients, allergies, drugs, symp
   const [zoomed, setZoomed] = useState(false)
   // 내 정보에 저장해 둔 지병, 먹는 약, 임신·수유
   const [health] = useState(loadHealth)
+  // 사용자에게 하는 안내만 고른 언어로. 약사가 읽는 문장은 한국어 그대로
+  const { t, lang } = useLang()
   // 질문마다 고른 답. 예: { since: 1, medicine: 0 }
   // 내 정보로 알 수 있는 답은 미리 골라 둠 (숫자는 questions.json의 답 순서)
   const [answers, setAnswers] = useState(() => ({
@@ -41,13 +44,13 @@ function PharmacistView({ photoUrl, reading, ingredients, allergies, drugs, symp
   return (
     <div className="pharmacist">
       <header className="sub-top">
-        <button className="back-button" onClick={onBack} aria-label="뒤로">
+        <button className="back-button" onClick={onBack} aria-label={t('common.back')}>
           <ChevronLeft size={24} />
         </button>
       </header>
 
       {/* 사용자에게: 이 화면을 보여 주라는 안내 */}
-      <p className="show-hint">Show this screen to the pharmacist</p>
+      <p className="show-hint">{t('ph.showHint')}</p>
 
       {/* 약사에게: 가장 중요한 한 문장 */}
       <p className="to-pharmacist">약사님, 안녕하세요.</p>
@@ -141,12 +144,12 @@ function PharmacistView({ photoUrl, reading, ingredients, allergies, drugs, symp
       {/* 약사 질문 카드: 한국어 질문 + 번역, 답은 버튼으로 */}
       <section className="questions">
         <h2>약사님이 물어보시면</h2>
-        <p className="questions-hint">If the pharmacist asks, tap your answer.</p>
+        <p className="questions-hint">{t('ph.questionsHint')}</p>
 
         {data.questions.map((question) => (
           <div key={question.id} className="question">
             <p className="question-ko">{question.ko}</p>
-            <p className="question-en">{question.en}</p>
+            {lang !== 'ko' && <p className="question-en">{question[lang]}</p>}
             <div className="answer-list">
               {question.answers.map((answer, index) => (
                 <button
@@ -156,7 +159,7 @@ function PharmacistView({ photoUrl, reading, ingredients, allergies, drugs, symp
                   aria-pressed={answers[question.id] === index}
                 >
                   <span className="answer-ko">{answer.ko}</span>
-                  <span className="answer-en">{answer.en}</span>
+                  {lang !== 'ko' && <span className="answer-en">{answer[lang]}</span>}
                 </button>
               ))}
             </div>

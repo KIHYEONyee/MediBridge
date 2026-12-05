@@ -1,14 +1,89 @@
 {
   "_설명": "증상 → 약사에게 물어볼 후보 성분 (예시, 약사 검토 전). 추천이 아니라 약사와 이야기할 출발점. emergency가 true인 증상은 약 대신 119 안내",
-  "source": { "name": "MediBridge 예시 데이터 (약사 검토 전)", "date": "2026-12-05", "sample": true },
+  "source": {
+    "name": "MediBridge 예시 데이터 (약사 검토 전)",
+    "date": "2026-12-05",
+    "sample": true
+  },
   "symptoms": [
-    { "id": "fever", "ko": "열이 나요", "en": "Fever", "ingredients": ["Paracetamol", "Ibuprofen"] },
-    { "id": "headache", "ko": "머리가 아파요", "en": "Headache", "ingredients": ["Paracetamol", "Ibuprofen"] },
-    { "id": "muscle", "ko": "몸살, 근육통", "en": "Body aches", "ingredients": ["Paracetamol", "Ibuprofen"] },
-    { "id": "cough", "ko": "기침해요", "en": "Cough", "ingredients": ["Dextromethorphan"] },
-    { "id": "runny", "ko": "콧물, 재채기", "en": "Runny nose", "ingredients": ["Chlorpheniramine"] },
-    { "id": "diarrhea", "ko": "설사해요", "en": "Diarrhea", "ingredients": ["Loperamide"] },
-    { "id": "breath", "ko": "숨쉬기 힘들어요", "en": "Hard to breathe", "emergency": true },
-    { "id": "chest", "ko": "가슴이 아파요", "en": "Chest pain", "emergency": true }
+    {
+      "id": "fever",
+      "ko": "열이 나요",
+      "en": "Fever",
+      "zh": "发烧",
+      "vi": "Sốt",
+      "ingredients": [
+        "Paracetamol",
+        "Ibuprofen"
+      ]
+    },
+    {
+      "id": "headache",
+      "ko": "머리가 아파요",
+      "en": "Headache",
+      "zh": "头痛",
+      "vi": "Đau đầu",
+      "ingredients": [
+        "Paracetamol",
+        "Ibuprofen"
+      ]
+    },
+    {
+      "id": "muscle",
+      "ko": "몸살, 근육통",
+      "en": "Body aches",
+      "zh": "全身酸痛、肌肉痛",
+      "vi": "Đau nhức cơ thể",
+      "ingredients": [
+        "Paracetamol",
+        "Ibuprofen"
+      ]
+    },
+    {
+      "id": "cough",
+      "ko": "기침해요",
+      "en": "Cough",
+      "zh": "咳嗽",
+      "vi": "Ho",
+      "ingredients": [
+        "Dextromethorphan"
+      ]
+    },
+    {
+      "id": "runny",
+      "ko": "콧물, 재채기",
+      "en": "Runny nose",
+      "zh": "流鼻涕、打喷嚏",
+      "vi": "Sổ mũi, hắt hơi",
+      "ingredients": [
+        "Chlorpheniramine"
+      ]
+    },
+    {
+      "id": "diarrhea",
+      "ko": "설사해요",
+      "en": "Diarrhea",
+      "zh": "腹泻",
+      "vi": "Tiêu chảy",
+      "ingredients": [
+        "Loperamide"
+      ]
+    },
+    {
+      "id": "breath",
+      "ko": "숨쉬기 힘들어요",
+      "en": "Hard to breathe",
+      "zh": "呼吸困难",
+      "vi": "Khó thở",
+      "emergency": true
+    },
+    {
+      "id": "chest",
+      "ko": "가슴이 아파요",
+      "en": "Chest pain",
+      "zh": "胸痛",
+      "vi": "Đau ngực",
+      "emergency": true
+    }
   ]
 }

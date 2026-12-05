@@ -167,3 +167,11 @@
   font-variant-numeric: tabular-nums;
   outline: none;
 }
+
+/* 제목 옆 언어 고르기 */
+.health-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}

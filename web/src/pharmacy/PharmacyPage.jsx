@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Phone, Navigation, LocateFixed } from 'lucide-react'
 import { loadKakaoMap, getMyPosition } from './kakaoMap.js'
+import { useLang } from '../i18n.jsx'
 import './PharmacyPage.css'
 
 // 카카오 장소 분류에서 약국을 뜻하는 코드
@@ -24,6 +25,7 @@ function PharmacyPage() {
   const [pharmacies, setPharmacies] = useState([])
   const [selected, setSelected] = useState(null)
   const [place, setPlace] = useState('')
+  const { t } = useLang()
 
   // 검색 결과를 지도에 표시하고 목록으로 저장
   function showResults(kakao, results) {
@@ -75,7 +77,7 @@ function PharmacyPage() {
         PHARMACY_CODE,
         (results, searchStatus) => {
           if (searchStatus === kakao.maps.services.Status.ERROR) {
-            setErrorText('약국을 찾지 못했어요. 잠시 뒤 다시 해 주세요.')
+            setErrorText(t('pharmacy.error'))
             setStatus('error')
             return
           }
@@ -127,19 +129,21 @@ function PharmacyPage() {
   // 화면이 처음 열릴 때 한 번 찾기 (처음 status는 이미 'loading')
   useEffect(() => {
     findNearby()
+    // 화면을 열 때 한 번만 찾음 (언어를 바꿔도 다시 찾지 않게)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
   return (
     <div className="pharmacy">
-      <h1 className="page-title">가까운 약국</h1>
-      <p className="page-desc">영업시간은 약국마다 달라요. 가기 전에 전화하거나 카카오맵에서 확인해 주세요.</p>
+      <h1 className="page-title">{t('pharmacy.title')}</h1>
+      <p className="page-desc">{t('pharmacy.desc')}</p>
 
       <div className="map-wrap">
         <div ref={mapBox} className="map" />
-        {status === 'loading' && <p className="map-status">내 위치를 찾고 있어요…</p>}
+        {status === 'loading' && <p className="map-status">{t('pharmacy.locating')}</p>}
         {status === 'error' && <p className="map-status">{errorText}</p>}
         {status !== 'loading' && (
-          <button className="relocate" onClick={searchNearMe} aria-label="내 위치에서 다시 찾기">
+          <button className="relocate" onClick={searchNearMe} aria-label={t('pharmacy.relocate')}>
             <LocateFixed size={20} />
           </button>
         )}
@@ -147,10 +151,10 @@ function PharmacyPage() {
 
       {status === 'denied' && (
         <form className="place-search" onSubmit={searchByPlace}>
-          <label htmlFor="place">위치를 쓸 수 없어요. 동네 이름으로 찾아 주세요</label>
+          <label htmlFor="place">{t('pharmacy.placeLabel')}</label>
           <input
             id="place"
-            placeholder="예: 신촌, 강남역"
+            placeholder={t('pharmacy.placePlaceholder')}
             value={place}
             onChange={(event) => setPlace(event.target.value)}
           />
@@ -158,7 +162,7 @@ function PharmacyPage() {
       )}
 
       {status === 'ready' && pharmacies.length === 0 && (
-        <p className="page-desc">근처에서 약국을 찾지 못했어요.</p>
+        <p className="page-desc">{t('pharmacy.none')}</p>
       )}
 
       <ul className="pharmacy-list">
@@ -173,7 +177,7 @@ function PharmacyPage() {
             </button>
             <div className="pharmacy-actions">
               {item.phone && (
-                <a href={`tel:${item.phone}`} aria-label={`${item.place_name}에 전화`}>
+                <a href={`tel:${item.phone}`} aria-label={t('pharmacy.call', { name: item.place_name })}>
                   <Phone size={18} />
                 </a>
               )}
@@ -181,7 +185,7 @@ function PharmacyPage() {
                 href={`https://map.kakao.com/link/to/${encodeURIComponent(item.place_name)},${item.y},${item.x}`}
                 target="_blank"
                 rel="noreferrer"
-                aria-label={`${item.place_name} 길찾기`}
+                aria-label={t('pharmacy.route', { name: item.place_name })}
               >
                 <Navigation size={18} />
               </a>
@@ -190,7 +194,7 @@ function PharmacyPage() {
         ))}
       </ul>
 
-      {pharmacies.length > 0 && <p className="source-note">출처 카카오맵 장소 검색</p>}
+      {pharmacies.length > 0 && <p className="source-note">{t('pharmacy.source')}</p>}
     </div>
   )
 }

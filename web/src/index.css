@@ -126,3 +126,60 @@ button {
   font-size: 13px;
   font-variant-numeric: tabular-nums;
 }
+
+/* 밑줄 글자 버튼 (여러 화면에서 같이 씀) */
+.text-link {
+  display: block;
+  margin-top: 24px;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* 이름 입력: 상자 대신 밑줄 (여러 화면에서 같이 씀) */
+.name-field {
+  margin-top: 32px;
+}
+
+.name-field label {
+  display: block;
+  color: var(--ink-2);
+  font-size: 13px;
+}
+
+.name-field input {
+  width: 100%;
+  height: 48px;
+  padding: 0;
+  border: none;
+  border-bottom: 1.5px solid var(--line);
+  border-radius: 0;
+  background: none;
+  font-size: 18px;
+  outline: none;
+}
+
+.name-field input:focus {
+  border-bottom-color: var(--ink);
+}
+
+.name-field input::placeholder {
+  color: #a3a8af;
+}
+
+/* 언어 고르기 (첫 화면, 내 정보 오른쪽 위) */
+.lang-picker {
+  height: 36px;
+  padding: 0 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-tag);
+  background: var(--bg);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}

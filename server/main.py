@@ -15,6 +15,7 @@ from pydantic import BaseModel
 # MediBridge/.env 의 MFDS_API_KEY 를 읽어 옴
 load_dotenv(Path(__file__).parent.parent / ".env")
 
+import drug_guide  # noqa: E402
 import drug_search  # noqa: E402  (.env 를 읽은 다음에 불러옴)
 
 app = FastAPI(title="MediBridge")
@@ -65,5 +66,23 @@ async def search(request: SearchRequest):
         return await drug_search.search(
             [i.model_dump() for i in request.ingredients], request.allergies, request.taking
         )
+    except httpx.HTTPError:
+        raise HTTPException(status_code=502, detail="식약처 데이터를 불러오지 못했어요")
+
+
+class ExplainRequest(BaseModel):
+    # 셋 중 하나: 품목기준코드(③ 결과의 약), 한국 약 이름, 한국 약 상자 사진에서 읽은 글자
+    itemSeq: Optional[str] = None
+    name: Optional[str] = None
+    text: Optional[str] = None
+    # 설명을 번역할 언어 (ko, en, zh, vi)
+    lang: str = "ko"
+
+
+@app.post("/explain")
+async def explain(request: ExplainRequest):
+    """산 한국 약의 쉬운 설명 (e약은요)"""
+    try:
+        return await drug_guide.explain(request.itemSeq, request.name, request.text, request.lang)
     except httpx.HTTPError:
         raise HTTPException(status_code=502, detail="식약처 데이터를 불러오지 못했어요")

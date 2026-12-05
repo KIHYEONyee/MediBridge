@@ -60,7 +60,8 @@ async def taboos_of(client, item_seq) -> List[dict]:
 
 
 async def add_warnings(client, drugs: List[dict], taking: List[dict]) -> None:
-    """찾은 약마다 먹는 약과의 경고를 drug['warnings'] 에 넣음"""
+    """찾은 약마다 먹는 약과의 경고를 drug['warnings'] 에 넣음
+    문장은 화면이 고른 언어로 만들어서, 여기서는 종류(kind)와 이름만 넘김"""
     effects = await asyncio.gather(*[effects_of(client, d["itemSeq"]) for d in drugs])
     taboos = await asyncio.gather(*[taboos_of(client, d["itemSeq"]) for d in drugs])
 
@@ -71,21 +72,17 @@ async def add_warnings(client, drugs: List[dict], taking: List[dict]) -> None:
             for row in drug_taboos:
                 if any(same_ingredient(row.get("MIXTURE_INGR_KOR_NAME"), ko) for ko in t["ingredients"]):
                     reason = (row.get("PROHBT_CONTENT") or "").strip()
-                    warnings.append(
-                        {"level": "danger", "text": f"같이 먹으면 안 되는 약: {t['name']}" + (f" ({reason})" if reason else "")}
-                    )
+                    warnings.append({"level": "danger", "kind": "taboo", "name": t["name"], "detail": reason})
                     break
             # ② 같은 성분: 같이 먹으면 하루 최대량을 넘을 수 있음
             shared = [p["ko"] for p in drug["ingredients"] if any(same_ingredient(p["ko"], ko) for ko in t["ingredients"])]
             if shared:
-                warnings.append(
-                    {"level": "danger", "text": f"지금 먹는 {t['name']}에도 같은 성분({', '.join(shared)})이 있어요"}
-                )
+                warnings.append({"level": "danger", "kind": "same", "name": t["name"], "items": shared})
             # ③ 같은 효과의 약 (효능군 중복)
             same_effect = drug_effects & t.get("effects", set())
             if same_effect and not shared:
                 warnings.append(
-                    {"level": "caution", "text": f"같은 효과의 약을 먹고 있어요: {t['name']} ({', '.join(same_effect)})"}
+                    {"level": "caution", "kind": "effect", "name": t["name"], "items": sorted(same_effect)}
                 )
         drug["warnings"] = warnings
 

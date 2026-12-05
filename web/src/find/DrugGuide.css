@@ -1,0 +1,98 @@
+.guide-title {
+  margin-top: 24px;
+}
+
+/* 한국 약 상자 찍기: 첫 화면의 큰 사진 칸보다 작게 (이 화면에선 보조 입력) */
+.guide-photo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 64px;
+  margin-top: 32px;
+  padding: 0 20px;
+  border-radius: var(--radius-control);
+  background: var(--tint);
+  font-size: 17px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* 약 사진 + 이름 */
+.guide-head {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.guide-head img {
+  width: 88px;
+  height: 56px;
+  flex-shrink: 0;
+  border-radius: var(--radius-tag);
+  object-fit: cover;
+  background: var(--tint);
+}
+
+.guide-name {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.3;
+  word-break: keep-all;
+}
+
+.guide-company {
+  margin: 2px 0 0;
+  color: var(--ink-2);
+  font-size: 13px;
+}
+
+/* 설명 묶음: 굵은 선 하나로 구분 */
+.guide-section {
+  margin-top: 28px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+
+.guide-section h2 {
+  margin: 0 0 6px;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.guide-section p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.6;
+  white-space: pre-line;
+  word-break: keep-all;
+}
+
+/* 첫 묶음(어떻게 먹나요)은 산 다음에 가장 중요해서 크게 */
+.guide-section.first {
+  border-top: 1.5px solid var(--ink);
+}
+
+.guide-section.first p {
+  font-size: 17px;
+}
+
+.guide-note {
+  margin: 8px 0 0;
+  color: var(--ink-2);
+  font-size: 13px;
+}
+
+/* 자동 번역 안내 + 원문 보기 */
+.guide-translation {
+  margin: 20px 0 0;
+  color: var(--ink-2);
+  font-size: 13px;
+}
+
+.guide-translation .text-link {
+  display: inline;
+  margin-left: 6px;
+  font-size: 13px;
+}

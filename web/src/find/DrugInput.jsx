@@ -1,10 +1,13 @@
 import { useState } from 'react'
 import { Camera, Plus, X } from 'lucide-react'
+import { useLang, LanguagePicker } from '../i18n.jsx'
 import './DrugInput.css'
 
 // form: 입력한 내용 (사진, 약 이름, 알레르기). FindDrug가 기억하고 있음
-function DrugInput({ form, setForm, onSearch }) {
+// onGuide: 이미 산 한국 약의 설명(⑦)으로
+function DrugInput({ form, setForm, onSearch, onGuide }) {
   const { photo, photoUrl, drugName, allergies } = form
+  const { t } = useLang()
   // 지금 입력 중인 알레르기 (이 화면에서만 씀)
   const [allergyInput, setAllergyInput] = useState('')
   const [addingAllergy, setAddingAllergy] = useState(false)
@@ -43,31 +46,31 @@ function DrugInput({ form, setForm, onSearch }) {
   }
 
   // 버튼 문구: 무엇으로 찾는지 알려 줌
-  let searchLabel = '사진을 찍거나 이름을 적어 주세요'
-  if (photo) searchLabel = '이 사진으로 찾기'
-  else if (drugName.trim()) searchLabel = `'${drugName.trim()}' 찾기`
+  let searchLabel = t('input.ctaEmpty')
+  if (photo) searchLabel = t('input.ctaPhoto')
+  else if (drugName.trim()) searchLabel = t('input.ctaName', { name: drugName.trim() })
   const canSearch = photo !== null || drugName.trim() !== ''
 
   return (
     <div className="home">
       <header className="home-top">
         <span className="wordmark">MediBridge</span>
-        <button className="lang-button">EN</button>
+        <LanguagePicker />
       </header>
 
       <h1 className="page-title home-title">
-        고향에서 먹던 약,
+        {t('input.title1')}
         <br />
-        한국에선 뭘까요?
+        {t('input.title2')}
       </h1>
-      <p className="page-desc">약 상자를 찍으면 성분으로 같은 한국 약을 찾아 드려요.</p>
+      <p className="page-desc">{t('input.desc')}</p>
 
       {/* 사진 영역: 네 모서리 표시가 약 상자를 맞추는 틀 */}
       {photoUrl ? (
         <div className="viewfinder has-photo">
-          <img src={photoUrl} alt="찍은 약 상자" />
+          <img src={photoUrl} alt={t('input.photoAlt')} />
           <button className="retake" onClick={removePhoto}>
-            다시 찍기
+            {t('input.retake')}
           </button>
         </div>
       ) : (
@@ -78,8 +81,8 @@ function DrugInput({ form, setForm, onSearch }) {
           <span className="corner br" />
           <span className="viewfinder-text">
             <Camera size={28} strokeWidth={1.8} />
-            <strong>약 상자 찍기</strong>
-            <small>성분이 적힌 면이 보이게 찍어 주세요</small>
+            <strong>{t('input.shoot')}</strong>
+            <small>{t('input.shootHint')}</small>
           </span>
           <input
             type="file"
@@ -93,7 +96,7 @@ function DrugInput({ form, setForm, onSearch }) {
 
       {/* 이름으로 찾기: 밑줄만 있는 입력창 */}
       <div className="name-field">
-        <label htmlFor="drug-name">사진이 없다면, 약 이름으로</label>
+        <label htmlFor="drug-name">{t('input.nameLabel')}</label>
         <input
           id="drug-name"
           type="text"
@@ -105,15 +108,15 @@ function DrugInput({ form, setForm, onSearch }) {
 
       {/* 알레르기: 카드 없이 한 줄 */}
       <div className="allergy-row">
-        <span className="allergy-label">알레르기</span>
+        <span className="allergy-label">{t('input.allergy')}</span>
         <div className="allergy-list">
           {allergies.length === 0 && !addingAllergy && (
-            <span className="allergy-none">없음</span>
+            <span className="allergy-none">{t('common.none')}</span>
           )}
           {allergies.map((name) => (
             <span key={name} className="allergy-tag">
               {name}
-              <button aria-label={`${name} 지우기`} onClick={() => removeAllergy(name)}>
+              <button aria-label={t('common.remove', { name })} onClick={() => removeAllergy(name)}>
                 <X size={14} />
               </button>
             </span>
@@ -123,7 +126,7 @@ function DrugInput({ form, setForm, onSearch }) {
               <input
                 className="allergy-input"
                 autoFocus
-                placeholder="예: Aspirin"
+                placeholder={t('input.allergyPlaceholder')}
                 value={allergyInput}
                 onChange={(event) => setAllergyInput(event.target.value)}
                 onBlur={addAllergy}
@@ -132,7 +135,7 @@ function DrugInput({ form, setForm, onSearch }) {
           ) : (
             <button className="allergy-add" onClick={() => setAddingAllergy(true)}>
               <Plus size={16} />
-              추가
+              {t('common.add')}
             </button>
           )}
         </div>
@@ -140,6 +143,11 @@ function DrugInput({ form, setForm, onSearch }) {
 
       <button className="primary-button" onClick={onSearch} disabled={!canSearch}>
         {searchLabel}
+      </button>
+
+      {/* 약을 이미 샀다면: 한국 약의 먹는 법 보기 */}
+      <button className="text-link guide-entry" onClick={onGuide}>
+        {t('input.guideEntry')}
       </button>
     </div>
   )

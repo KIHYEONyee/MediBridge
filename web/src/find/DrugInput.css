@@ -12,16 +12,6 @@
   letter-spacing: -0.01em;
 }
 
-.lang-button {
-  min-width: 44px;
-  height: 32px;
-  padding: 0 10px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-tag);
-  background: none;
-  font-size: 13px;
-  font-weight: 600;
-}
 
 /* 큰 제목은 위쪽을 넉넉히 띄워서 화면의 시작점으로 */
 .home-title {
@@ -98,37 +88,6 @@
   font-weight: 600;
 }
 
-/* 이름 입력: 상자 대신 밑줄 */
-.name-field {
-  margin-top: 32px;
-}
-
-.name-field label {
-  display: block;
-  color: var(--ink-2);
-  font-size: 13px;
-}
-
-.name-field input {
-  width: 100%;
-  height: 48px;
-  padding: 0;
-  border: none;
-  border-bottom: 1.5px solid var(--line);
-  border-radius: 0;
-  background: none;
-  font-size: 18px;
-  outline: none;
-}
-
-.name-field input:focus {
-  border-bottom-color: var(--ink);
-}
-
-.name-field input::placeholder {
-  color: #a3a8af;
-}
-
 /* 알레르기 한 줄 */
 .allergy-row {
   display: flex;
@@ -197,4 +156,11 @@
   border: 1px solid var(--ink);
   border-radius: var(--radius-tag);
   font-size: 14px;
+}
+
+/* 이미 산 약 설명 보기: 주요 버튼 아래 작게 */
+.guide-entry {
+  margin-top: 20px;
+  color: var(--ink-2);
+  font-weight: 400;
 }

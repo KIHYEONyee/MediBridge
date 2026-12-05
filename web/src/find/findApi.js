@@ -53,6 +53,22 @@ export async function readDrug({ photo, drugName }) {
   return { product: drugName.trim(), country: null, confidence: 'none', ingredients: [] }
 }
 
+// 산 한국 약의 쉬운 설명 (e약은요). target: { itemSeq } 또는 { name } 또는 { photo }
+// lang: 설명을 번역할 언어 (ko 면 번역 안 함)
+export async function explainDrug(target, lang = 'ko') {
+  if (target.photo) {
+    let text = ''
+    try {
+      text = await readText(target.photo, 'kor')
+    } catch {
+      // 글자 인식 도구를 못 불러옴
+    }
+    return (await post('/explain', { text, lang })) ?? { found: false, offline: true }
+  }
+  // 서버가 꺼져 있으면 설명을 가져올 수 없음
+  return (await post('/explain', { ...target, lang })) ?? { found: false, offline: true }
+}
+
 // 성분 이름을 비교하기 쉽게 소문자로
 function key(name) {
   return name.trim().toLowerCase()
@@ -166,7 +182,7 @@ export async function searchBySymptoms({ symptomIds, allergies }) {
         en: name,
         ko,
         // 어떤 증상 때문에 후보가 됐는지
-        forSymptoms: chosen.filter((s) => s.ingredients?.includes(name)).map((s) => s.ko),
+        forSymptoms: chosen.filter((s) => s.ingredients?.includes(name)).map((s) => s.id),
         allergy: allergyKeys.includes(key(name)) || (ko !== null && allergyKeys.includes(key(ko))),
         examples: drugs.slice(0, 2).map((d) => d.name),
       }
