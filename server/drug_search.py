@@ -87,6 +87,13 @@ async def fetch_by_ingredient(client, mfds_name: str, otc: str, max_pages: int =
     return [i for i in items if i.get("CANCEL_NAME") == "정상" and "수출" not in i["ITEM_NAME"]]
 
 
+# 성분 이름 뒤에 붙는 염·수화물 이름 (예: Esomeprazole magnesium trihydrate)
+SALT_AFTER = (
+    r"(?:\s+(?:sodium|potassium|calcium|magnesium|hydrochloride|hcl|sulfate|sulphate|maleate|"
+    r"citrate|phosphate|hydrobromide|hbr|acetate|tartrate|mesylate|besylate|succinate|fumarate|"
+    r"monohydrate|dihydrate|trihydrate|hydrate)\b)+"
+)
+
 # 함량 표기: 500mg, 500 mg, 0.5 g, 250mcg, 2,5 mg
 DOSE = r"(\d+(?:[.,]\d+)?)\s*(mg|g|mcg|µg|μg)\b"
 
@@ -94,22 +101,43 @@ DOSE = r"(\d+(?:[.,]\d+)?)\s*(mg|g|mcg|µg|μg)\b"
 def read_ingredients(text: str) -> dict:
     """약 상자에서 읽은 글자(또는 약 이름) → 성분과 함량 (성분 대조표에 있는 성분만)"""
     lower = text.lower()
-    found = []
-    for row in TABLE:
+    # 첨가제 목록(비활성 성분)부터는 읽지 않음: 유당, 전분 같은 것이 성분으로 잡히지 않게
+    cut = re.search(r"inactive|excipient|other ingredients|첨가제", lower)
+    if cut:
+        lower = lower[: cut.start()]
+
+    # 대조표의 모든 이름을 찾아봄 (row 번호, 이름, 시작, 끝)
+    matches = []
+    for index, row in enumerate(TABLE):
         for name in row["names"]:
             match = re.search(r"\b" + re.escape(name.lower()) + r"\b", lower)
-            if not match:
-                continue
-            # 성분 이름 바로 뒤 (없으면 바로 앞) 의 함량을 그 성분의 함량으로 봄
-            after = re.search(DOSE, lower[match.end() : match.end() + 40])
-            before = list(re.finditer(DOSE, lower[max(0, match.start() - 25) : match.start()]))
-            dose = after or (before[-1] if before else None)
-            mg = None
-            if dose:
-                amount = float(dose.group(1).replace(",", "."))
-                mg = {"mg": amount, "g": amount * 1000}.get(dose.group(2), amount / 1000)
-            found.append({"en": name, "ko": row["ko"], "mg": mg, "at": match.start()})
-            break  # 같은 성분을 다른 이름으로 또 세지 않음
+            if match:
+                # 'Esomeprazole magnesium' 처럼 바로 뒤의 염 이름도 이 성분에 포함 (따로 세지 않게)
+                salt = re.match(SALT_AFTER, lower[match.end() :])
+                end = match.end() + (salt.end() if salt else 0)
+                matches.append((index, name, match.start(), end))
+
+    # 긴 이름부터 정함: 'Magnesium Oxide' 를 찾았으면 그 안의 'Magnesium' 은 따로 세지 않음
+    matches.sort(key=lambda m: m[3] - m[2], reverse=True)
+    taken, used_rows, found = [], set(), []
+    for index, name, start, end in matches:
+        if index in used_rows or any(start < e and s < end for s, e in taken):
+            continue
+        taken.append((start, end))
+        used_rows.add(index)
+        # 성분 이름 바로 뒤 (없으면 바로 앞) 의 함량을 그 성분의 함량으로 봄
+        after = re.search(DOSE, lower[end : end + 40])
+        before = list(re.finditer(DOSE, lower[max(0, start - 25) : start]))
+        dose = after or (before[-1] if before else None)
+        mg = None
+        if dose:
+            amount = float(dose.group(1).replace(",", "."))
+            mg = {"mg": amount, "g": amount * 1000}.get(dose.group(2), amount / 1000)
+        found.append({"en": name, "ko": TABLE[index]["ko"], "mg": mg, "at": start})
+
+    # 함량이 적힌 성분이 있으면, 함량 없이 이름만 나온 것(설명 문구 속 단어 등)은 뺌
+    if any(f["mg"] is not None for f in found):
+        found = [f for f in found if f["mg"] is not None]
 
     # 상자에 적힌 순서대로
     found.sort(key=lambda f: f["at"])
