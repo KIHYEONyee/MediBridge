@@ -48,9 +48,12 @@ class ReadRequest(BaseModel):
 
 
 @app.post("/read")
-def read(request: ReadRequest):
-    """글자 → 성분과 함량 (성분 대조표 기준)"""
-    return drug_search.read_ingredients(request.text)
+async def read(request: ReadRequest):
+    """글자(사진에서 읽은 글자 또는 약 이름) → 성분과 함량"""
+    try:
+        return await drug_search.read_any(request.text)
+    except httpx.HTTPError:
+        raise HTTPException(status_code=502, detail="식약처 데이터를 불러오지 못했어요")
 
 
 @app.post("/search")

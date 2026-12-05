@@ -42,15 +42,14 @@ export async function readDrug({ photo, drugName }) {
     return { product: '찍은 약 상자', country: null, confidence: 'none', ingredients: [], text }
   }
 
-  // 외국 상품 이름(Panadol 등)은 아직 예시 목록으로만 앎
+  // 서버가 성분 이름, 외국 상품 이름(Tylenol), 한국 약 이름(타이레놀) 순서로 찾음
+  const reading = await post('/read', { text: drugName })
+  if (reading) return reading
+
+  // 서버가 꺼져 있으면 예시 목록으로
   await wait(300)
   const found = mock.readings[drugName.trim().toLowerCase()]
   if (found) return found
-
-  // 성분 이름을 직접 적었으면 서버가 찾음 (예: Ibuprofen 200mg)
-  const reading = await post('/read', { text: drugName })
-  if (reading && reading.ingredients.length > 0) return { ...reading, product: drugName.trim() }
-
   return { product: drugName.trim(), country: null, confidence: 'none', ingredients: [] }
 }
 

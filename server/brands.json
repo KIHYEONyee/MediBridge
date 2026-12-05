@@ -1,0 +1,28 @@
+{
+  "_설명": "외국 상품 이름 → 성분 (자주 쓰는 일반의약품만). 함량은 나라·제품마다 달라서 적지 않음. 사용자가 ② 화면에서 확인",
+  "brands": {
+    "tylenol": ["Acetaminophen"],
+    "panadol": ["Paracetamol"],
+    "panadol extra": ["Paracetamol", "Caffeine"],
+    "calpol": ["Paracetamol"],
+    "advil": ["Ibuprofen"],
+    "motrin": ["Ibuprofen"],
+    "nurofen": ["Ibuprofen"],
+    "aleve": ["Naproxen"],
+    "bayer aspirin": ["Aspirin"],
+    "claritin": ["Loratadine"],
+    "zyrtec": ["Cetirizine"],
+    "imodium": ["Loperamide"],
+    "mucinex": ["Guaifenesin"],
+    "robitussin dm": ["Dextromethorphan", "Guaifenesin"],
+    "sudafed": ["Pseudoephedrine"],
+    "pepcid": ["Famotidine"],
+    "布洛芬": ["Ibuprofen"],
+    "芬必得": ["Ibuprofen"],
+    "对乙酰氨基酚": ["Paracetamol"],
+    "扑热息痛": ["Paracetamol"],
+    "泰诺": ["Acetaminophen"],
+    "氯雷他定": ["Loratadine"],
+    "西替利嗪": ["Cetirizine"]
+  }
+}

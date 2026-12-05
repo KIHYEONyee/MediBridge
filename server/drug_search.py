@@ -24,6 +24,8 @@ MAX_DETAIL = 12
 TABLE = json.loads((Path(__file__).parent / "ingredients.json").read_text(encoding="utf-8"))[
     "ingredients"
 ]
+# 외국 상품 이름 → 성분 이름들 (Tylenol → Acetaminophen)
+BRANDS = json.loads((Path(__file__).parent / "brands.json").read_text(encoding="utf-8"))["brands"]
 
 # 같은 질문을 여러 번 하지 않게 답을 기억해 둠 (서버를 껐다 켜면 비워짐)
 _cache: Dict[str, dict] = {}
@@ -96,6 +98,70 @@ SALT_AFTER = (
 
 # 함량 표기: 500mg, 500 mg, 0.5 g, 250mcg, 2,5 mg
 DOSE = r"(\d+(?:[.,]\d+)?)\s*(mg|g|mcg|µg|μg)\b"
+
+
+def no_dose(names: List[str]) -> List[dict]:
+    """성분 이름들 → 함량을 모르는 성분 목록"""
+    result = []
+    for name in names:
+        row = find_ingredient(name)
+        result.append({"en": name, "ko": row["ko"] if row else None, "mg": None})
+    return result
+
+
+async def read_any(text: str) -> dict:
+    """글자 → 성분. 영어 성분 이름 → 외국 상품 이름 → 한국어 성분 이름 → 한국 약 이름 순서로 찾아봄"""
+    # 1. 영어 성분 이름 (약 상자 사진, 'Ibuprofen 200mg')
+    reading = read_ingredients(text)
+    if reading["ingredients"]:
+        return reading
+
+    query = text.strip()
+    lower = query.lower()
+    result = {"product": query[:40], "country": None, "confidence": "low", "ingredients": []}
+
+    # 2. 외국 상품 이름 ('Tylenol', '布洛芬')
+    brand = next((b for b in sorted(BRANDS, key=len, reverse=True) if lower.startswith(b)), None)
+    if brand:
+        return {**result, "ingredients": no_dose(BRANDS[brand])}
+
+    # 3. 한국어 성분 이름 ('아세트아미노펜')
+    rows = sorted((r for r in TABLE if len(r["ko"]) >= 3 and r["ko"] in query), key=lambda r: -len(r["ko"]))
+    if rows:
+        return {**result, "ingredients": no_dose([rows[0]["names"][0]])}
+
+    # 4. 한국 약 이름 ('타이레놀') → 식약처 허가정보에서 입력한 이름으로 시작하는 약 중 이름이 짧은 것
+    #    ('우먼스타이레놀정' 보다 '타이레놀정500밀리그람' 을 고르게)
+    async with httpx.AsyncClient() as client:
+        body = await call(client, "getDrugPrdtPrmsnInq08", {"item_name": query, "numOfRows": "20"})
+        items = [i for i in body.get("items") or [] if i.get("CANCEL_NAME") == "정상" and "수출" not in i["ITEM_NAME"]]
+        if items:
+            # 이름으로 시작하는 약 → 성분이 하나인 기본 약 → 이름이 짧은 약 순서로 고름
+            item = min(
+                items,
+                key=lambda i: (
+                    not i["ITEM_NAME"].startswith(query),
+                    i.get("ITEM_INGR_CNT") != "1",
+                    len(i["ITEM_NAME"]),
+                ),
+            )
+            parts = await fetch_ingredients(client, item["ITEM_SEQ"], [])
+            ingredients = []
+            for p in parts:
+                # 대조표에서 한국어 이름이 가장 길게 겹치는 성분 ('슈도에페드린염산염' → '슈도에페드린')
+                row = max((r for r in TABLE if r["ko"] and p["ko"].startswith(r["ko"])), key=lambda r: len(r["ko"]), default=None)
+                # 대조표에 있으면 영어 이름도 붙임 (그래야 같은 성분 검색이 됨)
+                ingredients.append({"en": row["names"][0] if row else p["ko"], "ko": p["ko"], "mg": p["mg"]})
+            confidence = "high" if all(i["mg"] is not None for i in ingredients) else "low"
+            return {
+                **result,
+                "product": item["ITEM_NAME"],
+                "country": "한국",
+                "confidence": confidence,
+                "ingredients": ingredients,
+            }
+
+    return {**result, "confidence": "none"}
 
 
 def read_ingredients(text: str) -> dict:
@@ -184,14 +250,16 @@ def to_mg(quantity: str, unit: str) -> Optional[float]:
 
 def guess_form(name: str) -> str:
     """약 이름으로 제형을 대강 알아냄 (허가 목록에는 제형 칸이 없어서)"""
-    if any(w in name for w in ["시럽", "현탁", "내복액", "액"]):
-        return "시럽·물약"
+    # 괄호 안 성분 이름('디펜히드라민염산염')의 '산'을 가루로 착각하지 않게 괄호와 함량 표기를 뺌
+    name = re.sub(r"\(.*?\)|\d+(\.\d+)?\s*(밀리그[램람]|그램|mg)", "", name)
     if "캡슐" in name:
         return "캡슐"
-    if any(w in name for w in ["산", "과립"]):
-        return "가루"
+    if any(w in name for w in ["시럽", "현탁", "내복액", "액"]):
+        return "시럽·물약"
     if "정" in name:
         return "정제"
+    if any(w in name for w in ["산", "과립"]):
+        return "가루"
     return ""
 
 
