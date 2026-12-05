@@ -1,12 +1,15 @@
 import { useState } from 'react'
-import { ChevronLeft } from 'lucide-react'
+import { ChevronLeft, X } from 'lucide-react'
 import data from './questions.json'
 import { loadHealth } from '../health/healthStore.js'
 import './PharmacistView.css'
 
 // ④ 약사용 화면: 약사에게 그대로 보여 주는 큰 글씨 한국어 화면 + 약사 질문 카드
 // symptomResult: 증상으로 찾았을 때 ({ symptoms, candidates }). 성분으로 찾았으면 null
-function PharmacistView({ reading, ingredients, allergies, drugs, symptomResult, onBack }) {
+// photoUrl: 사용자가 찍거나 올린 고향 약 사진 (없으면 '')
+function PharmacistView({ photoUrl, reading, ingredients, allergies, drugs, symptomResult, onBack }) {
+  // 사진을 누르면 화면 가득 크게 보기
+  const [zoomed, setZoomed] = useState(false)
   // 내 정보에 저장해 둔 지병, 먹는 약, 임신·수유
   const [health] = useState(loadHealth)
   // 질문마다 고른 답. 예: { since: 1, medicine: 0 }
@@ -58,6 +61,24 @@ function PharmacistView({ reading, ingredients, allergies, drugs, symptomResult,
         <h1 className="main-sentence">
           <em>{ingredientText}</em>이 들어 있는 약을 찾고 있어요.
         </h1>
+      )}
+
+      {/* 고향 약 사진: 약사가 상자의 성분표를 직접 보고 판단할 수 있게 */}
+      {photoUrl && (
+        <figure className="home-photo">
+          <button onClick={() => setZoomed(true)} aria-label="고향 약 사진 크게 보기">
+            <img src={photoUrl} alt="환자가 찍은 고향 약 사진" />
+          </button>
+          <figcaption>환자가 찍은 고향 약 사진 · 누르면 크게 보여요</figcaption>
+        </figure>
+      )}
+      {zoomed && (
+        <div className="photo-zoom" role="dialog" aria-label="고향 약 사진" onClick={() => setZoomed(false)}>
+          <img src={photoUrl} alt="환자가 찍은 고향 약 사진" />
+          <button className="photo-zoom-close" aria-label="닫기">
+            <X size={24} />
+          </button>
+        </div>
       )}
 
       <dl className="facts">

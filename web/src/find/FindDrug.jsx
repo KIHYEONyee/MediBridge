@@ -31,6 +31,7 @@ function FindDrug() {
   if (step === 'pharmacist') {
     return (
       <PharmacistView
+        photoUrl={form.photoUrl}
         reading={confirmed.reading}
         ingredients={confirmed.ingredients}
         allergies={form.allergies}
