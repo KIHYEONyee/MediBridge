@@ -1,0 +1,53 @@
+"""MediBridge 서버. 웹 화면의 요청을 받아 식약처 API를 대신 불러 줌 (API 키는 여기에만)
+
+실행: server 폴더에서  .venv/bin/uvicorn main:app --reload
+"""
+
+from pathlib import Path
+from typing import List, Optional, Union
+
+import httpx
+from dotenv import load_dotenv
+from fastapi import FastAPI, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
+from pydantic import BaseModel
+
+# MediBridge/.env 의 MFDS_API_KEY 를 읽어 옴
+load_dotenv(Path(__file__).parent.parent / ".env")
+
+import drug_search  # noqa: E402  (.env 를 읽은 다음에 불러옴)
+
+app = FastAPI(title="MediBridge")
+
+# 웹 화면(개발 서버)에서 이 서버를 부를 수 있게 허락
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["http://localhost:5173"],
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+
+class Ingredient(BaseModel):
+    en: str
+    ko: Optional[str] = None
+    # 사용자가 고친 값은 빈 글자('')일 수도 있음
+    mg: Union[float, str, None] = None
+
+
+class SearchRequest(BaseModel):
+    ingredients: List[Ingredient]
+    allergies: List[str] = []
+
+
+@app.post("/search")
+async def search(request: SearchRequest):
+    """성분 → 같은 성분의 한국 약 후보"""
+    if not request.ingredients:
+        raise HTTPException(status_code=400, detail="성분이 없어요")
+    try:
+        return await drug_search.search(
+            [i.model_dump() for i in request.ingredients], request.allergies
+        )
+    except httpx.HTTPError:
+        raise HTTPException(status_code=502, detail="식약처 데이터를 불러오지 못했어요")

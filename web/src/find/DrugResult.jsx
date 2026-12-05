@@ -90,15 +90,16 @@ function DrugResult({ ingredients, allergies, onBack, onNext, onSymptom }) {
               {result.drugs.map((drug) => (
                 <li key={drug.name} className="drug">
                   <p className="drug-name">{drug.name}</p>
-                  <p className="drug-meta">
-                    {drug.company} · {drug.form}
-                  </p>
+                  <p className="drug-meta">{[drug.company, drug.form].filter(Boolean).join(' · ')}</p>
                   <p className="drug-ingredients">
-                    {drug.ingredients.map((item) => `${item.ko} ${item.mg}mg`).join(' + ')}
+                    {drug.ingredients
+                      .map((item) => (item.mg ? `${item.ko} ${item.mg}mg` : item.ko))
+                      .join(' + ')}
                   </p>
 
                   {/* 원래 약과 다른 점만 알려 줌 */}
-                  {!drug.sameDose && (
+                  {/* sameDose: true 같음, false 다름, null 알 수 없음 */}
+                  {drug.sameDose === false && (
                     <p className="drug-diff">
                       <TriangleAlert size={15} />
                       함량이 달라요. 약사에게 확인해 주세요.

@@ -27,19 +27,38 @@ function key(name) {
   return name.trim().toLowerCase()
 }
 
-// 성분 목록 → 같은 성분의 한국 약 후보 (기획안 3. 핵심 규칙)
-// 나중에 서버의 POST /search 와 rules.py 로 옮길 곳
+// 우리 서버 주소. 배포하면 web/.env 의 VITE_API_URL 로 바꿈
+const API_URL = import.meta.env.VITE_API_URL ?? 'http://localhost:8000'
+
+// 성분 목록 → 같은 성분의 한국 약 후보
+// 서버(server/drug_search.py)가 식약처 데이터로 찾음. 서버가 꺼져 있으면 가짜 데이터로
 export async function searchDrugs({ ingredients, allergies }) {
-  await wait(700)
-
+  // 한국에 들여올 수 없는 성분이 들어 있으면 약을 찾지 않고 알려 줌 (아직 예시 목록)
   const wanted = ingredients.map((item) => key(item.en))
-  const allergyKeys = allergies.map(key)
-
-  // 한국에 들여올 수 없는 성분이 들어 있으면 약을 찾지 않고 알려 줌
   const restricted = mock.restricted.filter((item) => wanted.includes(key(item.en)))
   if (restricted.length > 0) {
     return { restricted, drugs: [], exact: false, source: mock.source }
   }
+
+  try {
+    const response = await fetch(`${API_URL}/search`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ ingredients, allergies }),
+    })
+    if (response.ok) return await response.json()
+  } catch {
+    // 서버가 꺼져 있으면 아래 가짜 데이터로
+  }
+  return searchMock({ ingredients, allergies })
+}
+
+// 서버 없이 화면을 시험할 때 쓰는 가짜 검색 (서버와 같은 규칙)
+async function searchMock({ ingredients, allergies }) {
+  await wait(700)
+
+  const wanted = ingredients.map((item) => key(item.en))
+  const allergyKeys = allergies.map(key)
 
   // 약마다 찾는 성분과 얼마나 같은지 계산
   const compared = mock.koreanDrugs.map((drug) => {

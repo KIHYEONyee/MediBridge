@@ -1,0 +1,19 @@
+{
+  "_설명": "성분 대조표. names: 외국 약 상자에 적히는 이름들, mfds: 식약처 데이터에 쓰인 영어 이름, ko: 한국어 이름. 나중에 '성분별 1일 최대투여량' 엑셀로 30~50개까지 늘릴 것",
+  "ingredients": [
+    { "names": ["Paracetamol", "Acetaminophen"], "mfds": "Acetaminophen", "ko": "아세트아미노펜" },
+    { "names": ["Ibuprofen"], "mfds": "Ibuprofen", "ko": "이부프로펜" },
+    { "names": ["Naproxen"], "mfds": "Naproxen", "ko": "나프록센" },
+    { "names": ["Aspirin", "Acetylsalicylic acid"], "mfds": "Aspirin", "ko": "아스피린" },
+    { "names": ["Caffeine", "Anhydrous caffeine"], "mfds": "Caffeine", "ko": "카페인" },
+    { "names": ["Phenylephrine"], "mfds": "Phenylephrine", "ko": "페닐레프린" },
+    { "names": ["Pseudoephedrine"], "mfds": "Pseudoephedrine", "ko": "슈도에페드린" },
+    { "names": ["Chlorpheniramine", "Chlorphenamine"], "mfds": "Chlorpheniramine", "ko": "클로르페니라민" },
+    { "names": ["Cetirizine"], "mfds": "Cetirizine", "ko": "세티리진" },
+    { "names": ["Loratadine"], "mfds": "Loratadine", "ko": "로라타딘" },
+    { "names": ["Dextromethorphan"], "mfds": "Dextromethorphan", "ko": "덱스트로메토르판" },
+    { "names": ["Guaifenesin"], "mfds": "Guaifenesin", "ko": "구아이페네신" },
+    { "names": ["Loperamide"], "mfds": "Loperamide", "ko": "로페라미드" },
+    { "names": ["Famotidine"], "mfds": "Famotidine", "ko": "파모티딘" }
+  ]
+}

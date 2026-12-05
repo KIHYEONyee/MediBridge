@@ -1,0 +1,276 @@
+"""성분 → 같은 성분의 한국 약 후보 (식약처 의약품 제품 허가정보 API + 기획안 3. 핵심 규칙)
+
+웹의 findApi.js 에 있던 가짜 검색을 실제 식약처 데이터로 옮긴 것.
+"""
+
+import asyncio
+import json
+import os
+import re
+from datetime import date
+from pathlib import Path
+from typing import Dict, List, Optional
+
+import httpx
+
+BASE_URL = "https://apis.data.go.kr/1471000/DrugPrdtPrmsnInfoService08/"
+SOURCE_NAME = "식품의약품안전처 의약품 제품 허가정보"
+
+# 함량을 다시 물어볼 최대 약 개수 (식약처 API 호출 횟수를 줄이려고)
+MAX_DETAIL = 12
+
+TABLE = json.loads((Path(__file__).parent / "ingredients.json").read_text(encoding="utf-8"))[
+    "ingredients"
+]
+
+# 같은 질문을 여러 번 하지 않게 답을 기억해 둠 (서버를 껐다 켜면 비워짐)
+_cache: Dict[str, dict] = {}
+
+# 식약처 API를 한꺼번에 너무 많이 부르면 느려져서 동시에 4개까지만
+# (Python 3.9 에서는 실행 중인 이벤트 루프마다 따로 만들어야 함)
+_limits: Dict[int, asyncio.Semaphore] = {}
+
+
+def _limit() -> asyncio.Semaphore:
+    loop_id = id(asyncio.get_running_loop())
+    if loop_id not in _limits:
+        _limits[loop_id] = asyncio.Semaphore(4)
+    return _limits[loop_id]
+
+
+def find_ingredient(name: str) -> Optional[dict]:
+    """외국 약에 적힌 성분 이름 → 대조표의 한 줄 (없으면 None)"""
+    key = name.strip().lower()
+    for row in TABLE:
+        if any(n.lower() == key for n in row["names"]):
+            return row
+    return None
+
+
+async def call(client: httpx.AsyncClient, operation: str, params: dict) -> dict:
+    """식약처 API를 한 번 부르고 body 부분만 돌려줌"""
+    cache_key = operation + json.dumps(params, sort_keys=True, ensure_ascii=False)
+    if cache_key in _cache:
+        return _cache[cache_key]
+
+    params = {"serviceKey": os.environ["MFDS_API_KEY"], "type": "json", **params}
+    async with _limit():
+        # 가끔 응답이 늦어서 한 번 더 시도
+        for attempt in range(2):
+            try:
+                response = await client.get(BASE_URL + operation, params=params, timeout=10)
+                break
+            except httpx.TimeoutException:
+                if attempt == 1:
+                    raise
+    response.raise_for_status()
+    body = response.json()["body"]
+    _cache[cache_key] = body
+    return body
+
+
+async def fetch_by_ingredient(client, mfds_name: str, otc: str, max_pages: int = 5) -> List[dict]:
+    """주성분 이름으로 허가 목록 검색. otc: '일반의약품' 또는 '전문의약품'"""
+    items: List[dict] = []
+    for page in range(1, max_pages + 1):
+        body = await call(
+            client,
+            "getDrugPrdtPrmsnInq08",
+            {"item_ingr_name": mfds_name, "spclty_pblc": otc, "numOfRows": "100", "pageNo": str(page)},
+        )
+        items += body.get("items") or []
+        if page * 100 >= int(body.get("totalCount") or 0):
+            break
+    # 허가가 취소된 약, 수출용 약은 뺌
+    return [i for i in items if i.get("CANCEL_NAME") == "정상" and "수출" not in i["ITEM_NAME"]]
+
+
+def compare(item: dict, wanted: List[str]):
+    """허가 목록의 성분(영어)과 찾는 성분 비교 → (빠진 성분 번호들, 더 들어 있는 성분 이름들)"""
+    parts = [p.strip().lower() for p in (item.get("ITEM_INGR_NAME") or "").split("/") if p.strip()]
+    # 'Chlorpheniramine Maleate' 처럼 뒤에 붙는 말이 있어서 낱말 단위로 비교
+    # (그냥 '포함'으로 보면 Ibuprofen 이 Dexibuprofen 에도 걸림)
+    def has(part, name):
+        return re.search(r"\b" + re.escape(name) + r"\b", part) is not None
+
+    missing = [i for i, w in enumerate(wanted) if not any(has(p, w) for p in parts)]
+    extra = [p for p in parts if not any(has(p, w) for w in wanted)]
+    return missing, extra
+
+
+def to_mg(quantity: str, unit: str) -> Optional[float]:
+    try:
+        q = float(quantity)
+    except (TypeError, ValueError):
+        return None
+    if unit == "밀리그램":
+        return q
+    if unit == "그램":
+        return q * 1000
+    if unit == "마이크로그램":
+        return q / 1000
+    return None
+
+
+def guess_form(name: str) -> str:
+    """약 이름으로 제형을 대강 알아냄 (허가 목록에는 제형 칸이 없어서)"""
+    if any(w in name for w in ["시럽", "현탁", "내복액", "액"]):
+        return "시럽·물약"
+    if "캡슐" in name:
+        return "캡슐"
+    if any(w in name for w in ["산", "과립"]):
+        return "가루"
+    if "정" in name:
+        return "정제"
+    return ""
+
+
+async def fetch_ingredients(client, item_seq: str, wanted_rows: List[dict]) -> List[dict]:
+    """주성분 상세 → [{en, ko, mg}]"""
+    body = await call(client, "getDrugPrdtMcpnDtlInq08", {"Item_seq": item_seq, "numOfRows": "20"})
+    result = []
+    for row in body.get("items") or []:
+        ko = row.get("MTRAL_NM") or ""
+        # 대조표에 있는 성분이면 영어 이름도 붙임
+        match = next((w for w in wanted_rows if w["ko"] and w["ko"] in ko), None)
+        result.append(
+            {
+                "en": match["en"] if match else None,
+                "ko": ko,
+                "mg": to_mg(row.get("QNT"), row.get("INGD_UNIT_CD")),
+            }
+        )
+    return result
+
+
+def number(value) -> Optional[float]:
+    try:
+        return float(value)
+    except (TypeError, ValueError):
+        return None
+
+
+def same_dose(wanted_rows: List[dict], parts: List[dict]) -> Optional[bool]:
+    """겹치는 성분의 함량 비교. 하나라도 다르면 False, 모두 같으면 True, 알 수 없으면 None"""
+    unknown = False
+    for w in wanted_rows:
+        mine = [p for p in parts if w["ko"] and w["ko"] in p["ko"]]
+        if not mine:
+            continue
+        doses = [p["mg"] for p in mine if p["mg"] is not None]
+        if w["mg"] is None or not doses:
+            unknown = True
+        elif w["mg"] not in doses:
+            return False
+    return None if unknown else True
+
+
+async def search(ingredients: List[dict], allergies: List[str]) -> dict:
+    # 찾는 성분을 대조표로 식약처 이름·한국어 이름으로 바꿈
+    wanted_rows = []
+    for item in ingredients:
+        row = find_ingredient(item["en"])
+        wanted_rows.append(
+            {
+                "en": item["en"],
+                "ko": row["ko"] if row else item.get("ko"),
+                # 식약처 검색은 대소문자를 구분해서 원래 모양으로 둠
+                "mfds": row["mfds"] if row else item["en"].strip(),
+                "mg": number(item.get("mg")),
+            }
+        )
+    # 비교할 때는 소문자로
+    wanted = [w["mfds"].lower() for w in wanted_rows]
+
+    # 알레르기도 대조표로 영어·한국어 이름을 모두 모음
+    allergy_keys = set()
+    for name in allergies:
+        allergy_keys.add(name.strip().lower())
+        row = find_ingredient(name)
+        if row:
+            allergy_keys.update([row["ko"].lower(), row["mfds"].lower()])
+
+    async with httpx.AsyncClient() as client:
+        # 1. 첫 번째 성분으로 일반의약품 검색 → 성분이 완전히 같은 약, 없으면 겹치는 약
+        otc_items = await fetch_by_ingredient(client, wanted_rows[0]["mfds"], "일반의약품")
+        compared = []
+        for item in otc_items:
+            missing, extra = compare(item, wanted)
+            if len(missing) < len(wanted):
+                compared.append((item, missing, extra))
+        exact_items = [c for c in compared if not c[1] and not c[2]]
+        exact = len(exact_items) > 0
+        candidates = exact_items if exact else sorted(compared, key=lambda c: len(c[1]) + len(c[2]))
+
+        # 함량이 이름에 적힌 약(예: '500밀리그램')을 먼저 골라서 함량을 물어봄
+        def dose_in_name(c):
+            mg = wanted_rows[0]["mg"]
+            return mg is not None and f"{mg:g}" in c[0]["ITEM_NAME"]
+
+        candidates = sorted(candidates, key=lambda c: not dose_in_name(c))[:MAX_DETAIL]
+        details = await asyncio.gather(
+            *[fetch_ingredients(client, c[0]["ITEM_SEQ"], wanted_rows) for c in candidates]
+        )
+
+        # 3. 일반의약품이 하나도 없으면 처방약만 있는지 확인
+        prescription_only = False
+        removed_prescription = 0
+        if not candidates:
+            etc_items = await fetch_by_ingredient(client, wanted_rows[0]["mfds"], "전문의약품", max_pages=1)
+            removed_prescription = sum(1 for i in etc_items if not any(compare(i, wanted)))
+            prescription_only = removed_prescription > 0
+
+    drugs = []
+    for (item, missing, _), parts in zip(candidates, details):
+        # 성분이 하나뿐인데 함량이 비어 있으면 약 이름(예: '200밀리그램')에서 읽음
+        if len(parts) == 1 and parts[0]["mg"] is None:
+            found = re.search(r"(\d+(?:\.\d+)?)\s*밀리그[램람]", item["ITEM_NAME"])
+            if found:
+                parts[0]["mg"] = float(found.group(1))
+        wanted_ko = [w["ko"] for w in wanted_rows if w["ko"]]
+        drugs.append(
+            {
+                "name": item["ITEM_NAME"],
+                "company": item["ENTP_NAME"],
+                "type": "일반",
+                "form": guess_form(item["ITEM_NAME"]),
+                "ingredients": parts,
+                "missing": [{"en": wanted_rows[i]["en"]} for i in missing],
+                # 찾는 성분이 아닌 것 (한국어 이름으로)
+                "extra": [{"ko": p["ko"]} for p in parts if not any(k in p["ko"] for k in wanted_ko)],
+                # 2. 겹치는 성분의 함량이 모두 같은지 (True / False / 모르면 None)
+                "sameDose": same_dose(wanted_rows, parts),
+            }
+        )
+
+    # 4. 알레르기 성분이 든 약 빼기
+    def has_allergy(drug):
+        names = [(p["ko"] or "").lower() for p in drug["ingredients"]] + [
+            (p["en"] or "").lower() for p in drug["ingredients"]
+        ]
+        return any(a and a in n for a in allergy_keys for n in names)
+
+    before = len(drugs)
+    drugs = [d for d in drugs if not has_allergy(d)]
+    removed_allergy = before - len(drugs)
+
+    # 2, 5. 함량이 같은 약 → 다른 성분이 적은 약 → 단일 성분 약 순서
+    dose_order = {True: 0, None: 1, False: 2}
+    drugs.sort(
+        key=lambda d: (
+            dose_order[d["sameDose"]],
+            len(d["missing"]) + len(d["extra"]),
+            len(d["ingredients"]),
+        )
+    )
+
+    return {
+        "restricted": [],
+        "exact": exact,
+        "drugs": drugs,
+        "prescriptionOnly": prescription_only,
+        "removedPrescription": removed_prescription,
+        "removedAllergy": removed_allergy,
+        # 실제 식약처 데이터를 오늘 조회했다는 뜻
+        "source": {"name": SOURCE_NAME, "date": date.today().isoformat(), "sample": False},
+    }
