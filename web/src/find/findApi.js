@@ -32,7 +32,8 @@ const API_URL = import.meta.env.VITE_API_URL ?? 'http://localhost:8000'
 
 // 성분 목록 → 같은 성분의 한국 약 후보
 // 서버(server/drug_search.py)가 식약처 데이터로 찾음. 서버가 꺼져 있으면 가짜 데이터로
-export async function searchDrugs({ ingredients, allergies }) {
+// taking: 내 정보의 '지금 먹고 있는 약' (같은 성분·효과, 같이 먹으면 안 되는 약 확인용)
+export async function searchDrugs({ ingredients, allergies, taking = [] }) {
   // 한국에 들여올 수 없는 성분이 들어 있으면 약을 찾지 않고 알려 줌 (아직 예시 목록)
   const wanted = ingredients.map((item) => key(item.en))
   const restricted = mock.restricted.filter((item) => wanted.includes(key(item.en)))
@@ -44,7 +45,7 @@ export async function searchDrugs({ ingredients, allergies }) {
     const response = await fetch(`${API_URL}/search`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ ingredients, allergies }),
+      body: JSON.stringify({ ingredients, allergies, taking }),
     })
     if (response.ok) return await response.json()
   } catch {

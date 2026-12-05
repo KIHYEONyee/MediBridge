@@ -19,6 +19,8 @@ function FindDrug() {
     drugName: '',
     allergies: loadHealth().allergies,
   }))
+  // 내 정보의 '지금 먹고 있는 약'. ③ 에서 같이 먹어도 되는지 확인할 때 씀
+  const [taking] = useState(() => loadHealth().medicines)
   // ② 에서 확인한 내용 ({ reading, ingredients }). 아직 확인 전이면 null
   const [confirmed, setConfirmed] = useState(null)
   // ③ 에서 찾은 한국 약 후보
@@ -57,6 +59,7 @@ function FindDrug() {
       <DrugResult
         ingredients={confirmed.ingredients}
         allergies={form.allergies}
+        taking={taking}
         onBack={() => setStep('confirm')}
         onNext={(found) => {
           setDrugs(found)

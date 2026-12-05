@@ -38,6 +38,8 @@ class Ingredient(BaseModel):
 class SearchRequest(BaseModel):
     ingredients: List[Ingredient]
     allergies: List[str] = []
+    # 내 정보의 '지금 먹고 있는 약'
+    taking: List[str] = []
 
 
 @app.post("/search")
@@ -47,7 +49,7 @@ async def search(request: SearchRequest):
         raise HTTPException(status_code=400, detail="성분이 없어요")
     try:
         return await drug_search.search(
-            [i.model_dump() for i in request.ingredients], request.allergies
+            [i.model_dump() for i in request.ingredients], request.allergies, request.taking
         )
     except httpx.HTTPError:
         raise HTTPException(status_code=502, detail="식약처 데이터를 불러오지 못했어요")

@@ -13,6 +13,8 @@ from typing import Dict, List, Optional
 
 import httpx
 
+import dur_check
+
 BASE_URL = "https://apis.data.go.kr/1471000/DrugPrdtPrmsnInfoService08/"
 SOURCE_NAME = "식품의약품안전처 의약품 제품 허가정보"
 
@@ -47,9 +49,9 @@ def find_ingredient(name: str) -> Optional[dict]:
     return None
 
 
-async def call(client: httpx.AsyncClient, operation: str, params: dict) -> dict:
-    """식약처 API를 한 번 부르고 body 부분만 돌려줌"""
-    cache_key = operation + json.dumps(params, sort_keys=True, ensure_ascii=False)
+async def call(client: httpx.AsyncClient, operation: str, params: dict, base: str = BASE_URL) -> dict:
+    """식약처 API를 한 번 부르고 body 부분만 돌려줌. base: 서비스 주소 (기본은 제품 허가정보)"""
+    cache_key = base + operation + json.dumps(params, sort_keys=True, ensure_ascii=False)
     if cache_key in _cache:
         return _cache[cache_key]
 
@@ -58,7 +60,7 @@ async def call(client: httpx.AsyncClient, operation: str, params: dict) -> dict:
         # 가끔 응답이 늦어서 한 번 더 시도
         for attempt in range(2):
             try:
-                response = await client.get(BASE_URL + operation, params=params, timeout=10)
+                response = await client.get(base + operation, params=params, timeout=10)
                 break
             except httpx.TimeoutException:
                 if attempt == 1:
@@ -165,7 +167,7 @@ def same_dose(wanted_rows: List[dict], parts: List[dict]) -> Optional[bool]:
     return None if unknown else True
 
 
-async def search(ingredients: List[dict], allergies: List[str]) -> dict:
+async def search(ingredients: List[dict], allergies: List[str], taking: List[str]) -> dict:
     # 찾는 성분을 대조표로 식약처 이름·한국어 이름으로 바꿈
     wanted_rows = []
     for item in ingredients:
@@ -230,6 +232,7 @@ async def search(ingredients: List[dict], allergies: List[str]) -> dict:
         wanted_ko = [w["ko"] for w in wanted_rows if w["ko"]]
         drugs.append(
             {
+                "itemSeq": item["ITEM_SEQ"],
                 "name": item["ITEM_NAME"],
                 "company": item["ENTP_NAME"],
                 "type": "일반",
@@ -254,6 +257,15 @@ async def search(ingredients: List[dict], allergies: List[str]) -> dict:
     drugs = [d for d in drugs if not has_allergy(d)]
     removed_allergy = before - len(drugs)
 
+    # 지금 먹는 약이 있으면 같은 성분, 같은 효과, 같이 먹으면 안 되는 약인지 확인 (F4)
+    taking_overlap, taking_unknown = [], []
+    if taking:
+        async with httpx.AsyncClient() as client:
+            resolved = await dur_check.resolve_taking(client, taking)
+            await dur_check.add_warnings(client, drugs, resolved)
+        taking_overlap = dur_check.overlap([w["ko"] for w in wanted_rows if w["ko"]], resolved)
+        taking_unknown = [t["name"] for t in resolved if not t["ingredients"]]
+
     # 2, 5. 함량이 같은 약 → 다른 성분이 적은 약 → 단일 성분 약 순서
     dose_order = {True: 0, None: 1, False: 2}
     drugs.sort(
@@ -271,6 +283,13 @@ async def search(ingredients: List[dict], allergies: List[str]) -> dict:
         "prescriptionOnly": prescription_only,
         "removedPrescription": removed_prescription,
         "removedAllergy": removed_allergy,
+        # 찾는 성분이 지금 먹는 약에도 들어 있는지, 성분을 알 수 없는 먹는 약
+        "takingOverlap": taking_overlap,
+        "takingUnknown": taking_unknown,
         # 실제 식약처 데이터를 오늘 조회했다는 뜻
-        "source": {"name": SOURCE_NAME, "date": date.today().isoformat(), "sample": False},
+        "source": {
+            "name": SOURCE_NAME + (" · DUR 품목정보" if taking else ""),
+            "date": date.today().isoformat(),
+            "sample": False,
+        },
     }

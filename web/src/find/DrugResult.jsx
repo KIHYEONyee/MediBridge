@@ -6,19 +6,19 @@ import './DrugResult.css'
 
 // ③ 결과: 같은 성분의 한국 약 후보 목록
 // onSymptom: 증상으로 대체약 후보 찾기 화면으로
-function DrugResult({ ingredients, allergies, onBack, onNext, onSymptom }) {
+function DrugResult({ ingredients, allergies, taking, onBack, onNext, onSymptom }) {
   // result: 검색 결과. null이면 아직 찾는 중
   const [result, setResult] = useState(null)
 
   useEffect(() => {
     let cancelled = false
-    searchDrugs({ ingredients, allergies }).then((found) => {
+    searchDrugs({ ingredients, allergies, taking }).then((found) => {
       if (!cancelled) setResult(found)
     })
     return () => {
       cancelled = true
     }
-  }, [ingredients, allergies])
+  }, [ingredients, allergies, taking])
 
   // 찾는 성분을 한 줄로. 예: "Paracetamol 500 mg · Caffeine 65 mg"
   const searchedText = ingredients.map((item) => `${item.en} ${item.mg} mg`).join(' · ')
@@ -85,6 +85,20 @@ function DrugResult({ ingredients, allergies, onBack, onNext, onSymptom }) {
             <p className="page-desc">다른 성분이 들어 있으니 약사에게 꼭 확인해 주세요.</p>
           )}
 
+          {/* 찾는 성분이 이미 먹고 있는 약에 들어 있으면 목록보다 먼저 알려 줌 */}
+          {result.takingOverlap?.length > 0 && (
+            <div className="taking-alert" role="alert">
+              <p className="taking-alert-title">
+                <TriangleAlert size={18} />
+                지금 먹는 약에 같은 성분이 있어요
+              </p>
+              <p>
+                {result.takingOverlap.map((o) => `${o.name} (${o.ingredient})`).join(', ')}. 더 먹으면 하루
+                최대량을 넘을 수 있으니 약사에게 꼭 먼저 물어보세요.
+              </p>
+            </div>
+          )}
+
           {result.drugs.length > 0 && (
             <ol className="drug-list">
               {result.drugs.map((drug) => (
@@ -111,6 +125,16 @@ function DrugResult({ ingredients, allergies, onBack, onNext, onSymptom }) {
                       {drug.extra.map((item) => item.ko).join(', ')}이(가) 더 들어 있어요.
                     </p>
                   )}
+                  {/* 지금 먹는 약과의 관계 (DUR): 같이 먹으면 안 됨, 같은 성분, 같은 효과 */}
+                  {drug.warnings?.map((warning) => (
+                    <p
+                      key={warning.text}
+                      className={warning.level === 'danger' ? 'drug-warning danger' : 'drug-warning'}
+                    >
+                      <TriangleAlert size={15} />
+                      {warning.text}
+                    </p>
+                  ))}
                   {drug.missing.length > 0 && (
                     <p className="drug-diff">
                       <TriangleAlert size={15} />
@@ -132,6 +156,12 @@ function DrugResult({ ingredients, allergies, onBack, onNext, onSymptom }) {
                 <li>처방이 필요한 약 {result.removedPrescription}개를 뺐어요.</li>
               )}
             </ul>
+          )}
+
+          {result.takingUnknown?.length > 0 && (
+            <p className="removed">
+              {result.takingUnknown.join(', ')}은(는) 성분을 몰라서 같이 먹어도 되는지 확인하지 못했어요.
+            </p>
           )}
 
           <SourceNote source={result.source} />

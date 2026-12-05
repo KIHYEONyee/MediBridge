@@ -55,6 +55,49 @@
   font-weight: 600;
 }
 
+/* 지금 먹는 약과의 경고 */
+.drug-warning {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  margin-top: 6px !important;
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.drug-warning svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.drug-warning.danger {
+  color: var(--danger);
+}
+
+/* 찾는 성분을 이미 먹고 있을 때: 목록 위에 크게 */
+.taking-alert {
+  margin-top: 24px;
+  padding: 16px;
+  border-radius: var(--radius-control);
+  background: #fbeceb;
+  color: var(--danger);
+  font-size: 14px;
+}
+
+.taking-alert p {
+  margin: 0;
+}
+
+.taking-alert-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 4px !important;
+  font-size: 16px;
+  font-weight: 700;
+}
+
 /* 뺀 약 알림 */
 .removed {
   margin: 20px 0 0;
