@@ -17,6 +17,7 @@ load_dotenv(Path(__file__).parent.parent / ".env")
 
 import drug_guide  # noqa: E402
 import drug_search  # noqa: E402  (.env 를 읽은 다음에 불러옴)
+import translate  # noqa: E402
 
 app = FastAPI(title="MediBridge")
 
@@ -86,3 +87,19 @@ async def explain(request: ExplainRequest):
         return await drug_guide.explain(request.itemSeq, request.name, request.text, request.lang)
     except httpx.HTTPError:
         raise HTTPException(status_code=502, detail="식약처 데이터를 불러오지 못했어요")
+
+
+class TranslateRequest(BaseModel):
+    text: str
+    # 원래 언어와 바꿀 언어 (ko, en, zh, vi)
+    source: str
+    target: str
+
+
+@app.post("/translate")
+async def translate_text(request: TranslateRequest):
+    """약국에서 말하기: 약사가 적은 한국어 ↔ 사용자가 적은 모국어"""
+    result = await translate.translate([request.text.strip()], request.target, request.source)
+    if result is None:
+        return {"translated": False, "text": request.text}
+    return {"translated": True, "text": result[0]}

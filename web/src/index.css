@@ -183,3 +183,30 @@ button {
   font-weight: 600;
   cursor: pointer;
 }
+
+/* 위급할 때 119 안내 (증상 찾기, 약국에서 말하기가 같이 씀) */
+.emergency-title {
+  color: var(--danger);
+}
+
+.call-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 56px;
+  margin-top: 40px;
+  border-radius: var(--radius-control);
+  background: var(--danger);
+  color: #ffffff;
+  font-size: 17px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+/* 약사용 화면 위의 사용자 안내: 작게, 약사 문장과 구분되게 (여러 화면에서 같이 씀) */
+.show-hint {
+  margin: 16px 0 0;
+  color: var(--ink-2);
+  font-size: 13px;
+}

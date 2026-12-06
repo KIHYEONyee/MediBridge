@@ -1,0 +1,91 @@
+{
+  "_설명": "약국에서 말하기. ko 는 약사에게 보여 줄 한국어 문장, en·zh·vi 는 사용자가 읽는 말. emergency: true 인 증상은 약국 대신 119 안내",
+  "symptoms": [
+    { "id": "headache", "ko": "머리가 아파요", "en": "Headache", "zh": "头痛", "vi": "Đau đầu" },
+    { "id": "fever", "ko": "열이 나요", "en": "Fever", "zh": "发烧", "vi": "Sốt" },
+    { "id": "cough", "ko": "기침이 나요", "en": "Cough", "zh": "咳嗽", "vi": "Ho" },
+    { "id": "runny", "ko": "콧물이 나요", "en": "Runny nose", "zh": "流鼻涕", "vi": "Sổ mũi" },
+    { "id": "stuffy", "ko": "코가 막혀요", "en": "Stuffy nose", "zh": "鼻塞", "vi": "Nghẹt mũi" },
+    { "id": "throat", "ko": "목이 아파요", "en": "Sore throat", "zh": "喉咙痛", "vi": "Đau họng" },
+    { "id": "muscle", "ko": "몸살이 났어요", "en": "Body aches", "zh": "全身酸痛", "vi": "Đau nhức cơ thể" },
+    { "id": "stomach", "ko": "배가 아파요", "en": "Stomachache", "zh": "肚子痛", "vi": "Đau bụng" },
+    { "id": "diarrhea", "ko": "설사를 해요", "en": "Diarrhea", "zh": "腹泻", "vi": "Tiêu chảy" },
+    { "id": "constipation", "ko": "변비가 있어요", "en": "Constipation", "zh": "便秘", "vi": "Táo bón" },
+    { "id": "heartburn", "ko": "속이 쓰려요", "en": "Heartburn", "zh": "胃灼热", "vi": "Ợ nóng" },
+    { "id": "indigestion", "ko": "소화가 안 돼요", "en": "Indigestion", "zh": "消化不良", "vi": "Khó tiêu" },
+    { "id": "nausea", "ko": "속이 메스꺼워요", "en": "Nausea", "zh": "恶心", "vi": "Buồn nôn" },
+    { "id": "period", "ko": "생리통이 있어요", "en": "Period pain", "zh": "痛经", "vi": "Đau bụng kinh" },
+    { "id": "tooth", "ko": "이가 아파요", "en": "Toothache", "zh": "牙痛", "vi": "Đau răng" },
+    { "id": "wound", "ko": "다쳐서 상처가 났어요", "en": "Cut or wound", "zh": "受伤有伤口", "vi": "Vết thương" },
+    { "id": "itch", "ko": "피부가 가렵거나 두드러기가 났어요", "en": "Itchy skin or hives", "zh": "皮肤痒或起荨麻疹", "vi": "Ngứa da hoặc nổi mề đay" },
+    { "id": "eye", "ko": "눈이 가렵거나 빨개요", "en": "Itchy or red eyes", "zh": "眼睛痒或发红", "vi": "Ngứa hoặc đỏ mắt" },
+    { "id": "motion", "ko": "멀미가 나요", "en": "Motion sickness", "zh": "晕车", "vi": "Say xe" },
+    { "id": "breath", "ko": "숨쉬기 힘들어요", "en": "Hard to breathe", "zh": "呼吸困难", "vi": "Khó thở", "emergency": true },
+    { "id": "chest", "ko": "가슴이 아파요", "en": "Chest pain", "zh": "胸痛", "vi": "Đau ngực", "emergency": true }
+  ],
+  "since": [
+    { "id": "today", "ko": "오늘부터 그래요", "en": "Since today", "zh": "今天开始", "vi": "Từ hôm nay" },
+    { "id": "yesterday", "ko": "어제부터 그래요", "en": "Since yesterday", "zh": "昨天开始", "vi": "Từ hôm qua" },
+    { "id": "days", "ko": "2~3일 전부터 그래요", "en": "2–3 days", "zh": "2～3天前开始", "vi": "2–3 ngày" },
+    { "id": "week", "ko": "일주일 넘었어요", "en": "Over a week", "zh": "超过一周", "vi": "Hơn một tuần" }
+  ],
+  "severity": [
+    { "id": "mild", "ko": "조금 불편해요", "en": "A little", "zh": "有一点", "vi": "Hơi khó chịu" },
+    { "id": "moderate", "ko": "많이 불편해요", "en": "Quite bad", "zh": "比较严重", "vi": "Khá nặng" },
+    { "id": "severe", "ko": "아주 많이 불편해요", "en": "Very bad", "zh": "非常严重", "vi": "Rất nặng" }
+  ],
+  "pharmacistReplies": [
+    {
+      "group": "얼마나",
+      "items": [
+        { "ko": "하루 1번 드세요", "en": "Take it once a day", "zh": "每天服用1次", "vi": "Uống 1 lần mỗi ngày" },
+        { "ko": "하루 2번 드세요", "en": "Take it twice a day", "zh": "每天服用2次", "vi": "Uống 2 lần mỗi ngày" },
+        { "ko": "하루 3번 드세요", "en": "Take it 3 times a day", "zh": "每天服用3次", "vi": "Uống 3 lần mỗi ngày" },
+        { "ko": "한 번에 1알 드세요", "en": "Take 1 tablet each time", "zh": "每次服用1片", "vi": "Mỗi lần uống 1 viên" },
+        { "ko": "한 번에 2알 드세요", "en": "Take 2 tablets each time", "zh": "每次服用2片", "vi": "Mỗi lần uống 2 viên" }
+      ]
+    },
+    {
+      "group": "언제",
+      "items": [
+        { "ko": "식사하고 30분 뒤에 드세요", "en": "Take it 30 minutes after a meal", "zh": "饭后30分钟服用", "vi": "Uống sau bữa ăn 30 phút" },
+        { "ko": "식사 전에 드세요", "en": "Take it before meals", "zh": "饭前服用", "vi": "Uống trước bữa ăn" },
+        { "ko": "아플 때만 드세요", "en": "Take it only when you feel pain", "zh": "只在不舒服时服用", "vi": "Chỉ uống khi đau" },
+        { "ko": "자기 전에 드세요", "en": "Take it before bed", "zh": "睡前服用", "vi": "Uống trước khi ngủ" }
+      ]
+    },
+    {
+      "group": "주의",
+      "items": [
+        { "ko": "졸릴 수 있어요. 운전하지 마세요", "en": "It may make you sleepy. Do not drive", "zh": "可能会犯困，请勿驾驶", "vi": "Có thể gây buồn ngủ. Đừng lái xe" },
+        { "ko": "술을 마시지 마세요", "en": "Do not drink alcohol", "zh": "请勿饮酒", "vi": "Không uống rượu bia" },
+        { "ko": "물을 많이 드세요", "en": "Drink plenty of water", "zh": "多喝水", "vi": "Uống nhiều nước" },
+        { "ko": "다른 감기약과 같이 드시지 마세요", "en": "Do not take it with other cold medicine", "zh": "不要和其他感冒药一起服用", "vi": "Không uống chung với thuốc cảm khác" }
+      ]
+    },
+    {
+      "group": "병원",
+      "items": [
+        { "ko": "3일 먹어도 낫지 않으면 병원에 가세요", "en": "If you are not better in 3 days, see a doctor", "zh": "服用3天仍不见好，请去医院", "vi": "Nếu sau 3 ngày không đỡ, hãy đi khám bác sĩ" },
+        { "ko": "병원에 먼저 가 보셔야 해요", "en": "You need to see a doctor first", "zh": "你需要先去医院看看", "vi": "Bạn cần đi khám bác sĩ trước" },
+        { "ko": "이 약은 처방전이 필요해요", "en": "This medicine needs a prescription", "zh": "这种药需要处方", "vi": "Thuốc này cần đơn của bác sĩ" }
+      ]
+    },
+    {
+      "group": "질문",
+      "items": [
+        { "ko": "다른 약을 드시고 있어요?", "en": "Are you taking any other medicine?", "zh": "你在吃其他药吗？", "vi": "Bạn có đang dùng thuốc khác không?" },
+        { "ko": "알레르기가 있어요?", "en": "Do you have any allergies?", "zh": "你有过敏吗？", "vi": "Bạn có bị dị ứng không?" },
+        { "ko": "임신 중이세요?", "en": "Are you pregnant?", "zh": "你怀孕了吗？", "vi": "Bạn có đang mang thai không?" }
+      ]
+    }
+  ],
+  "myReplies": [
+    { "ko": "네", "en": "Yes", "zh": "是", "vi": "Có" },
+    { "ko": "아니요", "en": "No", "zh": "不是", "vi": "Không" },
+    { "ko": "알겠어요. 감사합니다", "en": "I understand. Thank you", "zh": "明白了，谢谢", "vi": "Tôi hiểu rồi. Cảm ơn" },
+    { "ko": "다시 한번 보여 주세요", "en": "Please show me again", "zh": "请再给我看一次", "vi": "Xin cho tôi xem lại" },
+    { "ko": "얼마예요?", "en": "How much is it?", "zh": "多少钱？", "vi": "Bao nhiêu tiền?" },
+    { "ko": "카드로 낼게요", "en": "I'll pay by card", "zh": "我用卡付款", "vi": "Tôi trả bằng thẻ" }
+  ]
+}

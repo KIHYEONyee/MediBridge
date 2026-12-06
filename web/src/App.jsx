@@ -1,14 +1,16 @@
 import { useState } from 'react'
-import { Pill, MapPin, UserRound } from 'lucide-react'
+import { Pill, MessagesSquare, MapPin, UserRound } from 'lucide-react'
 import FindDrug from './find/FindDrug.jsx'
+import TalkPage from './talk/TalkPage.jsx'
 import PharmacyPage from './pharmacy/PharmacyPage.jsx'
 import HealthCard from './health/HealthCard.jsx'
 import { useLang } from './i18n.jsx'
 import './App.css'
 
-// 아래 메뉴. 약사 질문 카드는 약사에게 보여 주는 화면 안에 넣을 예정
+// 아래 메뉴. label 은 messages.js 의 문구 이름
 const MENUS = [
   { id: 'home', label: 'menu.find', Icon: Pill },
+  { id: 'talk', label: 'menu.talk', Icon: MessagesSquare },
   { id: 'pharmacy', label: 'menu.pharmacy', Icon: MapPin },
   { id: 'health', label: 'menu.me', Icon: UserRound },
 ]
@@ -22,6 +24,7 @@ function App() {
     <div className="app">
       <main className="content">
         {page === 'home' && <FindDrug />}
+        {page === 'talk' && <TalkPage />}
         {page === 'pharmacy' && <PharmacyPage />}
         {page === 'health' && <HealthCard />}
       </main>

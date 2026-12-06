@@ -42,26 +42,6 @@
   color: #c9ccd1;
 }
 
-/* 119 안내 */
-.emergency-title {
-  color: var(--danger);
-}
-
-.call-button {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  height: 56px;
-  margin-top: 40px;
-  border-radius: var(--radius-control);
-  background: var(--danger);
-  color: #ffffff;
-  font-size: 17px;
-  font-weight: 600;
-  text-decoration: none;
-}
-
 /* 후보 성분 목록 */
 .candidate-list {
   margin: 32px 0 0;

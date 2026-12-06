@@ -2,28 +2,11 @@
 import mock from './mock.json'
 import symptomData from './symptoms.json'
 import { readText } from './ocr.js'
-
-// 우리 서버 주소. 배포하면 web/.env 의 VITE_API_URL 로 바꿈
-const API_URL = import.meta.env.VITE_API_URL ?? 'http://localhost:8000'
+import { post } from '../api.js'
 
 // 서버가 답하는 데 걸리는 시간을 흉내 냄 (밀리초)
 function wait(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms))
-}
-
-// 서버에 POST 로 물어봄. 서버가 꺼져 있거나 오류면 null
-async function post(path, body) {
-  try {
-    const response = await fetch(`${API_URL}${path}`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(body),
-    })
-    if (response.ok) return await response.json()
-  } catch {
-    // 서버가 꺼져 있음
-  }
-  return null
 }
 
 // 약 사진이나 이름 → 성분과 함량

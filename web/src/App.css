@@ -42,3 +42,10 @@
   color: var(--accent);
   font-weight: 600;
 }
+
+/* 메뉴가 4개라 좁은 휴대폰에서는 글자가 두 줄이 될 수 있음 */
+.bottom-menu button span {
+  line-height: 1.2;
+  text-align: center;
+  word-break: keep-all;
+}

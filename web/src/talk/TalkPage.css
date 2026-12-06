@@ -1,0 +1,278 @@
+/* 아래 메뉴 화면이라 위쪽 여백 (안쪽 단계는 뒤로 버튼이 있음) */
+.talk-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  padding-top: 60px;
+}
+
+.talk-title {
+  margin-top: 24px;
+}
+
+/* 증상 고르기: 글자 길이에 맞춰 폭이 달라지게 */
+.talk-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 28px;
+}
+
+.talk-chip {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-height: 56px;
+  padding: 8px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
+  background: var(--bg);
+  text-align: left;
+}
+
+.talk-chip span {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.talk-chip small {
+  color: var(--ink-2);
+  font-size: 12px;
+}
+
+.talk-chip.chosen,
+.talk-option.chosen,
+.talk-speaker button.chosen {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: #ffffff;
+}
+
+.talk-chip.chosen small {
+  color: #c9ccd1;
+}
+
+/* 언제부터, 얼마나 */
+.talk-question {
+  margin: 32px 0 12px;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.talk-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.talk-option {
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
+  background: var(--bg);
+  font-size: 15px;
+  font-weight: 600;
+  text-align: left;
+}
+
+/* 대화 화면 위쪽: 뒤로 + 처음부터 */
+.talk-sub-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.talk-sub-top .text-link {
+  margin: 0;
+  color: var(--ink-2);
+  font-size: 14px;
+  font-weight: 400;
+}
+
+/* 약사에게 보여 줄 큰 한국어 */
+.talk-card {
+  margin-top: 24px;
+}
+
+.talk-hello {
+  margin: 0;
+  color: var(--ink-2);
+  font-size: 17px;
+}
+
+.talk-main {
+  margin: 12px 0 0;
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: -0.02em;
+  word-break: keep-all;
+}
+
+.talk-main span {
+  display: block;
+}
+
+.talk-sub {
+  margin: 10px 0 0;
+  font-size: 20px;
+  font-weight: 600;
+  word-break: keep-all;
+}
+
+.talk-health {
+  margin: 24px 0 0;
+  border-top: 1.5px solid var(--ink);
+}
+
+.talk-health div {
+  display: grid;
+  grid-template-columns: 96px 1fr;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.talk-health dt {
+  color: var(--ink-2);
+  font-size: 15px;
+}
+
+.talk-health dd {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.talk-health dd.important {
+  color: var(--danger);
+}
+
+/* 주고받은 말: 약사는 왼쪽, 나는 오른쪽 */
+.talk-log {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 32px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.talk-log li {
+  max-width: 88%;
+  padding: 12px 16px;
+  border-radius: var(--radius-control);
+}
+
+.talk-log .from-ph {
+  align-self: flex-start;
+  background: var(--tint);
+}
+
+.talk-log .from-me {
+  align-self: flex-end;
+  border: 1px solid var(--line);
+}
+
+.talk-who {
+  color: var(--ink-2);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.talk-big {
+  margin: 2px 0 0;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.35;
+  word-break: keep-all;
+}
+
+.talk-small {
+  margin: 4px 0 0;
+  color: var(--ink-2);
+  font-size: 13px;
+}
+
+/* 약사 / 나 바꾸기 */
+.talk-speaker {
+  display: flex;
+  margin-top: 32px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
+  overflow: hidden;
+}
+
+.talk-speaker button {
+  flex: 1;
+  height: 48px;
+  border: none;
+  background: var(--bg);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.talk-replies {
+  margin-top: 16px;
+}
+
+.talk-reply-hint {
+  margin: 0 0 12px;
+  color: var(--ink-2);
+  font-size: 14px;
+}
+
+.talk-reply-group h3 {
+  margin: 16px 0 8px;
+  color: var(--ink-2);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* 직접 적기 */
+.talk-input {
+  display: flex;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+.talk-input input {
+  flex: 1;
+  min-width: 0;
+  height: 48px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
+  font-size: 16px;
+}
+
+.talk-input button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border: none;
+  border-radius: var(--radius-control);
+  background: var(--ink);
+  color: #ffffff;
+}
+
+.talk-input button:disabled {
+  background: var(--tint);
+  color: var(--ink-2);
+}
+
+.talk-fail {
+  margin: 8px 0 0;
+  color: var(--danger);
+  font-size: 13px;
+}
+
+.talk .disclaimer {
+  margin: 32px 0 0;
+  color: var(--ink-2);
+  font-size: 13px;
+}
