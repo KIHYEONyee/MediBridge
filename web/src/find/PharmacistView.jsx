@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { ChevronLeft, X } from 'lucide-react'
 import data from './questions.json'
 import { loadHealth } from '../health/healthStore.js'
+import { countryName, shortName, withDose } from './format.js'
 import { useLang } from '../i18n.jsx'
 import './PharmacistView.css'
 
@@ -24,7 +25,7 @@ function PharmacistView({ photoUrl, reading, ingredients, allergies, drugs, symp
 
   // 한국어 성분 이름이 없으면 (사용자가 고친 성분) 영어 이름을 그대로 씀
   const ingredientText = ingredients
-    .map((item) => `${item.ko ?? item.en} ${item.mg}mg`)
+    .map((item) => withDose(item.ko ?? item.en, item.mg))
     .join(', ')
 
   // 예: "25세 · 170cm · 65kg" (적은 것만)
@@ -89,7 +90,7 @@ function PharmacistView({ photoUrl, reading, ingredients, allergies, drugs, symp
           <dt>고향에서 먹던 약</dt>
           <dd>
             {reading.product}
-            {reading.country && ` (${reading.country})`}
+            {reading.country && ` (${countryName(reading.country, 'ko')})`}
             {symptomResult && (
               <span className="fact-note">
                 {ingredientText} · 한국에 들여올 수 없는 성분이 있거나 같은 약이 없어요
@@ -136,7 +137,7 @@ function PharmacistView({ photoUrl, reading, ingredients, allergies, drugs, symp
         {!symptomResult && drugs.length > 0 && (
           <div>
             <dt>찾아본 한국 약</dt>
-            <dd>{drugs.slice(0, 3).map((drug) => drug.name).join(', ')}</dd>
+            <dd>{drugs.slice(0, 3).map((drug) => shortName(drug.name)).join(', ')}</dd>
           </div>
         )}
       </dl>

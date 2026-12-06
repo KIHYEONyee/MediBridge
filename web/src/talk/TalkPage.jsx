@@ -298,6 +298,7 @@ function TalkPage() {
         </button>
       </form>
       {failed && <p className="talk-fail">{t('talk.translateFail')}</p>}
+      <p className="talk-note">{t('talk.typedNote')}</p>
 
       <p className="disclaimer">{t('common.disclaimer')}</p>
     </div>

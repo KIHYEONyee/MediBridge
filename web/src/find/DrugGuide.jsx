@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { ChevronLeft, Camera } from 'lucide-react'
 import { explainDrug } from './findApi.js'
 import SourceNote from './SourceNote.jsx'
+import { shortName } from './format.js'
 import { useLang } from '../i18n.jsx'
 import './DrugGuide.css'
 
@@ -110,7 +111,7 @@ function DrugGuide({ target, onBack }) {
           <div className="guide-head">
             {guide.image && <img src={guide.image} alt="" />}
             <div>
-              <h1 className="guide-name">{guide.name}</h1>
+              <h1 className="guide-name">{shortName(guide.name)}</h1>
               <p className="guide-company">{guide.company}</p>
             </div>
           </div>

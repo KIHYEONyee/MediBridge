@@ -271,6 +271,12 @@
   font-size: 13px;
 }
 
+.talk-note {
+  margin: 8px 0 0;
+  color: var(--ink-2);
+  font-size: 12px;
+}
+
 .talk .disclaimer {
   margin: 32px 0 0;
   color: var(--ink-2);

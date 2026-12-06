@@ -159,7 +159,7 @@
 .home-photo img {
   display: block;
   width: 100%;
-  max-height: 260px;
+  max-height: 180px;
   object-fit: contain;
   border-radius: var(--radius-area);
   background: var(--tint);

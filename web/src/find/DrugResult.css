@@ -1,30 +1,27 @@
-/* 약 목록: 카드 대신 번호와 선으로 */
+/* 약 목록: 카드 대신 선으로 */
 .drug-list {
   margin: 32px 0 0;
   padding: 0;
   list-style: none;
-  counter-reset: drug;
   border-top: 1.5px solid var(--ink);
 }
 
 .drug {
-  position: relative;
-  padding: 16px 0 16px 32px;
+  padding: 16px 0;
   border-bottom: 1px solid var(--line);
-  counter-increment: drug;
 }
 
-/* 왼쪽 번호: 위에 있을수록 원래 약과 가까움 */
-.drug::before {
-  content: counter(drug);
-  position: absolute;
-  top: 17px;
-  left: 0;
-  color: var(--ink-2);
-  font-size: 15px;
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
+/* 맨 위 약에만 붙는 '가장 비슷한 약' */
+.drug-best {
+  display: inline-block;
+  margin: 0 0 6px !important;
+  padding: 2px 8px;
+  border-radius: var(--radius-tag);
+  background: var(--tint);
+  font-size: 12px;
+  font-weight: 700;
 }
+
 
 .drug p {
   margin: 0;

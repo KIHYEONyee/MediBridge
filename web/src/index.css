@@ -210,3 +210,11 @@ button {
   color: var(--ink-2);
   font-size: 13px;
 }
+
+/* 목록이 긴 화면에서 주요 버튼을 아래 메뉴 바로 위에 붙여 둠 */
+.sticky-button {
+  position: sticky;
+  bottom: calc(76px + env(safe-area-inset-bottom));
+  z-index: 1;
+  box-shadow: 0 0 0 8px var(--bg);
+}

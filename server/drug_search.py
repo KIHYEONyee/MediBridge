@@ -156,7 +156,7 @@ async def read_any(text: str) -> dict:
             return {
                 **result,
                 "product": item["ITEM_NAME"],
-                "country": "한국",
+                "country": "KR",  # 나라 코드. 화면이 고른 언어로 이름을 붙임
                 "confidence": confidence,
                 "ingredients": ingredients,
             }

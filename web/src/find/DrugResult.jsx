@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { ChevronLeft, TriangleAlert, Ban } from 'lucide-react'
 import { searchDrugs } from './findApi.js'
 import SourceNote from './SourceNote.jsx'
+import { shortName, withDose } from './format.js'
 import { useLang } from '../i18n.jsx'
 import './DrugResult.css'
 
@@ -24,7 +25,7 @@ function DrugResult({ ingredients, allergies, taking, onBack, onNext, onSymptom,
   }, [ingredients, allergies, taking])
 
   // 찾는 성분을 한 줄로. 예: "Paracetamol 500 mg · Caffeine 65 mg"
-  const searchedText = ingredients.map((item) => `${item.en} ${item.mg} mg`).join(' · ')
+  const searchedText = ingredients.map((item) => withDose(item.en, item.mg)).join(' · ')
 
   let title = t('result.titleSame')
   if (result && result.prescriptionOnly) title = t('result.titleRx')
@@ -114,14 +115,14 @@ function DrugResult({ ingredients, allergies, taking, onBack, onNext, onSymptom,
 
           {result.drugs.length > 0 && (
             <ol className="drug-list">
-              {result.drugs.map((drug) => (
+              {result.drugs.map((drug, index) => (
                 <li key={drug.name} className="drug">
-                  <p className="drug-name">{drug.name}</p>
+                  {/* 원래 약과 가까운 순서라 맨 위 약만 표시 */}
+                  {index === 0 && <p className="drug-best">{t('result.best')}</p>}
+                  <p className="drug-name">{shortName(drug.name)}</p>
                   <p className="drug-meta">{[drug.company, drug.form].filter(Boolean).join(' · ')}</p>
                   <p className="drug-ingredients">
-                    {drug.ingredients
-                      .map((item) => (item.mg ? `${item.ko} ${item.mg}mg` : item.ko))
-                      .join(' + ')}
+                    {drug.ingredients.map((item) => withDose(item.ko, item.mg)).join(' + ')}
                   </p>
 
                   {/* 원래 약과 다른 점만 알려 줌 */}
@@ -192,7 +193,8 @@ function DrugResult({ ingredients, allergies, taking, onBack, onNext, onSymptom,
             </button>
           )}
 
-          <button className="primary-button" onClick={() => onNext(result.drugs)}>
+          {/* 목록이 길어도 바로 누를 수 있게 화면 아래에 붙어 있음 */}
+          <button className="primary-button sticky-button" onClick={() => onNext(result.drugs)}>
             {t('common.toPharmacist')}
           </button>
         </>

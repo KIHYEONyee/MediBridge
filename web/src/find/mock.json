@@ -172,7 +172,7 @@
   "readings": {
     "panadol": {
       "product": "Panadol",
-      "country": "영국",
+      "country": "GB",
       "confidence": "high",
       "ingredients": [
         {
@@ -184,7 +184,7 @@
     },
     "advil": {
       "product": "Advil",
-      "country": "미국",
+      "country": "US",
       "confidence": "high",
       "ingredients": [
         {
@@ -196,7 +196,7 @@
     },
     "panadol cold & flu": {
       "product": "Panadol Cold & Flu",
-      "country": "호주",
+      "country": "AU",
       "confidence": "high",
       "ingredients": [
         {
@@ -213,7 +213,7 @@
     },
     "布洛芬": {
       "product": "布洛芬缓释胶囊",
-      "country": "중국",
+      "country": "CN",
       "confidence": "high",
       "ingredients": [
         {
@@ -225,7 +225,7 @@
     },
     "cough syrup x": {
       "product": "(예시) Cough Syrup X",
-      "country": "인도",
+      "country": "IN",
       "confidence": "high",
       "ingredients": [
         {

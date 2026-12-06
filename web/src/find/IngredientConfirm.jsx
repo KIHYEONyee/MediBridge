@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { ChevronLeft, TriangleAlert, Plus, X } from 'lucide-react'
 import { readDrug } from './findApi.js'
 import { useLang } from '../i18n.jsx'
+import { countryName } from './format.js'
 import './IngredientConfirm.css'
 
 // ② 성분 확인: AI가 읽은 성분이 맞는지 사용자가 확인하고, 틀리면 고침
@@ -11,7 +12,7 @@ function IngredientConfirm({ form, saved, onBack, onNext }) {
   const [reading, setReading] = useState(saved ? saved.reading : null)
   const [ingredients, setIngredients] = useState(saved ? saved.ingredients : [])
   const [editing, setEditing] = useState(false)
-  const { t } = useLang()
+  const { t, lang } = useLang()
 
   // 화면이 처음 열릴 때 한 번 성분을 읽어 옴 (전에 확인한 내용이 있으면 다시 읽지 않음)
   useEffect(() => {
@@ -75,7 +76,7 @@ function IngredientConfirm({ form, saved, onBack, onNext }) {
             {form.photoUrl && <img className="source-thumb" src={form.photoUrl} alt={t('input.photoAlt')} />}
             <div>
               <p className="source-name">{reading.product}</p>
-              {reading.country && <p className="source-country">{t('confirm.boughtIn', { country: reading.country })}</p>}
+              {reading.country && <p className="source-country">{t('confirm.boughtIn', { country: countryName(reading.country, lang) })}</p>}
             </div>
           </div>
 
@@ -134,8 +135,9 @@ function IngredientConfirm({ form, saved, onBack, onNext }) {
               ) : (
                 <li key={index} className="ingredient">
                   <div>
-                    <p className="ingredient-en">{item.en}</p>
-                    <p className="ingredient-ko">{item.ko ?? t('confirm.koLater')}</p>
+                    {/* 한국어로 볼 때는 한국어 이름을 크게, 다른 언어면 영어 이름을 크게 */}
+                    <p className="ingredient-en">{lang === 'ko' && item.ko ? item.ko : item.en}</p>
+                    <p className="ingredient-ko">{lang === 'ko' && item.ko ? item.en : (item.ko ?? t('confirm.koLater'))}</p>
                   </div>
                   <p className="ingredient-mg">
                     {item.mg || '-'}

@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Camera, Plus, X } from 'lucide-react'
 import { useLang, LanguagePicker } from '../i18n.jsx'
+import { loadHealth, saveHealth } from '../health/healthStore.js'
 import './DrugInput.css'
 
 // form: 입력한 내용 (사진, 약 이름, 알레르기). FindDrug가 기억하고 있음
@@ -15,6 +16,12 @@ function DrugInput({ form, setForm, onSearch, onGuide }) {
   // form 안의 값 하나만 바꿈. 예: update('drugName', 'Panadol')
   function update(key, value) {
     setForm({ ...form, [key]: value })
+  }
+
+  // 알레르기는 내 정보에도 같이 저장 (다음에 또 적지 않게)
+  function updateAllergies(list) {
+    update('allergies', list)
+    saveHealth({ ...loadHealth(), allergies: list })
   }
 
   // 사진을 찍거나 고르면 실행됨
@@ -32,17 +39,14 @@ function DrugInput({ form, setForm, onSearch, onGuide }) {
     event.preventDefault()
     const name = allergyInput.trim()
     if (name && !allergies.includes(name)) {
-      update('allergies', [...allergies, name])
+      updateAllergies([...allergies, name])
     }
     setAllergyInput('')
     setAddingAllergy(false)
   }
 
   function removeAllergy(name) {
-    update(
-      'allergies',
-      allergies.filter((item) => item !== name),
-    )
+    updateAllergies(allergies.filter((item) => item !== name))
   }
 
   // 버튼 문구: 무엇으로 찾는지 알려 줌
