@@ -1,0 +1,17 @@
+# Render 서버 배포 설정 (render.com → New → Blueprint 에서 이 파일을 읽음)
+services:
+  - type: web
+    name: medibridge-server
+    runtime: python
+    plan: free
+    rootDir: server
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.9
+      # 키는 GitHub 에 올리지 않고, Render 화면에서 직접 넣음 (sync: false)
+      - key: MFDS_API_KEY
+        sync: false
+      - key: DEEPL_API_KEY
+        sync: false

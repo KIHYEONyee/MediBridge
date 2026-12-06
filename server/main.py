@@ -1,6 +1,7 @@
 """MediBridge 서버. 웹 화면의 요청을 받아 식약처 API를 대신 불러 줌 (API 키는 여기에만)
 
 실행: server 폴더에서  .venv/bin/uvicorn main:app --reload
+배포: Render (MediBridge/render.yaml). 키는 Render 설정 화면의 환경 변수로 넣음
 """
 
 from pathlib import Path
@@ -21,10 +22,10 @@ import translate  # noqa: E402
 
 app = FastAPI(title="MediBridge")
 
-# 웹 화면(개발 서버)에서 이 서버를 부를 수 있게 허락
+# 이 서버를 부를 수 있는 웹 화면 주소: 개발 서버(내 컴퓨터) + 배포한 화면(GitHub Pages)
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173"],
+    allow_origins=["http://localhost:5173", "https://kihyeonyee.github.io"],
     allow_methods=["*"],
     allow_headers=["*"],
 )
