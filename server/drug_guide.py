@@ -53,6 +53,16 @@ async def find_item(client, item_seq: Optional[str], name: Optional[str], text: 
         candidates = candidates[:6]
 
     for query in candidates:
+        # 1. 식약처 허가정보로 기본 약을 먼저 고르고, 그 약의 쉬운 설명이 있으면 그것을 씀
+        #    (e약은요에서 이름만으로 고르면 '타이레놀' → '타이레놀콜드' 처럼 다른 약이 골라짐)
+        product = await drug_search.find_product(client, query)
+        if product:
+            body = await drug_search.call(
+                client, "getDrbEasyDrugList", {"itemSeq": product["ITEM_SEQ"], "numOfRows": "1"}, EASY_URL
+            )
+            if body.get("items"):
+                return body["items"][0]
+        # 2. 그 약의 쉬운 설명이 없으면 e약은요에서 이름으로 찾기
         body = await drug_search.call(client, "getDrbEasyDrugList", {"itemName": query, "numOfRows": "20"}, EASY_URL)
         items = body.get("items") or []
         if items:

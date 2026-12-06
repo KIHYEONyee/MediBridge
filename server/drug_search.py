@@ -109,6 +109,26 @@ def no_dose(names: List[str]) -> List[dict]:
     return result
 
 
+async def find_product(client, query: str) -> Optional[dict]:
+    """한국 약 이름 ('타이레놀') → 식약처 허가 목록에서 약 하나 (없으면 None)"""
+    body = await call(client, "getDrugPrdtPrmsnInq08", {"item_name": query, "numOfRows": "20"})
+    items = [i for i in body.get("items") or [] if i.get("CANCEL_NAME") == "정상" and "수출" not in i["ITEM_NAME"]]
+    return pick_product(items, query) if items else None
+
+
+def pick_product(items: List[dict], query: str) -> dict:
+    """같은 이름의 약이 여러 개일 때: 이름으로 시작하는 약 → 성분이 하나인 기본 약 → 이름이 짧은 약
+    ('우먼스타이레놀정', '타이레놀콜드' 보다 '타이레놀정500밀리그람' 을 고르게)"""
+    return min(
+        items,
+        key=lambda i: (
+            not i["ITEM_NAME"].startswith(query),
+            i.get("ITEM_INGR_CNT") != "1",
+            len(i["ITEM_NAME"]),
+        ),
+    )
+
+
 async def read_any(text: str) -> dict:
     """글자 → 성분. 영어 성분 이름 → 외국 상품 이름 → 한국어 성분 이름 → 한국 약 이름 순서로 찾아봄"""
     # 1. 영어 성분 이름 (약 상자 사진, 'Ibuprofen 200mg')
@@ -133,18 +153,8 @@ async def read_any(text: str) -> dict:
     # 4. 한국 약 이름 ('타이레놀') → 식약처 허가정보에서 입력한 이름으로 시작하는 약 중 이름이 짧은 것
     #    ('우먼스타이레놀정' 보다 '타이레놀정500밀리그람' 을 고르게)
     async with httpx.AsyncClient() as client:
-        body = await call(client, "getDrugPrdtPrmsnInq08", {"item_name": query, "numOfRows": "20"})
-        items = [i for i in body.get("items") or [] if i.get("CANCEL_NAME") == "정상" and "수출" not in i["ITEM_NAME"]]
-        if items:
-            # 이름으로 시작하는 약 → 성분이 하나인 기본 약 → 이름이 짧은 약 순서로 고름
-            item = min(
-                items,
-                key=lambda i: (
-                    not i["ITEM_NAME"].startswith(query),
-                    i.get("ITEM_INGR_CNT") != "1",
-                    len(i["ITEM_NAME"]),
-                ),
-            )
+        item = await find_product(client, query)
+        if item:
             parts = await fetch_ingredients(client, item["ITEM_SEQ"], [])
             ingredients = []
             for p in parts:
