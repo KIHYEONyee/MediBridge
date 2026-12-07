@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { ChevronLeft, Phone, Send } from 'lucide-react'
 import data from './talk.json'
 import { post } from '../api.js'
-import { loadHealth } from '../health/healthStore.js'
+import { loadHealth, pharmacistLines } from '../health/healthStore.js'
 import { useLang, LanguagePicker } from '../i18n.jsx'
 import './TalkPage.css'
 
@@ -71,13 +71,7 @@ function TalkPage() {
   }
 
   // 내 정보에서 약사에게 함께 보여 줄 것
-  const healthLines = [
-    health.allergies.length > 0 && ['알레르기', `${health.allergies.join(', ')} 알레르기가 있어요`, true],
-    health.medicines.length > 0 && ['지금 먹는 약', health.medicines.join(', '), false],
-    health.conditions.length > 0 && ['지병', health.conditions.join(', '), false],
-    health.pregnancy && ['임신·수유', health.pregnancy === 'pregnant' ? '임신 중이에요' : '수유 중이에요', true],
-    health.age && ['나이', `${health.age}세`, false],
-  ].filter(Boolean)
+  const healthLines = pharmacistLines(health)
 
   // 1. 증상 고르기
   if (step === 'symptoms') {
@@ -204,16 +198,15 @@ function TalkPage() {
         )}
         <p className="talk-sub">이 증상에 먹을 약을 사고 싶어요.</p>
 
-        {healthLines.length > 0 && (
-          <dl className="talk-health">
-            {healthLines.map(([label, value, important]) => (
-              <div key={label}>
-                <dt>{label}</dt>
-                <dd className={important ? 'important' : ''}>{value}</dd>
-              </div>
-            ))}
-          </dl>
-        )}
+        {/* 내 정보: 적지 않은 것도 '없어요'로 항상 보여 줌 */}
+        <dl className="talk-health">
+          {healthLines.map(([label, value, important]) => (
+            <div key={label}>
+              <dt>{label}</dt>
+              <dd className={important ? 'important' : ''}>{value}</dd>
+            </div>
+          ))}
+        </dl>
       </section>
 
       {/* 주고받은 말: 약사의 말은 내 언어로 크게, 내 말은 한국어로 크게 */}

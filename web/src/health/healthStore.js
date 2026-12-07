@@ -41,3 +41,19 @@ export function clearHealth() {
     // 위와 같음
   }
 }
+
+// 약사에게 보여 줄 내 정보 4줄 (약사용 화면, 말하기 화면이 같이 씀)
+// [제목, 내용, 빨간 글자로 강조할지]. 약사가 읽으니 항상 한국어. 나이·키·몸무게는 넣지 않음
+// allergies: 이번에 찾을 때 쓴 알레르기 (없으면 저장된 것)
+export function pharmacistLines(health, allergies = health.allergies) {
+  return [
+    ['알레르기', allergies.length > 0 ? `${allergies.join(', ')} 알레르기가 있어요` : '없어요', allergies.length > 0],
+    ['지병', health.conditions.length > 0 ? health.conditions.join(', ') : '없어요', false],
+    ['지금 먹는 약', health.medicines.length > 0 ? health.medicines.join(', ') : '없어요', false],
+    [
+      '임신·수유',
+      { pregnant: '임신 중이에요', breastfeeding: '수유 중이에요' }[health.pregnancy] ?? '해당 없어요',
+      health.pregnancy !== '',
+    ],
+  ]
+}

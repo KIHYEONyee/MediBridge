@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { ChevronLeft, X } from 'lucide-react'
 import data from './questions.json'
-import { loadHealth } from '../health/healthStore.js'
+import { loadHealth, pharmacistLines } from '../health/healthStore.js'
 import { countryName, shortName, withDose } from './format.js'
 import { useLang } from '../i18n.jsx'
 import './PharmacistView.css'
@@ -27,15 +27,6 @@ function PharmacistView({ photoUrl, reading, ingredients, allergies, drugs, symp
   const ingredientText = ingredients
     .map((item) => withDose(item.ko ?? item.en, item.mg))
     .join(', ')
-
-  // 예: "25세 · 170cm · 65kg" (적은 것만)
-  const bodyText = [
-    health.age && `${health.age}세`,
-    health.height && `${health.height}cm`,
-    health.weight && `${health.weight}kg`,
-  ]
-    .filter(Boolean)
-    .join(' · ')
 
   function choose(questionId, index) {
     // 같은 답을 다시 누르면 선택 취소
@@ -89,7 +80,7 @@ function PharmacistView({ photoUrl, reading, ingredients, allergies, drugs, symp
         <div>
           <dt>고향에서 먹던 약</dt>
           <dd>
-            {reading.product}
+            {shortName(reading.product)}
             {reading.country && ` (${countryName(reading.country, 'ko')})`}
             {symptomResult && (
               <span className="fact-note">
@@ -98,36 +89,13 @@ function PharmacistView({ photoUrl, reading, ingredients, allergies, drugs, symp
             )}
           </dd>
         </div>
-        <div>
-          <dt>알레르기</dt>
-          <dd className={allergies.length > 0 ? 'allergy' : ''}>
-            {allergies.length > 0 ? `${allergies.join(', ')} 알레르기가 있어요` : '없어요'}
-          </dd>
-        </div>
-        {bodyText && (
-          <div>
-            <dt>나이·키·몸무게</dt>
-            <dd>{bodyText}</dd>
+        {/* 내 정보: 적지 않은 것도 '없어요'로 항상 보여 줌 */}
+        {pharmacistLines(health, allergies).map(([label, value, important]) => (
+          <div key={label}>
+            <dt>{label}</dt>
+            <dd className={important ? 'allergy' : ''}>{value}</dd>
           </div>
-        )}
-        {health.conditions.length > 0 && (
-          <div>
-            <dt>지병</dt>
-            <dd>{health.conditions.join(', ')}</dd>
-          </div>
-        )}
-        {health.medicines.length > 0 && (
-          <div>
-            <dt>지금 먹는 약</dt>
-            <dd>{health.medicines.join(', ')}</dd>
-          </div>
-        )}
-        {health.pregnancy && (
-          <div>
-            <dt>임신·수유</dt>
-            <dd className="allergy">{health.pregnancy === 'pregnant' ? '임신 중이에요' : '수유 중이에요'}</dd>
-          </div>
-        )}
+        ))}
         {symptomResult && symptomResult.candidates.length > 0 && (
           <div>
             <dt>찾아본 성분</dt>

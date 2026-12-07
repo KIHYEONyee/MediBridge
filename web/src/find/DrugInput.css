@@ -88,79 +88,52 @@
   font-weight: 600;
 }
 
-/* 알레르기 한 줄 */
-.allergy-row {
-  display: flex;
-  align-items: flex-start;
-  gap: 16px;
-  margin-top: 24px;
+/* 첫 화면의 약 이름 칸: 공통 모양보다 크고 진하게 */
+.home-name {
+  margin-top: 36px;
 }
 
-.allergy-label {
-  flex-shrink: 0;
-  padding-top: 6px;
-  font-size: 13px;
+.home-name label {
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.home-name input {
+  height: 60px;
+  border-bottom: 2.5px solid var(--ink-2);
+  font-size: 22px;
   font-weight: 600;
 }
 
-.allergy-list {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-}
-
-.allergy-none {
-  padding-top: 4px;
-  color: var(--ink-2);
-  font-size: 14px;
-}
-
-.allergy-tag {
-  display: inline-flex;
-  align-items: center;
-  gap: 2px;
-  height: 32px;
-  padding: 0 6px 0 10px;
-  border-radius: var(--radius-tag);
-  background: #fbeceb;
-  color: var(--danger);
-  font-size: 14px;
-  font-weight: 600;
-}
-
-.allergy-tag button {
-  display: flex;
-  padding: 4px;
-  border: none;
-  background: none;
-  color: inherit;
-}
-
-.allergy-add {
-  display: inline-flex;
-  align-items: center;
-  gap: 2px;
-  height: 32px;
-  padding: 0 8px;
-  border: none;
-  background: none;
-  color: var(--ink-2);
-  font-size: 14px;
-}
-
-.allergy-input {
-  width: 120px;
-  height: 32px;
-  padding: 0 8px;
-  border: 1px solid var(--ink);
-  border-radius: var(--radius-tag);
-  font-size: 14px;
-}
-
-/* 이미 산 약 설명 보기: 주요 버튼 아래 작게 */
-.guide-entry {
-  margin-top: 20px;
-  color: var(--ink-2);
+.home-name input::placeholder {
   font-weight: 400;
+}
+
+/* 이미 산 약 설명 보기: 주요 버튼 아래 한 줄 (질문은 회색, 누르는 곳은 검정과 화살표) */
+.guide-entry {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  margin-top: 24px;
+  padding: 16px 0;
+  border: none;
+  border-top: 1px solid var(--line);
+  background: none;
+  text-align: left;
+}
+
+.guide-entry-question {
+  color: var(--ink-2);
+  font-size: 14px;
+}
+
+.guide-entry-action {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 2px;
+  font-size: 15px;
+  font-weight: 600;
 }

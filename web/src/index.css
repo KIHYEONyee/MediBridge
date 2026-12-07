@@ -148,8 +148,8 @@ button {
 
 .name-field label {
   display: block;
-  color: var(--ink-2);
-  font-size: 13px;
+  font-size: 15px;
+  font-weight: 600;
 }
 
 .name-field input {
@@ -157,7 +157,7 @@ button {
   height: 48px;
   padding: 0;
   border: none;
-  border-bottom: 1.5px solid var(--line);
+  border-bottom: 2px solid #c4c8cd;
   border-radius: 0;
   background: none;
   font-size: 18px;
@@ -169,7 +169,7 @@ button {
 }
 
 .name-field input::placeholder {
-  color: #a3a8af;
+  color: #7d838c;
 }
 
 /* 언어 고르기 (첫 화면, 내 정보 오른쪽 위) */
