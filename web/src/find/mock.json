@@ -13,6 +13,11 @@
       "reasonKey": "narcotic"
     }
   ],
+  "restrictedSource": {
+    "name": "MediBridge 예시 목록 (식약처·관세청 자료로 바꿀 예정)",
+    "date": "2026-12-05",
+    "sample": true
+  },
   "_restricted_설명": "반입이 안 되는 성분 (예시). 실제 목록은 식약처·관세청 자료로 바꿀 것",
   "koreanDrugs": [
     {

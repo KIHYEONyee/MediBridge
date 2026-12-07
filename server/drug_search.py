@@ -140,10 +140,18 @@ async def read_any(text: str) -> dict:
     lower = query.lower()
     result = {"product": query[:40], "country": None, "confidence": "low", "ingredients": []}
 
-    # 2. 외국 상품 이름 ('Tylenol', '布洛芬')
-    brand = next((b for b in sorted(BRANDS, key=len, reverse=True) if lower.startswith(b)), None)
-    if brand:
-        return {**result, "ingredients": no_dose(BRANDS[brand])}
+    # 2. 외국 상품 이름 ('Tylenol', 'Tylenol 500mg', '布洛芬')
+    #    이름이 정확히 같을 때만. 'Tylenol Cold' 처럼 뒤에 다른 말이 붙으면 성분이 다른 약이라 쓰지 않음
+    match = re.fullmatch(r"(.+?)\s*(?:" + DOSE + r")?", lower)
+    brand = match.group(1).strip() if match else lower
+    if brand in BRANDS:
+        ingredients = no_dose(BRANDS[brand])
+        dose = re.search(DOSE, lower)
+        # 성분이 하나이고 함량을 같이 적었으면 그 함량을 씀 (예: Tylenol 500mg)
+        if dose and len(ingredients) == 1:
+            amount = float(dose.group(1).replace(",", "."))
+            ingredients[0]["mg"] = {"mg": amount, "g": amount * 1000}.get(dose.group(2), amount / 1000)
+        return {**result, "ingredients": ingredients}
 
     # 3. 한국어 성분 이름 ('아세트아미노펜')
     rows = sorted((r for r in TABLE if len(r["ko"]) >= 3 and r["ko"] in query), key=lambda r: -len(r["ko"]))

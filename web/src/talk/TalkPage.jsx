@@ -45,7 +45,7 @@ function TalkPage() {
 
   // 버튼으로 고른 말: 미리 번역해 둔 문장이라 정확함
   function say(from, item) {
-    setMessages([...messages, { from, ko: item.ko, mine: mine(item), machine: false }])
+    setMessages((list) => [...list, { from, ko: item.ko, mine: mine(item), machine: false }])
   }
 
   // 직접 적은 말: 서버(DeepL)로 번역. 약사는 한국어 → 사용자 언어, 사용자는 반대로
@@ -66,7 +66,7 @@ function TalkPage() {
       speaker === 'ph'
         ? { from: 'ph', ko: text, mine: result.text, machine: source !== target }
         : { from: 'me', ko: result.text, mine: text, machine: source !== target }
-    setMessages([...messages, message])
+    setMessages((list) => [...list, message])
     setTyped('')
   }
 

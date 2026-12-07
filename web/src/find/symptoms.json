@@ -5,6 +5,13 @@
     "date": "2026-12-05",
     "sample": true
   },
+  "ingredientNames": {
+    "Paracetamol": "아세트아미노펜",
+    "Ibuprofen": "이부프로펜",
+    "Dextromethorphan": "덱스트로메토르판",
+    "Chlorpheniramine": "클로르페니라민",
+    "Loperamide": "로페라미드"
+  },
   "symptoms": [
     {
       "id": "fever",
