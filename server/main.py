@@ -18,6 +18,7 @@ load_dotenv(Path(__file__).parent.parent / ".env")
 
 import drug_guide  # noqa: E402
 import drug_search  # noqa: E402  (.env 를 읽은 다음에 불러옴)
+import pharmacy  # noqa: E402
 import translate  # noqa: E402
 
 app = FastAPI(title="MediBridge")
@@ -104,3 +105,12 @@ async def translate_text(request: TranslateRequest):
     if result is None:
         return {"translated": False, "text": request.text}
     return {"translated": True, "text": result[0]}
+
+
+@app.get("/pharmacies")
+async def pharmacies(lat: float, lng: float):
+    """내 위치 근처 약국과 지금 영업 중인지 (국립중앙의료원)"""
+    try:
+        return await pharmacy.nearby(lat, lng)
+    except (httpx.HTTPError, KeyError, ValueError):
+        raise HTTPException(status_code=502, detail="약국 정보를 불러오지 못했어요")

@@ -150,3 +150,117 @@
 .pharmacy-actions a:active {
   background: var(--tint);
 }
+
+/* 편의점 상비약: 접혀 있다가 누르면 펼쳐짐 */
+.store {
+  margin-top: 40px;
+  border-top: 1.5px solid var(--ink);
+}
+
+.store-toggle {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 16px 0;
+  border: none;
+  background: none;
+  text-align: left;
+}
+
+.store-toggle span {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.store-toggle strong {
+  font-size: 17px;
+}
+
+.store-toggle small {
+  color: var(--ink-2);
+  font-size: 13px;
+}
+
+.store-arrow {
+  flex-shrink: 0;
+  color: var(--ink-2);
+  transition: transform 0.2s;
+}
+
+.store-arrow.open {
+  transform: rotate(180deg);
+}
+
+.store-rules {
+  margin: 0 0 8px;
+  padding: 12px 14px;
+  border-radius: var(--radius-control);
+  background: var(--tint);
+  font-size: 14px;
+  word-break: keep-all;
+}
+
+.store-group h3 {
+  margin: 20px 0 4px;
+  color: var(--ink-2);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.store-group ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.store-group li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.store-name {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.store-sub {
+  flex-shrink: 0;
+  color: var(--ink-2);
+  font-size: 13px;
+}
+
+/* 지금 영업 중인 곳만 보기 */
+.open-filter {
+  height: 40px;
+  margin-top: 20px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
+  background: var(--bg);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.open-filter.chosen {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: #ffffff;
+}
+
+/* 영업 상태 한 줄: 영업 중이면 초록 */
+.pharmacy-hours {
+  color: var(--ink-2);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.pharmacy-hours.open {
+  color: var(--accent);
+}

@@ -17,3 +17,14 @@ export async function post(path, body) {
   }
   return null
 }
+
+// 서버에 GET 으로 물어봄 (예: get('/pharmacies', { lat, lng })). 서버가 꺼져 있거나 오류면 null
+export async function get(path, params = {}) {
+  try {
+    const response = await fetch(`${API_URL}${path}?${new URLSearchParams(params)}`)
+    if (response.ok) return await response.json()
+  } catch {
+    // 서버가 꺼져 있음
+  }
+  return null
+}
