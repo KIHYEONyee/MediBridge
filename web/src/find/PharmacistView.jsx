@@ -16,12 +16,8 @@ function PharmacistView({ photoUrl, reading, ingredients, allergies, drugs, symp
   const [health] = useState(loadHealth)
   // 사용자에게 하는 안내만 고른 언어로. 약사가 읽는 문장은 한국어 그대로
   const { t, lang } = useLang()
-  // 질문마다 고른 답. 예: { since: 1, medicine: 0 }
-  // 내 정보로 알 수 있는 답은 미리 골라 둠 (숫자는 questions.json의 답 순서)
-  const [answers, setAnswers] = useState(() => ({
-    medicine: health.medicines.length > 0 ? 1 : undefined,
-    pregnant: { pregnant: 1, breastfeeding: 2 }[health.pregnancy],
-  }))
+  // 질문마다 고른 답. 예: { who: 0, since: 1 }
+  const [answers, setAnswers] = useState({})
 
   // 한국어 성분 이름이 없으면 (사용자가 고친 성분) 영어 이름을 그대로 씀
   const ingredientText = ingredients

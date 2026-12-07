@@ -1,6 +1,33 @@
 {
-  "_설명": "약사가 자주 묻는 질문과 답 (F7 약사 질문 카드). ko는 약사가 읽는 한국어, en·zh·vi는 사용자가 읽는 번역",
+  "_설명": "약사가 자주 묻는 질문과 답 (F7 약사 질문 카드). ko는 약사가 읽는 한국어, en·zh·vi는 사용자가 읽는 번역. 지금 먹는 약, 임신·수유는 위의 내 정보 표에 있어서 묻지 않음",
   "questions": [
+    {
+      "id": "who",
+      "ko": "누가 드실 약이에요?",
+      "en": "Who is the medicine for?",
+      "zh": "这是给谁吃的药？",
+      "vi": "Thuốc này cho ai dùng?",
+      "answers": [
+        {
+          "ko": "제가 먹을 거예요",
+          "en": "For me",
+          "zh": "我自己吃",
+          "vi": "Cho tôi"
+        },
+        {
+          "ko": "어린이가 먹을 거예요",
+          "en": "For a child",
+          "zh": "给孩子吃",
+          "vi": "Cho trẻ em"
+        },
+        {
+          "ko": "다른 어른이 먹을 거예요",
+          "en": "For another adult",
+          "zh": "给其他大人吃",
+          "vi": "Cho người lớn khác"
+        }
+      ]
+    },
     {
       "id": "since",
       "ko": "언제부터 아프셨어요?",
@@ -35,50 +62,56 @@
       ]
     },
     {
-      "id": "medicine",
-      "ko": "지금 드시는 약이 있어요?",
-      "en": "Are you taking any medicine now?",
-      "zh": "现在有在吃药吗？",
-      "vi": "Bạn có đang dùng thuốc nào không?",
+      "id": "severity",
+      "ko": "얼마나 아프세요?",
+      "en": "How bad is it?",
+      "zh": "有多难受？",
+      "vi": "Bạn đau đến mức nào?",
       "answers": [
         {
-          "ko": "없어요",
-          "en": "No",
-          "zh": "没有",
-          "vi": "Không"
+          "ko": "조금 아파요",
+          "en": "A little",
+          "zh": "有一点",
+          "vi": "Hơi đau"
         },
         {
-          "ko": "있어요",
-          "en": "Yes",
-          "zh": "有",
-          "vi": "Có"
+          "ko": "많이 아파요",
+          "en": "Quite bad",
+          "zh": "比较严重",
+          "vi": "Khá đau"
+        },
+        {
+          "ko": "아주 많이 아파요",
+          "en": "Very bad",
+          "zh": "非常严重",
+          "vi": "Rất đau"
         }
       ]
     },
     {
-      "id": "pregnant",
-      "ko": "임신 중이거나 모유 수유 중이세요?",
-      "en": "Are you pregnant or breastfeeding?",
-      "zh": "是否怀孕或在哺乳？",
-      "vi": "Bạn có đang mang thai hoặc cho con bú không?",
+      "id": "form",
+      "ko": "어떤 모양의 약이 좋으세요?",
+      "en": "What kind of medicine do you prefer?",
+      "zh": "想要什么形式的药？",
+      "vi": "Bạn muốn thuốc dạng nào?",
       "answers": [
         {
-          "ko": "아니요",
-          "en": "No",
-          "zh": "不是",
-          "vi": "Không"
+          "ko": "알약",
+          "en": "Tablets",
+          "zh": "药片",
+          "vi": "Thuốc viên"
         },
         {
-          "ko": "임신 중이에요",
-          "en": "Pregnant",
-          "zh": "怀孕中",
-          "vi": "Đang mang thai"
+          "ko": "물약이나 가루약",
+          "en": "Liquid or powder",
+          "zh": "药水或药粉",
+          "vi": "Thuốc nước hoặc thuốc bột"
         },
         {
-          "ko": "수유 중이에요",
-          "en": "Breastfeeding",
-          "zh": "哺乳中",
-          "vi": "Đang cho con bú"
+          "ko": "상관없어요",
+          "en": "Either is fine",
+          "zh": "都可以",
+          "vi": "Loại nào cũng được"
         }
       ]
     }
