@@ -3,6 +3,7 @@ import { ChevronLeft, Camera } from 'lucide-react'
 import { explainDrug } from './findApi.js'
 import SourceNote from './SourceNote.jsx'
 import { shortName } from './format.js'
+import { addRecord } from '../health/historyStore.js'
 import { useLang } from '../i18n.jsx'
 import './DrugGuide.css'
 
@@ -21,7 +22,12 @@ function DrugGuide({ target, onBack }) {
     if (!query) return
     let cancelled = false
     explainDrug(query, lang).then((result) => {
-      if (!cancelled) setGuide(result)
+      if (cancelled) return
+      setGuide(result)
+      // 먹는 법을 본 약은 내 약 기록에 남김
+      if (result.found) {
+        addRecord({ type: 'guide', title: shortName(result.name), detail: result.company, koreanDrugs: [] })
+      }
     })
     return () => {
       cancelled = true

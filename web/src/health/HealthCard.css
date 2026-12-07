@@ -175,3 +175,62 @@
   align-items: flex-start;
   gap: 12px;
 }
+
+/* 내 약 기록 */
+.history-empty {
+  margin: 12px 0 0;
+  color: var(--ink-2);
+  font-size: 14px;
+}
+
+.history-list {
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.history-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.history-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.history-main p {
+  margin: 0;
+}
+
+.history-meta {
+  color: var(--ink-2);
+  font-size: 12px;
+}
+
+.history-title {
+  font-size: 16px;
+  font-weight: 600;
+  word-break: keep-all;
+}
+
+.history-detail {
+  color: var(--ink-2);
+  font-size: 13px;
+  word-break: keep-all;
+}
+
+.history-remove {
+  display: flex;
+  padding: 8px;
+  border: none;
+  background: none;
+  color: var(--ink-2);
+}
+
+.history-clear {
+  margin-top: 12px;
+}

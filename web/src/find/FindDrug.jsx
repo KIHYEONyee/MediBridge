@@ -6,6 +6,8 @@ import PharmacistView from './PharmacistView.jsx'
 import SymptomSearch from './SymptomSearch.jsx'
 import DrugGuide from './DrugGuide.jsx'
 import { loadHealth } from '../health/healthStore.js'
+import { addRecord } from '../health/historyStore.js'
+import { shortName, withDose } from './format.js'
 
 // '약 찾기' 메뉴 안의 단계들을 관리함
 // input(① 첫 화면) → confirm(② 성분 확인) → result(③ 결과) → pharmacist(④ 약사용 화면)
@@ -64,6 +66,12 @@ function FindDrug() {
         onBack={() => setStep('result')}
         onNext={(found) => {
           setSymptomResult(found)
+          addRecord({
+            type: 'search',
+            title: confirmed.reading.product,
+            detail: found.symptoms.map((s) => s.ko).join(', '),
+            koreanDrugs: found.candidates.map((c) => c.ko ?? c.en).slice(0, 3),
+          })
           setStep('pharmacist')
         }}
       />
@@ -80,6 +88,13 @@ function FindDrug() {
         onNext={(found) => {
           setDrugs(found)
           setSymptomResult(null)
+          // 약사에게 보여 줄 때 내 약 기록에 남김 (내 정보에서 다시 볼 수 있게)
+          addRecord({
+            type: 'search',
+            title: shortName(confirmed.reading.product),
+            detail: confirmed.ingredients.map((item) => withDose(item.ko ?? item.en, item.mg)).join(', '),
+            koreanDrugs: found.slice(0, 3).map((drug) => shortName(drug.name)),
+          })
           setStep('pharmacist')
         }}
         onSymptom={() => setStep('symptom')}

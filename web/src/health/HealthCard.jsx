@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Plus, X, Lock } from 'lucide-react'
 import { loadHealth, saveHealth, clearHealth, EMPTY_HEALTH } from './healthStore.js'
+import { loadHistory, removeRecord, clearHistory } from './historyStore.js'
 import { useLang, LanguagePicker } from '../i18n.jsx'
 import './HealthCard.css'
 
@@ -73,7 +74,22 @@ const PREGNANCY_OPTIONS = [
 function HealthCard() {
   // 처음 열 때 휴대폰에 저장된 내용을 꺼내 옴
   const [health, setHealth] = useState(loadHealth)
-  const { t } = useLang()
+  const [history, setHistory] = useState(loadHistory)
+  const { t, lang } = useLang()
+
+  function deleteRecord(id) {
+    removeRecord(id)
+    setHistory(loadHistory())
+  }
+
+  function clearAllHistory() {
+    if (!window.confirm(t('history.clearConfirm'))) return
+    clearHistory()
+    setHistory([])
+  }
+
+  // 예: 12월 7일 / Dec 7
+  const formatDate = (iso) => new Intl.DateTimeFormat(lang, { month: 'short', day: 'numeric' }).format(new Date(iso))
 
   // 바꿀 때마다 바로 저장 (저장 버튼 없음)
   function update(key, value) {
@@ -162,6 +178,44 @@ function HealthCard() {
             </button>
           ))}
         </div>
+      </section>
+
+      {/* 내 약 기록: 찾아본 약, 먹는 법을 본 약 */}
+      <section className="tag-field history">
+        <h2>{t('history.title')}</h2>
+        <p className="tag-hint">{t('history.hint')}</p>
+        {history.length === 0 ? (
+          <p className="history-empty">{t('history.empty')}</p>
+        ) : (
+          <ul className="history-list">
+            {history.map((record) => (
+              <li key={record.id}>
+                <div className="history-main">
+                  <p className="history-meta">
+                    {formatDate(record.date)} · {record.type === 'guide' ? t('history.guide') : t('history.search')}
+                  </p>
+                  <p className="history-title">{record.title}</p>
+                  {record.detail && <p className="history-detail">{record.detail}</p>}
+                  {record.koreanDrugs?.length > 0 && (
+                    <p className="history-detail">{t('history.korean', { list: record.koreanDrugs.join(', ') })}</p>
+                  )}
+                </div>
+                <button
+                  className="history-remove"
+                  aria-label={t('history.remove')}
+                  onClick={() => deleteRecord(record.id)}
+                >
+                  <X size={16} />
+                </button>
+              </li>
+            ))}
+          </ul>
+        )}
+        {history.length > 0 && (
+          <button className="clear-all history-clear" onClick={clearAllHistory}>
+            {t('history.clear')}
+          </button>
+        )}
       </section>
 
       <button className="clear-all" onClick={clearAll}>
