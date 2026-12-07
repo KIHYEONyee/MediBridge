@@ -1,4 +1,4 @@
-import { Camera, ChevronRight } from 'lucide-react'
+import { Camera, ChevronRight, Image } from 'lucide-react'
 import { useLang, LanguagePicker } from '../i18n.jsx'
 import './DrugInput.css'
 
@@ -69,6 +69,15 @@ function DrugInput({ form, setForm, onSearch, onGuide }) {
             onChange={handlePhoto}
             hidden
           />
+        </label>
+      )}
+
+      {/* 이미 찍어 둔 사진: capture 가 없어서 휴대폰에서 앨범(갤러리)이 열림 */}
+      {!photoUrl && (
+        <label className="gallery-button">
+          <Image size={18} strokeWidth={1.8} />
+          {t('input.gallery')}
+          <input type="file" accept="image/*" onChange={handlePhoto} hidden />
         </label>
       )}
 

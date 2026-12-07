@@ -218,3 +218,19 @@ button {
   z-index: 1;
   box-shadow: 0 0 0 8px var(--bg);
 }
+
+/* 앨범(갤러리)에서 사진 고르기: 카메라 버튼 바로 아래 보조 버튼 (첫 화면, 산 약 설명) */
+.gallery-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 48px;
+  margin-top: 8px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
+  background: var(--bg);
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}

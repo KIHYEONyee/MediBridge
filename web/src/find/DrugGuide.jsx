@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { ChevronLeft, Camera } from 'lucide-react'
+import { ChevronLeft, Camera, Image } from 'lucide-react'
 import { explainDrug } from './findApi.js'
 import SourceNote from './SourceNote.jsx'
 import { shortName } from './format.js'
@@ -69,6 +69,12 @@ function DrugGuide({ target, onBack }) {
             <Camera size={22} strokeWidth={1.8} />
             {t('guide.shoot')}
             <input type="file" accept="image/*" capture="environment" onChange={handlePhoto} hidden />
+          </label>
+          {/* 이미 찍어 둔 사진: 앨범(갤러리)에서 고르기 */}
+          <label className="gallery-button">
+            <Image size={18} strokeWidth={1.8} />
+            {t('input.gallery')}
+            <input type="file" accept="image/*" onChange={handlePhoto} hidden />
           </label>
 
           <form className="name-field" onSubmit={searchByName}>
