@@ -297,7 +297,11 @@ function PharmacyPage() {
                 </ul>
               </div>
             ))}
-            <p className="source-note">{t('store.source')}</p>
+            <p className="source-note">
+              {t('store.asOf')}
+              <br />
+              {t('store.source')}
+            </p>
           </div>
         )}
       </section>
